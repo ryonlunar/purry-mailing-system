@@ -41,3 +41,38 @@ void CopyWord(){
         ADV();
     }
 };
+
+boolean strcomp(char *str1, char *str2, int comparedLength){
+    int i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0'){
+        if (str1[i] != str2[i]){
+            return false;
+        }
+        i++;
+    }
+
+    if (comparedLength != i){
+        return false;
+    }
+
+    return true;
+};
+
+void cpyStringToWord (char *value, Word *Output){
+    int i = 0;
+    while (value[i] != '\0'){
+        Output->TabWord[i] = value[i];
+        i++;
+    }
+    Output->Length = i;
+}
+
+void lowerCase (char *value){
+    int i = 0;
+    while (value[i] != '\0'){
+        if (value[i] >= 'A' && value[i] <= 'Z'){
+            value[i] += 32;
+        }
+        i++;
+    }
+};
