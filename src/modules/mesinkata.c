@@ -1,0 +1,78 @@
+#include "mesinkata.h"
+#include "mesinkarakter.h"
+
+boolean EndWord;
+Word currentWord;
+
+void IgnoreBlanks(){
+    while (currentChar == BLANK) {
+        ADV();
+    }
+};
+
+void STARTWORD(){
+    START();
+    IgnoreBlanks();
+    if (currentChar == MARK) {
+        EndWord = true;
+    } else {
+        EndWord = false;
+        CopyWord();
+    }
+};
+
+void ADVWORD(){
+    IgnoreBlanks();
+    if (currentChar == MARK) {
+        EndWord = true;
+    } else {
+        CopyWord();
+        IgnoreBlanks();
+    }
+};
+
+void CopyWord(){
+    currentWord.Length = 0;
+    while (currentChar != BLANK && currentChar != MARK){
+        if (currentWord.Length < NMax){
+            currentWord.TabWord[currentWord.Length] = currentChar;
+            currentWord.Length++;
+        }
+        ADV();
+    }
+};
+
+boolean strcomp(char *str1, char *str2, int comparedLength){
+    int i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0'){
+        if (str1[i] != str2[i]){
+            return false;
+        }
+        i++;
+    }
+
+    if (comparedLength != i){
+        return false;
+    }
+
+    return true;
+};
+
+void cpyStringToWord (char *value, Word *Output){
+    int i = 0;
+    while (value[i] != '\0'){
+        Output->TabWord[i] = value[i];
+        i++;
+    }
+    Output->Length = i;
+}
+
+void lowerCase (char *value){
+    int i = 0;
+    while (value[i] != '\0'){
+        if (value[i] >= 'A' && value[i] <= 'Z'){
+            value[i] += 32;
+        }
+        i++;
+    }
+};
