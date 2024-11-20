@@ -49,7 +49,7 @@ void CopyWord();
 boolean strcomp(char *str1, char *str2, int comparedLength);
 /* Mengembalikan 1 jika str1 sama dengan str2, 0 jika tidak */
 
-void cpyStringToWord (char *value, Word *Output);
+void cpyStringToWord (char *value, Word *Output, boolean check_newline);
 /* Copy ekspresi string ke data type Word */
 
 void lowerCase (char *value);

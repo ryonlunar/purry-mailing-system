@@ -58,13 +58,22 @@ boolean strcomp(char *str1, char *str2, int comparedLength){
     return true;
 };
 
-void cpyStringToWord (char *value, Word *Output){
+void cpyStringToWord (char *value, Word *Output, boolean check_newline){
     int i = 0;
-    while (value[i] != '\0'){
-        Output->TabWord[i] = value[i];
-        i++;
+    if (check_newline){
+        while (value[i] != '\0' && value[i] != '\n'){
+            Output->TabWord[i] = value[i];
+            i++;
+        }
     }
-    Output->Length = i;
+    else{
+        while (value[i] != '\0'){
+            Output->TabWord[i] = value[i]; 
+            i++;
+        }
+    }
+    Output->TabWord[i+1] = '\0';
+    Output->Length = i+1;
 }
 
 void lowerCase (char *value){

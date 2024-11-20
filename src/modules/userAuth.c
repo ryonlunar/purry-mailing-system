@@ -1,5 +1,7 @@
 #include "mesinkata.h"
-#include "stdio.h"
+#include "userAuth.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 
 void uRegister();
@@ -79,7 +81,64 @@ boolean EmailValidRegex(char *regex, Word email){
     return true;
 };
 
-boolean EmailValidCFG(Word email);
+boolean isEmailTaken(Word email, User *user_data, int n_user){
+    for (int i = 0; i < n_user; i++){
+        if (strcomp(user_data[i].email.TabWord, email.TabWord, email.Length)){
+            return true;
+        }
+    }
+    return false;
+};
 
-boolean passwordValid(Word password);
+boolean passwordValid(Word password){
+    boolean valid = password.Length > 20 ? false : true;
+    return valid;
+};
+
+void readUserCFG(User *user_data, int *n_user){
+    int i = 0;
+    FILE  *fptr;
+    char data[NMax];
+    fptr = fopen("../../config/pengguna.config", "r+");
+    if (fptr == NULL){
+        printf("Error opening file\n");
+    }
+    else{
+        
+        fgets(data, sizeof(data), fptr);
+        *n_user = atoi(data); //get amount of users
+
+        while (fgets(data, sizeof(data), fptr))
+        {
+            cpyStringToWord(data, &user_data[i].id, true); //get user id
+            fgets(data, sizeof(data), fptr);
+            cpyStringToWord(data, &user_data[i].email, true); //get user email
+            fgets(data, sizeof(data), fptr);
+            cpyStringToWord(data, &user_data[i].password, true); //get user password
+            i++;
+        }
+    }
+
+    // UNCOMMENT DOWN BELOW TO DEBUG THE PARSING FUNCTION, IT SHOULD BE FINE BUT I DONT KNOW
+    // for (int j = 0; j < i; j++){
+    //     // printf("user_data[%d].id = %s\n", j, user_data[j].id.TabWord);
+    //     printf("user_data[%d].id = ", j);
+    //     for (int k = 0; k < user_data[j].id.Length; k++){
+    //         printf("%c", user_data[j].id.TabWord[k]);
+    //     }
+    //     printf("\n");
+    //     // printf("user_data[%d].email = %s\n", j, user_data[j].email.TabWord);
+    //     printf("user_data[%d].email = ", j);
+    //     for (int k = 0; k < user_data[j].email.Length; k++){
+    //         printf("%c", user_data[j].email.TabWord[k]);
+    //     }
+    //     printf("\n");
+    //     // printf("user_data[%d].password = %s\n", j, user_data[j].password.TabWord);
+    //     printf("user_data[%d].password = ", j);
+    //     for (int k = 0; k < user_data[j].password.Length; k++){
+    //         printf("%c", user_data[j].password.TabWord[k]);
+    //     }
+    //     printf("\n");
+    // }
+};
 

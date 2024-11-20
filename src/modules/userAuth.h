@@ -2,10 +2,11 @@
 #define __USERAUTH_H__
 
 #include "mesinkata.h"
+#include <stdlib.h>
 
 typedef struct 
 {
-    char id[3];
+    Word id;
     Word email;
     Word password;
 }User;
@@ -18,11 +19,13 @@ void uLogout();
 
 boolean EmailValidRegex(char *regex, Word email);
 
-boolean EmailValidCFG(Word email);
+boolean isEmailTaken(Word email, User *user_data, int n_user);
 
 boolean passwordValid(Word password);
 
 void incrementID(char *id);
+
+void readUserCFG(User *user_data, int *n_user);
 
 #endif
 
