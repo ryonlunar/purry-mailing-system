@@ -55,4 +55,6 @@ void cpyStringToWord (char *value, Word *Output, boolean check_newline);
 void lowerCase (char *value);
 /* Lower case ekspresi string */
 
+void intToChar(int n, char *buffer);
+
 #endif

@@ -89,3 +89,7 @@ void lowerCase (char *value){
     }
     value[i] = '\0';
 };
+
+void intToChar(int n, char *buffer){
+    snprintf(buffer, 10, "%d", n);
+};
