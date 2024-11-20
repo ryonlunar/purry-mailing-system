@@ -40,7 +40,7 @@ void CopyWord(){
         }
         ADV();
     }
-    currentWord.TabWord[currentWord.Length+1] = '\0';
+    currentWord.TabWord[currentWord.Length] = '\0';
 };
 
 boolean strcomp(char *str1, char *str2, int comparedLength){
@@ -73,7 +73,9 @@ void cpyStringToWord (char *value, Word *Output, boolean check_newline){
             i++;
         }
     }
-    Output->TabWord[i+1] = '\0';
+    if (i != 0){
+        Output->TabWord[i] = '\0';
+    }
     Output->Length = i;
 }
 
@@ -85,5 +87,5 @@ void lowerCase (char *value){
         }
         i++;
     }
-    value[i+1] = '\0';
+    value[i] = '\0';
 };
