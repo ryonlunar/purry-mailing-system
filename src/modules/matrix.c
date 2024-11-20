@@ -73,4 +73,3 @@ void readMatrix(Matrix *m, int nRow, int nCol){
 }
 
 void displayMatrix(Matrix m); // belom jadi
-

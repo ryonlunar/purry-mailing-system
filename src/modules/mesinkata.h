@@ -7,7 +7,7 @@
 #include "boolean.h"
 #include "mesinkarakter.h"
 
-#define NMax 50
+#define NMax 999
 #define BLANK ' '
 
 typedef struct
@@ -49,10 +49,12 @@ void CopyWord();
 boolean strcomp(char *str1, char *str2, int comparedLength);
 /* Mengembalikan 1 jika str1 sama dengan str2, 0 jika tidak */
 
-void cpyStringToWord (char *value, Word *Output);
+void cpyStringToWord (char *value, Word *Output, boolean check_newline);
 /* Copy ekspresi string ke data type Word */
 
 void lowerCase (char *value);
 /* Lower case ekspresi string */
+
+void intToChar(int n, char *buffer);
 
 #endif

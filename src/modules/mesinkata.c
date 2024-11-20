@@ -40,6 +40,7 @@ void CopyWord(){
         }
         ADV();
     }
+    currentWord.TabWord[currentWord.Length] = '\0';
 };
 
 boolean strcomp(char *str1, char *str2, int comparedLength){
@@ -58,11 +59,22 @@ boolean strcomp(char *str1, char *str2, int comparedLength){
     return true;
 };
 
-void cpyStringToWord (char *value, Word *Output){
+void cpyStringToWord (char *value, Word *Output, boolean check_newline){
     int i = 0;
-    while (value[i] != '\0'){
-        Output->TabWord[i] = value[i];
-        i++;
+    if (check_newline){
+        while (value[i] != '\0' && value[i] != '\n'){
+            Output->TabWord[i] = value[i];
+            i++;
+        }
+    }
+    else{
+        while (value[i] != '\0'){
+            Output->TabWord[i] = value[i]; 
+            i++;
+        }
+    }
+    if (i != 0){
+        Output->TabWord[i] = '\0';
     }
     Output->Length = i;
 }
@@ -75,4 +87,9 @@ void lowerCase (char *value){
         }
         i++;
     }
+    value[i] = '\0';
+};
+
+void intToChar(int n, char *buffer){
+    snprintf(buffer, 10, "%d", n);
 };
