@@ -73,7 +73,7 @@ void cpyStringToWord (char *value, Word *Output, boolean check_newline){
         }
     }
     Output->TabWord[i+1] = '\0';
-    Output->Length = i+1;
+    Output->Length = i;
 }
 
 void lowerCase (char *value){
