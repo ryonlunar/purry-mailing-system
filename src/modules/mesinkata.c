@@ -40,6 +40,7 @@ void CopyWord(){
         }
         ADV();
     }
+    currentWord.TabWord[currentWord.Length+1] = '\0';
 };
 
 boolean strcomp(char *str1, char *str2, int comparedLength){
@@ -84,4 +85,5 @@ void lowerCase (char *value){
         }
         i++;
     }
+    value[i+1] = '\0';
 };
