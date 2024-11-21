@@ -4,14 +4,106 @@
 #include <stdlib.h>
 
 
-void uRegister();
-
-void uLogin();
-
-void uLogout();
-
-boolean EmailValidRegex(char *regex, Word email){
+void uRegister(User *user_data, int *n_user){
     
+    //register function
+
+    User new_user;
+    Word word_input;
+    boolean valid_email = false;
+    boolean valid_pass = false;
+
+    while (!valid_email){
+        
+        printf("Masukkan email address:\n");
+
+        STARTWORD();
+
+        cpyStringToWord("", &word_input, false);
+
+        int wordcount = 0;
+
+        while (!EndWord){
+
+            cpyStringToWord(currentWord.TabWord, &word_input, false);
+            
+            wordcount++;
+            
+            ADVWORD();
+
+        }
+
+        if (wordcount == 1){
+            char *regex = "";
+            if (EmailValidRegex(word_input)){
+                if (!isEmailTaken(word_input, user_data, *n_user)){
+                    
+                    cpyStringToWord(word_input.TabWord, &new_user.email, true);
+                    
+                    *n_user += 1;
+                    intToChar(*n_user, new_user.id.TabWord);
+
+                    valid_email = true;
+                }
+                else{
+                    printf("Maaf, email address %s sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
+                }
+            }
+            else{
+                printf("Maaf input email ini tidak valid!\n");
+            };
+        }
+
+
+    }
+
+    while (!valid_pass)
+    {
+        int wordcount = 0;
+
+        printf("Masukkan password:\n");
+
+        STARTWORD();
+
+        while(!EndWord){
+            
+            cpyStringToWord(currentWord.TabWord, &word_input, false);
+
+            wordcount++;
+
+            ADVWORD();
+        }
+
+        if (wordcount == 1){
+            if (passwordValid(word_input)){
+                cpyStringToWord(word_input.TabWord, &new_user.password, true);
+                valid_pass = true;
+            }
+            else{
+                printf("Password tidak valid, password harus kurang dari 20 karakter\n");
+            }
+        }
+    }
+    
+    //append new user to user_data
+    user_data[*n_user] = new_user;
+
+};
+
+void uLogin(User *user_data, int *n_user){
+    
+};
+
+void uLogout(User *user_data, int *n_user){
+
+};
+
+boolean EmailValidRegex(Word email){
+    
+    /* the regex in question:
+    ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
+    */
+
     if (email.Length > 255){
         return false;
     }
@@ -20,6 +112,7 @@ boolean EmailValidRegex(char *regex, Word email){
     int count_TDC = 0;
     
     int status = 2;
+
     /* status indiciates which chunk of the regex to be validated
     0 is for username
     1 is for domain
@@ -93,6 +186,10 @@ boolean isEmailTaken(Word email, User *user_data, int n_user){
 boolean passwordValid(Word password){
     boolean valid = password.Length > 20 ? false : true;
     return valid;
+};
+
+void incrementID(char *id){
+
 };
 
 void readUserCFG(User *user_data, int *n_user){
