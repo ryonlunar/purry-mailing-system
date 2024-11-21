@@ -9,8 +9,9 @@ typedef struct
     Word id;
     Word email;
     Word password;
-    boolean statKepentingan[20];
 }User;
+
+void createEmptyUser(User *user);
 
 void uRegister(User *user_data, int *n_user);
 
@@ -23,8 +24,6 @@ boolean EmailValidRegex(Word email);
 boolean isEmailTaken(Word email, User *user_data, int n_user);
 
 boolean passwordValid(Word password);
-
-boolean isUserAvail();
 
 void incrementID(char *id);
 

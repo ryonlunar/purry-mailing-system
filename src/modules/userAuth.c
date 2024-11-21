@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+void createEmptyUser(User *user){
+    cpyStringToWord("0", &user->id, false);
+    cpyStringToWord("", &user->email, false);
+    cpyStringToWord("", &user->password, false);
+};
 
 void uRegister(User *user_data, int *n_user){
     
