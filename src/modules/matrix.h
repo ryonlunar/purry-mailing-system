@@ -74,7 +74,7 @@ void readMatrix(Matrix *m, int nRows, int nCols);
 
 void displayMatrix(Matrix m);
 /* I.S. Matrix m terdefinisi */
-/* F.S. */
+/* F.S. Menampilkan matriks sesuai spesifikasi */
 
 
 #endif

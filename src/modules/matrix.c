@@ -72,4 +72,20 @@ void readMatrix(Matrix *m, int nRow, int nCol){
     }
 }
 
-void displayMatrix(Matrix m); // belom jadi
+void displayMatrix(Matrix m){
+    int i, j;
+    for (i = 0; i < ROW_EFF(m); i++){
+        for (j = 0; j < COL_EFF(m); j++){
+            if (ELMT(m, i, j) < 10){
+                printf(" 0%d", ELMT(m, i, j));
+            }
+            else {
+                printf(" %d", ELMT(m, i, j)); 
+            }
+            printf(" |");
+        }
+        if (i < ROW_EFF(m) - 1){
+            printf("\n");
+        }
+    }
+}
