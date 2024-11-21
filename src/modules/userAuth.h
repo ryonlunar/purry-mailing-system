@@ -12,11 +12,11 @@ typedef struct
     boolean statKepentingan[20];
 }User;
 
-void uRegister();
+void uRegister(User *user_data, int *n_user);
 
-void uLogin();
+void uLogin(User *user_data, int *n_user, User *current_user);
 
-void uLogout();
+void uLogout(User *current_user);
 
 boolean EmailValidRegex(Word email);
 
