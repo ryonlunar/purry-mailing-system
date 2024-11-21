@@ -87,15 +87,93 @@ void uRegister(User *user_data, int *n_user){
     
     //append new user to user_data
     user_data[*n_user] = new_user;
+    *n_user++;
 
 };
 
-void uLogin(User *user_data, int *n_user){
+void uLogin(User *user_data, int *n_user, User *current_user){
     
+    if (current_user->id.TabWord != "0"){
+        printf("Anda sudah login di %s pada sesi ini!\n", current_user->email.TabWord);
+        return;
+    }
+
+    boolean valid_email = false;
+    boolean valid_pass = false;
+    Word word_input_email, word_input_pass;
+
+    while (!valid_email && !valid_pass){
+        
+        printf("Masukkan email address:\n");
+
+        STARTWORD();
+        
+        cpyStringToWord("", &word_input_email, false);
+        
+        int wordcount_email = 0;
+
+        while (!EndWord){
+                
+                cpyStringToWord(currentWord.TabWord, &word_input_email, false);
+                
+                wordcount_email++;
+                
+                ADVWORD();
+        }
+
+        printf("Masukkan password:\n");
+
+        STARTWORD();
+        
+        cpyStringToWord("", &word_input_pass, false);
+        
+        int wordcount_pass = 0;
+
+        while (!EndWord){
+                
+                cpyStringToWord(currentWord.TabWord, &word_input_pass, false);
+                
+                wordcount_pass++;
+                
+                ADVWORD();
+        }
+        
+        if (wordcount_email == 1 && wordcount_pass == 1){
+            for (int i = 0; i < *n_user; i++){
+                if (strcomp(user_data[i].email.TabWord, word_input_email.TabWord, word_input_email.Length)){
+                    valid_email = true;
+                    if (strcomp(user_data[i].password.TabWord, word_input_pass.TabWord, word_input_pass.Length)){
+                        cpyStringToWord(user_data[i].id.TabWord, &current_user->id, true);
+                        cpyStringToWord(user_data[i].email.TabWord, &current_user->email, true);
+                        cpyStringToWord(user_data[i].password.TabWord, &current_user->password, true);
+                        valid_pass = true;
+                    }
+                }
+            }
+            if (valid_email && valid_pass){
+                printf("Login berhasil!\n");
+            }
+            else{
+                printf("Email atau password salah!\n");
+            }
+        }
+        else{
+            printf("Input email atau password tidak valid!\n");
+        }
+
+    }
+
 };
 
-void uLogout(User *user_data, int *n_user){
-
+void uLogout(User *current_user){
+    if (current_user->id.TabWord == "0"){
+        printf("Anda belum login!\n");
+        return;
+    }
+    cpyStringToWord("0", &current_user->id, false);
+    cpyStringToWord("", &current_user->email, false);
+    cpyStringToWord("", &current_user->password, false);
+    printf("Logout berhasil!\n");
 };
 
 boolean EmailValidRegex(Word email){
