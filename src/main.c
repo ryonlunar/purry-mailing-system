@@ -1,6 +1,7 @@
-#include "./modules/mesinkarakter.h"
-#include "./modules/mesinkata.h"
-#include "./modules/userAuth.h"
+#include "mesinkarakter.h"
+#include "mesinkata.h"
+#include "userAuth.h"
+#include "user.h"
 #include "stdio.h"
 
 
