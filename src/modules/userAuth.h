@@ -11,13 +11,15 @@ typedef struct
     Word password;
 }User;
 
-void uRegister();
+void createEmptyUser(User *user);
 
-void uLogin();
+void uRegister(User *user_data, int *n_user);
 
-void uLogout();
+void uLogin(User *user_data, int *n_user, User *current_user);
 
-boolean EmailValidRegex(char *regex, Word email);
+void uLogout(User *current_user);
+
+boolean EmailValidRegex(Word email);
 
 boolean isEmailTaken(Word email, User *user_data, int n_user);
 
