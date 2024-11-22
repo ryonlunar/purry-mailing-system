@@ -13,8 +13,8 @@ void STARTFILE() {
 }
 void ADVFILE() {
     retval = fscanf(pita, "%c", &currentChar);
-    printf("%c", currentChar);
-    EOP = (currentChar == EOF);
+    // printf("%c", currentChar);
+    EOP = (retval == EOF);
     // printf("%c", currentChar);
     if (EOP) fclose(pita);
 }

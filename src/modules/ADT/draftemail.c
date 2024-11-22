@@ -1,5 +1,7 @@
 #include "draftemail.h"
 
+// how to run: gcc draftemail.c mesinkatafile.c mesinkarakterfile.c datetime.c listdindraft.c
+
 void createEmptyDraftEmail(DraftEmail *draftEmail){
     draftEmail->email_id = 0;
     draftEmail->sender_id = 0;
@@ -42,7 +44,6 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
     ADVWORDFILE();
     // printf("n_draft_email: %d\n", *n_draftEmail);
     for(int i = 0; i < *n_draftEmail; i++){
-        // printf("i:%d\n", i);
         DraftEmail new_draft_email;
         createEmptyDraftEmail(&new_draft_email);
         
@@ -69,26 +70,21 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
 
         copyWordwWordFILE(&new_draft_email.subject, &currentWord);
         // printWordFILE(new_draft_email.subject);
-        // printWordFILE(currentWord);
-        // printf("%c", currentChar);
         ADVWORDFILE();
 
         copyWordwWordFILE(&new_draft_email.body, &currentWord);
         // printWordFILE(new_draft_email.body);
-        // printWordFILE(currentWord);
         ADVWORDFILE();
 
         new_draft_email.reply_to = wordToIntFILE(currentWord);
         // printf("%d\n", new_draft_email.reply_to);
         ADVWORDFILE();
 
-        new_draft_email.status_penerima = wordToIntFILE(currentWord);
+        new_draft_email.status_penerima = wordToBooleanFILE(currentWord);
         ADVWORDFILE();
 
-        new_draft_email.status_cc = wordToIntFILE(currentWord);
+        new_draft_email.status_cc = wordToBooleanFILE(currentWord);
         ADVWORDFILE();
-        // printf("i:%d\n", i);
-
         // printf("i:%d\n", i);
         insertLastDin(draft_email_data, new_draft_email);
     }
@@ -116,7 +112,6 @@ int main(){
     readDraftEmailCFG(&n_draft_email, &draft_email_data);
     int neff = NEFFDin(draft_email_data);
     for (int i = 0; i < n_draft_email; i++){
-        printf("i:%d\n", i);
         printDraftEmail(draft_email_data.buffer[i]);
     }
     return 0;
