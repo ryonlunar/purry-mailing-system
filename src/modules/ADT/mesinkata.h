@@ -57,4 +57,6 @@ void lowerCase (char *value);
 
 void intToChar(int n, char *buffer);
 
+void charToInt(char *buffer, int *n);
+
 #endif
