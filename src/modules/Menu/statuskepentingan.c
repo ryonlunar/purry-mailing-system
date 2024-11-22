@@ -20,6 +20,15 @@ void tambahKepentingan(StatusKepentingan *S, int id_pengirim, int id_penerima){
     setElmt(&MATRIX(*S), id_pengirim - 1, id_penerima - 1, current_status + 1);
 }
 
+void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data){
+    int i, j;
+    for (i = 0; i < listLengthDin(email_data); i++){
+        DraftEmail email = ELMTDin(email_data, i);
+        tambahKepentingan(status_kepentingan, getDraftEmailSenderID(email), getDraftEmailReceiverID(email));
+        tambahKepentingan(status_kepentingan, getDraftEmailSenderID(email), getDraftEmailCCID(email));
+    }
+}
+
 void displayStatusKepentingan(StatusKepentingan S, int n_user){
     int i, j;
     N_USER(S) = n_user;
