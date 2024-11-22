@@ -1,0 +1,75 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "boolean.h"
+#include "matrix.h"
+#include "mesinkata.h"
+#include "statuskepentingan.h"
+// #include "matrix.c"
+
+void initStatusKepentingan(StatusKepentingan *S){
+    createMatrix(MAX_USER, MAX_USER, &MATRIX(*S));
+    for (int i = 0; i < MAX_USER; i++){
+        for (int j = 0; j < MAX_USER; j++){
+            setElmt((&MATRIX(*S)), i, j, 0);
+        }
+    }
+}
+
+void tambahKepentingan(StatusKepentingan *S, int id_pengirim, int id_penerima){
+    int current_status = getElmt(MATRIX(*S), id_pengirim - 1, id_penerima - 1);
+    setElmt(&MATRIX(*S), id_pengirim - 1, id_penerima - 1, current_status + 1);
+}
+
+void displayStatusKepentingan(StatusKepentingan S, int n_user){
+    int i, j;
+    N_USER(S) = n_user;
+
+    // batas
+    printf("|----");
+    for (i = 0; i < N_USER(S); i++){
+        printf("-----");
+    }
+    printf("|\n");
+
+    // Menampilkan kolom penerima
+    printf("| ID |");
+    for (j = 1; j <= N_USER(S); j++){
+        printf(" %02d |", j);
+    }
+    printf("\n");
+
+    // batas
+    printf("|----");
+    for (i = 0; i < N_USER(S); i++){
+        printf("-----");
+    }
+    printf("|\n");
+
+
+    // Menampilkan baris pengirim
+    for (i = 1; i <= N_USER(S); i++){
+        printf("| %02d |", i);
+        displayRowMatrix(MATRIX(S), i - 1, N_USER(S));
+    }
+    
+    // batas
+    printf("|----");
+    for (i = 0; i < N_USER(S); i++){
+        printf("-----");
+    }
+    printf("|\n");
+    
+}
+
+/*
+int main(){
+    StatusKepentingan S;
+    initStatusKepentingan(&S);
+    tambahKepentingan(&S, 1, 2);
+    tambahKepentingan(&S, 1, 3);
+    tambahKepentingan(&S, 2, 1);
+    tambahKepentingan(&S, 2, 5);
+    tambahKepentingan(&S, 3, 5);
+    displayStatusKepentingan(S, 5);
+}
+*/

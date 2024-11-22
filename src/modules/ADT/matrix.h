@@ -72,9 +72,9 @@ void readMatrix(Matrix *m, int nRows, int nCols);
 /* Proses: Melakukan CreateMatrix(m, nRows, nCols) dan mengisi nilai efetifnya */
 /* Membaca nilai elemen per baris dan kolom */
 
-void displayMatrix(Matrix m);
+void displayRowMatrix(Matrix m, int row, int col);
 /* I.S. Matrix m terdefinisi */
-/* F.S. Menampilkan matriks sesuai spesifikasi */
+/* F.S. Menampilkan baris tertentu matriks sesuai spesifikasi */
 
 
 #endif

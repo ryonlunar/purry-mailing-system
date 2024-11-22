@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "boolean.h"
 #include "matrix.h"
 
 /* ********** PRIMITIF ********** */
@@ -72,20 +73,10 @@ void readMatrix(Matrix *m, int nRow, int nCol){
     }
 }
 
-void displayMatrix(Matrix m){
-    int i, j;
-    for (i = 0; i < ROW_EFF(m); i++){
-        for (j = 0; j < COL_EFF(m); j++){
-            if (ELMT(m, i, j) < 10){
-                printf(" 0%d", ELMT(m, i, j));
-            }
-            else {
-                printf(" %d", ELMT(m, i, j)); 
-            }
-            printf(" |");
-        }
-        if (i < ROW_EFF(m) - 1){
-            printf("\n");
-        }
+void displayRowMatrix(Matrix m, int row, int col){
+    int j;
+    for (j = 0; j < col; j++){
+        printf(" %02d |", ELMT(m, row, j));
     }
+    printf("\n");
 }
