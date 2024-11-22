@@ -34,13 +34,7 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
     // Menampilkan kolom penerima
     printf("| ID |");
     for (j = 1; j <= N_USER(S); j++){
-        if (j < 10){
-            printf(" 0%d", j);
-        }
-        else {
-            printf(" %d", j);
-        }
-        printf(" |");
+        printf(" %02d |", j);
     }
     printf("\n");
 
@@ -54,12 +48,7 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
 
     // Menampilkan baris pengirim
     for (i = 1; i <= N_USER(S); i++){
-        if (i < 10){
-            printf("| 0%d |", i);
-        }
-        else {
-            printf("| %d |", i);
-        }
+        printf("| %02d |", i);
         displayRowMatrix(MATRIX(S), i - 1, N_USER(S));
     }
     
