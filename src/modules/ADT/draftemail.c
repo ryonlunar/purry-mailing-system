@@ -1,35 +1,107 @@
 #include "draftemail.h"
 
-void createEmptyDraftEmail(DraftEmail *draft_email){
-    cpyStringToWord('0', &draft_email->email_id, false);
-    createEmptyUser(&draft_email->pengirim);
-    createEmptyUser(&draft_email->penerima);
-    draft_email->is_read_penerima = false;
-    createEmptyUser(&draft_email->cc);
-    draft_email->is_read_cc = false;
-    cpyStringToWord("", &draft_email->subject, false);
-    cpyStringToWord("", &draft_email->body, false);
+void createEmptyDraftEmail(DraftEmail *draftEmail){
+    draftEmail->email_id = 0;
+    draftEmail->sender_id = 0;
+    draftEmail->receiver_id = 0;
+    draftEmail->cc_id = 0;
+    Timestamp timestamp;
+    createTimestamp(&timestamp, 0, 0, 0, 0, 0);
+    draftEmail->timestamp = timestamp;
+    Word subjectword;
+    subjectword.Length = 1;
+    subjectword.TabWord[0] = ' ';
+    draftEmail->subject = subjectword;
+
+    Word bodyword;
+    bodyword.Length = 1;
+    bodyword.TabWord[0] = ' ';
+    draftEmail->body = bodyword;
+    draftEmail->reply_to = 0;
+    draftEmail->status = false;
 }
 
-void printDraftEmail(DraftEmail draft_email){
-    printf("Email ID: %s\n", draft_email.email_id.TabWord);
-    printf("Pengirim: %s\n", draft_email.pengirim.email.TabWord);
-    printf("Penerima: %s\n", draft_email.penerima.email.TabWord);
-    printf("Is Read Penerima: %s\n", draft_email.is_read_penerima ? "true" : "false");
-    printf("CC: %s\n", draft_email.cc.email.TabWord);
-    printf("Is Read CC: %s\n", draft_email.is_read_cc ? "true" : "false");
-    printf("Subject: %s\n", draft_email.subject.TabWord);
-    printf("Body: %s\n", draft_email.body.TabWord);
+void printDraftEmail(DraftEmail draftEmail){
+    printf("Email ID: %d\n", draftEmail.email_id);
+    printf("Sender ID: %d\n", draftEmail.sender_id);
+    printf("Receiver ID: %d\n", draftEmail.receiver_id);
+    printf("CC ID: %d\n", draftEmail.cc_id);
+    printTimestamp(draftEmail.timestamp);
+    printWordFILE(draftEmail.subject);
+    printWordFILE(draftEmail.body);
+    printf("Reply To: %d\n", draftEmail.reply_to);
+    printf("Status: %d\n", draftEmail.status);
 }
 
-void copyDraftEmail(DraftEmail *draft_email_output, DraftEmail *draft_email_copy){
-    cpyStringToWord(draft_email_copy->email_id.TabWord, &draft_email_output->email_id, true);
-    cpyStringToWord(draft_email_copy->pengirim.email.TabWord, &draft_email_output->pengirim.email, true);
-    cpyStringToWord(draft_email_copy->penerima.email.TabWord, &draft_email_output->penerima.email, true);
-    draft_email_output->is_read_penerima = draft_email_copy->is_read_penerima;
-    cpyStringToWord(draft_email_copy->cc.email.TabWord, &draft_email_output->cc.email, true);
-    draft_email_output->is_read_cc = draft_email_copy->is_read_cc;
-    cpyStringToWord(draft_email_copy->subject.TabWord, &draft_email_output->subject, true);
-    cpyStringToWord(draft_email_copy->body.TabWord, &draft_email_output->body, false);
-};
+void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
+    STARTWORDFILE();
+    *n_draftEmail = wordToIntFILE(currentWord);
+    ADVWORDFILE();
 
+    for(int i = 0; i < *n_draftEmail; i++){
+        DraftEmail new_draft_email;
+        createEmptyDraftEmail(&new_draft_email);
+        
+        new_draft_email.email_id = wordToIntFILE(currentWord);
+        printf("%d\n", new_draft_email.email_id);
+        ADVWORDFILE();
+
+        new_draft_email.sender_id = wordToIntFILE(currentWord);
+        printf("%d\n", new_draft_email.sender_id);
+        ADVWORDFILE();
+
+        new_draft_email.receiver_id = wordToIntFILE(currentWord);
+        printf("%d\n", new_draft_email.receiver_id);
+        ADVWORDFILE();
+
+        new_draft_email.cc_id = wordToIntFILE(currentWord);
+        printf("%d\n", new_draft_email.cc_id);
+        ADVWORDFILE();
+
+        new_draft_email.timestamp = wordToTimestampFILE(currentWord);
+        printTimestamp(new_draft_email.timestamp);printf("\n");
+        ADVWORDFILE();
+
+        new_draft_email.subject = currentWord;
+        printWordFILE(new_draft_email.subject);
+        ADVWORDFILE();
+
+        new_draft_email.body = currentWord;
+        printWordFILE(new_draft_email.body);
+        ADVWORDFILE();
+
+        new_draft_email.reply_to = wordToIntFILE(currentWord);
+        printf("%d\n", new_draft_email.reply_to);
+        ADVWORDFILE();
+
+        insertLastDin(draft_email_data, new_draft_email);
+    }
+
+}
+
+void removeNewLine(char *str) {
+    int len = 0;
+    // Find the length of the string
+    while (str[len] != '\0') {
+        len++;
+        if (len > 0 && str[len] == '\n') {
+            str[len] = '\0';  // Remove newline
+        }
+    }
+}
+
+
+int main(){
+    ListDin draft_email_data;
+    int n_draft_email;
+
+    readDraftEmailCFG(&n_draft_email, &draft_email_data);
+    int neff = NEFFDin(draft_email_data);
+
+    for (int i = 0; i < n_draft_email; i++){
+        printf("%d\n", neff);
+        printDraftEmail(draft_email_data.buffer[1]);
+    }
+
+    return 0;
+}

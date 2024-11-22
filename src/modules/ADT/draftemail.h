@@ -1,26 +1,53 @@
 #ifndef __DRAFT_EMAIL_H_
 #define __DRAFT_EMAIL_H_
 
-#include "mesinkata.h"
-#include "user.h"
+#include "mesinkatafile.h"
+#include "boolean.h"
+#include "mesinkarakterfile.h"
+#include "stdlib.h"
+#include "stdio.h"
+#include "timestamp.h"
+#include "listdindraft.h"
 
-typedef struct 
+typedef struct DraftEmail
 {
-    Word email_id; //id pengirim
-    User pengirim;
-    User penerima;
-    boolean is_read_penerima; 
-    User cc; 
-    boolean is_read_cc; 
-    //DateTime timestamp;
-    Word subject; 
-    Word body; 
+    int email_id;
+    int sender_id;
+    int receiver_id;
+    int cc_id;
+    Timestamp timestamp;
+    Word subject;
+    Word body;
+    int reply_to;
+    boolean status;
 } DraftEmail;
 
-void createEmptyDraftEmail(DraftEmail *draft_email);
+/*  Kamus Umum */
+#define IDX_MIN 0
+/* Indeks minimum list */
+#define IDX_UNDEF -1
+/* Indeks tak terdefinisi*/
 
-void printDraftEmail(DraftEmail draft_email);
+#define getDraftEmailID(DE) (DE).email_id
+#define getDraftEmailSenderID(DE) (DE).sender_id
+#define getDraftEmailReceiverID(DE) (DE).receiver_id
+#define getDraftEmailCCID(DE) (DE).cc_id
+#define getDraftEmailTimestamp(DE) (DE).timestamp
+#define getDraftEmailSubject(DE) (DE).subject
+#define getDraftEmailBody(DE) (DE).body
+#define getDraftEmailReplyTo(DE) (DE).reply_to
+#define getDraftEmailStatus(DE) (DE).status
 
-void copyDraftEmail(DraftEmail *draft_email_output, DraftEmail *draft_email_copy);
+void createEmptyDraftEmail(DraftEmail *draftEmail);
+
+void createDraftEmail(DraftEmail *draftEmail, Word email_id, Word sender_id, Word receiver_id, Word cc_id, Word subject, Word body, Word reply_to, Word status);
+
+void printBody(DraftEmail draftEmail);
+
+void printDraftEmail(DraftEmail draftEmail);
+
+void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data);
+
+void removeNewLine(char *str);
 
 #endif
