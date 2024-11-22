@@ -22,3 +22,14 @@ void printDraftEmail(DraftEmail draft_email){
     printf("Body: %s\n", draft_email.body.TabWord);
 }
 
+void copyDraftEmail(DraftEmail *draft_email_output, DraftEmail *draft_email_copy){
+    cpyStringToWord(draft_email_copy->email_id.TabWord, &draft_email_output->email_id, true);
+    cpyStringToWord(draft_email_copy->pengirim.email.TabWord, &draft_email_output->pengirim.email, true);
+    cpyStringToWord(draft_email_copy->penerima.email.TabWord, &draft_email_output->penerima.email, true);
+    draft_email_output->is_read_penerima = draft_email_copy->is_read_penerima;
+    cpyStringToWord(draft_email_copy->cc.email.TabWord, &draft_email_output->cc.email, true);
+    draft_email_output->is_read_cc = draft_email_copy->is_read_cc;
+    cpyStringToWord(draft_email_copy->subject.TabWord, &draft_email_output->subject, true);
+    cpyStringToWord(draft_email_copy->body.TabWord, &draft_email_output->body, false);
+};
+

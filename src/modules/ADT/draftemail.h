@@ -21,4 +21,6 @@ void createEmptyDraftEmail(DraftEmail *draft_email);
 
 void printDraftEmail(DraftEmail draft_email);
 
+void copyDraftEmail(DraftEmail *draft_email_output, DraftEmail *draft_email_copy);
+
 #endif
