@@ -1,4 +1,4 @@
-#include "prioqueueinbox.h"
+#include "prioqueue.h"
 #include <stdio.h>
 
 void CreatePrioQueue(PrioQueue *pq){

@@ -7,7 +7,7 @@
 #include "boolean.h"
 #include "mesinkarakter.h"
 #include <stdio.h>
-#include "timestamp.h"
+#include "datetime.h"
 
 #define NMax 999
 #define BLANK ' '
@@ -48,7 +48,7 @@ void CopyWord();
           currentChar adalah karakter sesudah karakter terakhir yang diakuisisi.
           Jika panjang kata melebihi NMax, maka sisa kata "dipotong" */
 
-boolean strcomp(char *str1, char *str2);
+boolean strcomp(char *str1, char *str2, int comparedLength);
 /* Mengembalikan 1 jika str1 sama dengan str2, 0 jika tidak */
 
 void cpyStringToWord (char *value, Word *Output, boolean check_newline);
@@ -67,8 +67,10 @@ char wordToChar(Word word);
 
 boolean wordToBoolean(Word word);
 
-Timestamp wordToTimestamp(Word word);
+DateTime wordToTimestamp(Word word);
 
 void wordToString(Word word, char *buffer);
+
+void charToInt(char *buffer, int *n);
 
 #endif
