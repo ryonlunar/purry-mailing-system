@@ -1,0 +1,145 @@
+#include "mesinkatafile.h"
+
+boolean EndWord;
+Word currentWord;
+
+void IgnoreBlanksFILE(){
+    while (currentChar == BLANK && EOP == false){
+        ADVFILE();
+    }
+};
+
+void STARTWORDFILE(){
+    STARTFILE();
+    IgnoreBlanksFILE();
+    CopyWordFILE();
+};
+
+void ADVWORDFILE(){
+    IgnoreBlanksFILE();
+    CopyWordFILE();
+    // IgnoreBlanksFILE();
+};
+
+void CopyWordFILE(){
+    int i=0;
+      while((currentChar != BLANK) && (i < NMax)){
+         currentWord.TabWord[i] = currentChar;
+         ADVFILE();
+         if(i < NMax){
+            i++;
+         }
+      }
+      currentWord.Length = i;
+      currentWord.TabWord[i] = '\0';
+};
+
+boolean strcompFILE(char *str1, char *str2){
+    int i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0'){
+        if (str1[i] != str2[i]){
+            return false;
+        }
+        i++;
+    }
+    return str1[i] == '\0' && str2[i] == '\0';
+};
+
+void cpyStringToWordFILE(char *value, Word *Output, boolean check_newline){
+    int i = 0;
+    if (check_newline){
+        while (value[i] != '\0' && value[i] != '\n'){
+            Output->TabWord[i] = value[i];
+            i++;
+        }
+    }
+    else{
+        while (value[i] != '\0'){
+            Output->TabWord[i] = value[i]; 
+            i++;
+        }
+    }
+    if (i != 0){
+        Output->TabWord[i] = '\0';
+    }
+    Output->Length = i;
+}
+
+void lowerCaseFILE(char *value){
+    int i = 0;
+    while (value[i] != '\0'){
+        if (value[i] >= 'A' && value[i] <= 'Z'){
+            value[i] += 32;
+        }
+        i++;
+    }
+    value[i] = '\0';
+};
+
+void intToCharFILE(int n, char *buffer){
+    snprintf(buffer, 10, "%d", n);
+};
+
+void printWordFILE(Word word){
+    for (int i = 0; i < word.Length; i++){
+        printf("%c", word.TabWord[i]);
+    }
+};
+
+int wordToIntFILE(Word word){
+    int result = 0;
+    boolean isNegative = false;
+    for (int i = 0; i < word.Length; i++){
+        if(word.TabWord[i] == '-'){
+            isNegative = true;
+        }
+        else{
+            result = result * 10 + (word.TabWord[i] - '0');
+        }
+    }
+    return result * (isNegative ? -1 : 1);
+};
+
+void wordToStringFILE(Word word, char *buffer){
+    for (int i = 0; i < word.Length; i++){
+        buffer[i] = word.TabWord[i];
+    }
+    buffer[word.Length] = '\0';
+};
+
+boolean wordToBooleanFILE(Word word){
+    if (strcompFILE(word.TabWord, "true") || wordToIntFILE(word) == 1){
+        return true;
+    }
+    else if (strcompFILE(word.TabWord, "false") || wordToIntFILE(word) == 0){
+        return false;
+    }
+    else{
+        return false;
+    }
+};
+
+void copyWordwWordFILE(Word *Output , Word *Input){
+    int i = 0;
+    while (i < Input->Length){
+        Output->TabWord[i] = Input->TabWord[i];
+        i++;
+    }
+    Output->Length = i;
+};
+
+DateTime wordToDateTime(Word word){
+    
+}
+
+boolean wordcompFILE(Word word1, Word word2){
+    if (word1.Length != word2.Length){
+        return false;
+    }
+    for (int i = 0; i < word1.Length; i++){
+        if (word1.TabWord[i] != word2.TabWord[i]){
+            return false;
+        }
+    }
+    return true;
+}

@@ -1,0 +1,76 @@
+/* File: mesinkata.h */
+/* Definisi Mesin Word: Model Akuisisi Versi I */
+
+#ifndef __MESINKATA_H__
+#define __MESINKATA_H__
+
+#include "boolean.h"
+#include "mesinkarakterfile.h"
+#include <stdio.h>
+#include "datetime.h"
+
+#define NMax 1001
+#define BLANK '\n'
+
+typedef struct
+{
+   char TabWord[NMax]; /* container penyimpan kata, indeks yang dipakai [0..NMax-1] */
+   int Length;
+} Word;
+
+/* State Mesin Word */
+extern boolean EndWord;
+extern Word currentWord;
+
+void IgnoreBlanksFILE();
+/* Mengabaikan satu atau beberapa BLANK
+   I.S. : currentChar sembarang
+   F.S. : currentChar ≠ BLANK atau currentChar = MARK */
+
+void STARTWORDFILE();
+/* I.S. : currentChar sembarang
+   F.S. : EndWord = true, dan currentChar = MARK;
+          atau EndWord = false, currentWord adalah kata yang sudah diakuisisi,
+          currentChar karakter pertama sesudah karakter terakhir kata */
+
+void ADVWORDFILE();
+/* I.S. : currentChar adalah karakter pertama kata yang akan diakuisisi
+   F.S. : currentWord adalah kata terakhir yang sudah diakuisisi,
+          currentChar adalah karakter pertama dari kata berikutnya, mungkin MARK
+          Jika currentChar = MARK, EndWord = true.
+   Proses : Akuisisi kata menggunakan procedure SalinWord */
+
+void CopyWordFILE();
+/* Mengakuisisi kata, menyimpan dalam currentWord
+   I.S. : currentChar adalah karakter pertama dari kata
+   F.S. : currentWord berisi kata yang sudah diakuisisi;
+          currentChar = BLANK atau currentChar = MARK;
+          currentChar adalah karakter sesudah karakter terakhir yang diakuisisi.
+          Jika panjang kata melebihi NMax, maka sisa kata "dipotong" */
+
+boolean strcompFILE(char *str1, char *str2);
+/* Mengembalikan 1 jika str1 sama dengan str2, 0 jika tidak */
+
+void cpyStringToWordFILE(char *value, Word *Output, boolean check_newline);
+/* Copy ekspresi string ke data type Word */
+
+void lowerCaseFILE(char *value);
+/* Lower case ekspresi string */
+
+void intToCharFILE(int n, char *buffer);
+
+void printWordFILE(Word word);
+
+int wordToIntFILE(Word word);
+
+char wordToCharFILE(Word word);
+
+boolean wordToBooleanFILE(Word word);
+
+// Timestamp wordToTimestampFILE(Word word);
+
+void wordToStringFILE(Word word, char *buffer);
+
+void copyWordwWordFILE(Word *Output , Word *Input);
+
+#endif
