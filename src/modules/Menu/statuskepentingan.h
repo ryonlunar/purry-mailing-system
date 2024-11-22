@@ -5,10 +5,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "../ADT/boolean.h"
-#include "../ADT/matrix.h"
-#include "../ADT/mesinkata.h"
-#include "../ADT/listdindraft.h"
+#include "boolean.h"
+#include "matrix.h"
+#include "mesinkata.h"
+#include "listdindraft.h"
 
 #define MAX_USER 20
 
@@ -29,6 +29,9 @@ int getStatusKepentingan(StatusKepentingan status_kepentingan, int id_pengirim, 
 
 void tambahKepentingan(StatusKepentingan *status_kepentingan, int id_pengirim, int id_penerima);
 /* Menambahkan status kepentingan pengirim terhadap penerima sebanyak 1`*/
+
+void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data);
+/* Mengupdate status kepentingan berdasarkan data email yang dikirim dari user */
 
 void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data);
 /* Mengupdate status kepentingan berdasarkan data email yang dikirim dari user */
