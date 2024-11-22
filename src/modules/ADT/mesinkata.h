@@ -71,6 +71,6 @@ DateTime wordToTimestamp(Word word);
 
 void wordToString(Word word, char *buffer);
 
-void charToInt(char *buffer, int *n);
+int charToInt(char *buffer);
 
 #endif
