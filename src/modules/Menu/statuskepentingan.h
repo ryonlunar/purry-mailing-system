@@ -24,6 +24,9 @@ typedef struct {
 void initStatusKepentingan(StatusKepentingan *status_kepentingan);
 /* Inisialisasi matriks status kepentingan dengan mengisi semua elemen matriks dengan 0 */
 
+int getStatusKepentingan(StatusKepentingan status_kepentingan, int id_pengirim, int id_penerima);
+/* Mengembalikan tingkat kepentingan antara pengirim dan penerima */
+
 void tambahKepentingan(StatusKepentingan *status_kepentingan, int id_pengirim, int id_penerima);
 /* Menambahkan status kepentingan pengirim terhadap penerima sebanyak 1`*/
 
