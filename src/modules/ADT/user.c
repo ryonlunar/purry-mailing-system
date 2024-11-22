@@ -31,3 +31,16 @@ User getUserByID(User *user_data, int n_user, int id){
     }
     return user;
 };
+
+int getIDByEmail(ListStatik daftar_user, int n_user, Word email){
+    int i = 0;
+    while(i<n_user){
+
+        if(strcomp(daftar_user.contents[i].email.TabWord, email.TabWord, email.Length)){
+            return charToInt(daftar_user.contents[i].id.TabWord);
+        }
+
+        i+=1;
+    }
+    return -1;
+}

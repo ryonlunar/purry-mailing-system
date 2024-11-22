@@ -2,6 +2,7 @@
 #define __USER_H_
 
 #include "mesinkata.h"
+#include "listuserstatik.h"
 
 typedef struct 
 {
@@ -18,5 +19,7 @@ void copyUser(User *user1, User *user2);
 boolean isUserEqual(User user1, User user2);
 
 User getUserByID(User *user_data, int n_user, int id);
+
+int getIDByEmail(ListStatik daftar_user, Word email);
 
 #endif
