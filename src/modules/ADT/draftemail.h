@@ -6,7 +6,7 @@
 #include "mesinkarakterfile.h"
 #include "stdlib.h"
 #include "stdio.h"
-#include "timestamp.h"
+#include "datetime.h"
 #include "listdindraft.h"
 
 typedef struct
@@ -15,11 +15,12 @@ typedef struct
     int sender_id;
     int receiver_id;
     int cc_id;
-    Timestamp timestamp;
+    DateTime timestamp;
     Word subject;
     Word body;
     int reply_to;
-    boolean status;
+    boolean status_penerima;
+    boolean status_cc;
 } DraftEmail;
 
 /*  Kamus Umum */
@@ -36,11 +37,12 @@ typedef struct
 #define getDraftEmailSubject(DE) (DE).subject
 #define getDraftEmailBody(DE) (DE).body
 #define getDraftEmailReplyTo(DE) (DE).reply_to
-#define getDraftEmailStatus(DE) (DE).status
+#define getDraftEmailStatus(DE) (DE).status_penerima
+#define getDraftEmailStatusCC(DE) (DE).status_cc
 
 void createEmptyDraftEmail(DraftEmail *draftEmail);
 
-void createDraftEmail(DraftEmail *draftEmail, Word email_id, Word sender_id, Word receiver_id, Word cc_id, Word subject, Word body, Word reply_to, Word status);
+void createDraftEmail(DraftEmail *draftEmail, Word email_id, Word sender_id, Word receiver_id, Word cc_id, Word subject, Word body, Word reply_to, Word status, Word status_cc);
 
 void printBody(DraftEmail draftEmail);
 

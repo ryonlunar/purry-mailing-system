@@ -12,4 +12,11 @@ typedef struct
 
 void createEmptyUser(User *user);
 
+void copyUser(User *user1, User *user2);
+/* Copy user2 to user1 */
+
+boolean isUserEqual(User user1, User user2);
+
+User getUserByID(User *user_data, int n_user, int id);
+
 #endif

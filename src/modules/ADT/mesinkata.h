@@ -6,6 +6,8 @@
 
 #include "boolean.h"
 #include "mesinkarakter.h"
+#include <stdio.h>
+#include "datetime.h"
 
 #define NMax 999
 #define BLANK ' '
@@ -56,5 +58,19 @@ void lowerCase (char *value);
 /* Lower case ekspresi string */
 
 void intToChar(int n, char *buffer);
+
+void printWord(Word word);
+
+int wordToInt(Word word);
+
+char wordToChar(Word word);
+
+boolean wordToBoolean(Word word);
+
+DateTime wordToTimestamp(Word word);
+
+void wordToString(Word word, char *buffer);
+
+void charToInt(char *buffer, int *n);
 
 #endif

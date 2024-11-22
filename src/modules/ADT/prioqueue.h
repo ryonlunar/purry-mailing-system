@@ -5,12 +5,13 @@
 #define PRIOQUEUE_H
 
 #include "boolean.h"
+#include "draftemail.h"
 
 #define IDX_UNDEF -1
 #define CAPACITY 100
 
 /* Definisi elemen dan address */
-typedef int ElType;
+typedef DraftEmail ElType;
 typedef struct {
 	ElType buffer[CAPACITY]; 
 	int idxHead;
@@ -44,20 +45,20 @@ int length(PrioQueue pq);
 /* Mengirimkan banyaknya elemen prioqueue. Mengirimkan 0 jika pq kosong. */
 
 /* *** Primitif Add/Delete *** */
-void enqueue(PrioQueue *pq, ElType val);
+void enqueue(PrioQueue *pq, ElType newEmail);
 /* Proses: Menambahkan val pada pq dengan aturan FIFO */
 /* I.S. pq mungkin kosong, tabel penampung elemen pq TIDAK penuh */
 /* F.S. val disisipkan pada posisi yang sesuai, IDX_TAIL "mundur" dalam buffer melingkar.,
         pq terurut mengecil */
 
-void dequeue(PrioQueue *pq, ElType *val);
+void dequeue(PrioQueue *pq, ElType *newEmail);
 /* Proses: Menghapus val pada pq dengan aturan FIFO */
 /* I.S. pq tidak mungkin kosong */
 /* F.S. val = nilai elemen HEAD pd I.S., IDX_HEAD "mundur";
         pq mungkin kosong */
 
 /* *** Display Queue *** */
-void displayPrioQueue(PrioQueue pq);
+//void displayPrioQueue(PrioQueue pq);
 /* Proses : Menuliskan isi PrioQueue dengan traversal, PrioQueue ditulis di antara kurung 
    siku; antara dua elemen dipisahkan dengan separator "koma", tanpa tambahan 
    karakter di depan, di tengah, atau di belakang, termasuk spasi dan enter */
