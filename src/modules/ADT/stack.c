@@ -16,13 +16,13 @@ boolean IsFull(Stack S){
 void Push(Stack *S, infotype X){
     if (!IsFull(*S)){
         Top(*S)++;
-        InfoTop(*S) = X;
+        copyDraftEmail(&InfoTop(*S), &X);
     }
 };
 
 void Pop(Stack *S, infotype *X){
     if (!IsEmpty(*S)){
-        *X = InfoTop(*S);
+        copyDraftEmail(&(*X), &InfoTop(*S));
         Top(*S)--;
     }
 };
