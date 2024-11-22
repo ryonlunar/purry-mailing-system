@@ -1,8 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "boolean.h"
-#include "matrix.h"
-#include "mesinkata.h"
 #include "statuskepentingan.h"
 // #include "matrix.c"
 
@@ -13,6 +10,10 @@ void initStatusKepentingan(StatusKepentingan *S){
             setElmt((&MATRIX(*S)), i, j, 0);
         }
     }
+}
+
+int getStatusKepentingan(StatusKepentingan status_kepentingan, int id_pengirim, int id_penerima){
+    return getElmt(MATRIX(status_kepentingan), id_pengirim - 1, id_penerima - 1);
 }
 
 void tambahKepentingan(StatusKepentingan *S, int id_pengirim, int id_penerima){
@@ -42,8 +43,8 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
 
     // Menampilkan kolom penerima
     printf("| ID |");
-    for (j = 1; j <= N_USER(S); j++){
-        printf(" %02d |", j);
+    for (j = 0; j < N_USER(S); j++){
+        printf(" %02d |", j + 1);
     }
     printf("\n");
 
@@ -56,9 +57,12 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
 
 
     // Menampilkan baris pengirim
-    for (i = 1; i <= N_USER(S); i++){
-        printf("| %02d |", i);
-        displayRowMatrix(MATRIX(S), i - 1, N_USER(S));
+    for (i = 0; i < N_USER(S); i++){
+        printf("| %02d |", i + 1);
+        for (j = 0; j < N_USER(S); j++){
+            printf(" %02d |", ELMT(MATRIX(S), i, j));
+        }
+        printf("\n");
     }
     
     // batas
@@ -70,7 +74,7 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
     
 }
 
-/*
+
 int main(){
     StatusKepentingan S;
     initStatusKepentingan(&S);
@@ -81,4 +85,3 @@ int main(){
     tambahKepentingan(&S, 3, 5);
     displayStatusKepentingan(S, 5);
 }
-*/

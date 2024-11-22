@@ -72,11 +72,3 @@ void readMatrix(Matrix *m, int nRow, int nCol){
         }
     }
 }
-
-void displayRowMatrix(Matrix m, int row, int col){
-    int j;
-    for (j = 0; j < col; j++){
-        printf(" %02d |", ELMT(m, row, j));
-    }
-    printf("\n");
-}
