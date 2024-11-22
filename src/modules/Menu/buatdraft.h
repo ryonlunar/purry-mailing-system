@@ -4,8 +4,7 @@
 #include "draftemail.h"
 #include "prioqueue.h"
 #include "stack.h"
-#include "listuserstatik.h"
 
-void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox);
+void onOpenDraftEmail(User user, PrioQueue *daftarInbox);
 
 #endif

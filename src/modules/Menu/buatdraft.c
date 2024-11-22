@@ -2,16 +2,19 @@
 #include "mesinkata.h"
 #include "user.h"
 
-void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox){
+void onOpenDraftEmail(User user, PrioQueue *daftarInbox){
 
-    Stack current_email_draft;
-    CreateEmpty(&current_email_draft);
+    //printf("sini doang\n");
+
+    Stack currentEmailDraft;
+    CreateEmpty(&currentEmailDraft);
 
     Stack undoRedo;
     CreateEmpty(&undoRedo);
 
     DraftEmail temp;
-    createEmptyDraftEmail(&temp);
+    
+    //printf("masuk sini\n");
 
     while(1){
 
@@ -22,11 +25,11 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             printf("Masukkan Email Penerima: ");
             STARTWORD();
-            newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
+            newestDraft.penerima.email = currentWord;
 
             printf("Masukkan Penerima CC: ");
             STARTWORD();
-            newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
+            newestDraft.cc.email = currentWord;
 
             printf("Masukkan Subjek: ");
             STARTWORD();
@@ -36,9 +39,9 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             STARTWORD();
             newestDraft.body = currentWord;
 
-            setToCurrentTime(&newestDraft.timestamp);
+            currentDateTime(&newestDraft.timestamp);
 
-            Push(&current_email_draft, newestDraft);
+            Push(&currentEmailDraft, newestDraft);
 
             printf("Draft berhasil dibuat\n\n");
 
@@ -50,15 +53,15 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
         }else if(strcomp("UBAH_DRAFT", currentWord.TabWord, currentWord.Length)){
 
-            DraftEmail newestDraft = InfoTop(current_email_draft);
+            DraftEmail newestDraft = InfoTop(currentEmailDraft);
 
             printf("Masukkan Email Penerima: ");
             STARTWORD();
-            newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
+            newestDraft.penerima.email = currentWord;
 
             printf("Masukkan Penerima CC: ");
             STARTWORD();
-            newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
+            newestDraft.cc.email = currentWord;
 
             printf("Masukkan Subjek: ");
             STARTWORD();
@@ -68,32 +71,30 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             STARTWORD();
             newestDraft.body = currentWord;
 
-            setToCurrentTime(&newestDraft.timestamp);
+            currentDateTime(&newestDraft.timestamp);
 
-            Push(&current_email_draft, newestDraft);
+            Push(&currentEmailDraft, newestDraft);
 
-            printf("Draft berhasil diubah\n\n");     
+            printf("Draft berhasil dibuat\n\n");            
 
         }else if(strcomp("KIRIM_DRAFT", currentWord.TabWord, currentWord.Length)){
 
-            setToCurrentTime(&InfoTop(current_email_draft).timestamp);
+            currentDateTime(&InfoTop(currentEmailDraft).timestamp);
 
-            enqueue(&(*daftar_inbox), InfoTop(current_email_draft));
+            enqueue(&(*daftarInbox), InfoTop(currentEmailDraft));
 
             printf("Draft Email berhasil dikirim!\n\n");
 
-            break;
-
         }else if(strcomp("LIHAT_DRAFT", currentWord.TabWord, currentWord.Length)){
 
-            printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
-            printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
-            printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
-            printf("Body: \n%s\n", InfoTop(current_email_draft).body.TabWord);
+            printf("Email Penerima: %s\n", InfoTop(currentEmailDraft).penerima.email.TabWord);
+            printf("Penerima CC: %s\n", InfoTop(currentEmailDraft).cc.email.TabWord);
+            printf("Subjek: %s\n", InfoTop(currentEmailDraft).subject.TabWord);
+            printf("Body: \n%s\n", InfoTop(currentEmailDraft).body.TabWord);
 
         }else if(strcomp("UNDO", currentWord.TabWord, currentWord.Length)){
 
-            Pop(&current_email_draft, &temp);
+            Pop(&currentEmailDraft, &temp);
             Push(&undoRedo, temp);
 
             printf("Perubahan berhasil di-undo\n\n");
@@ -101,7 +102,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
         }else if(strcomp("REDO", currentWord.TabWord, currentWord.Length)){
 
             Pop(&undoRedo, &temp);
-            Push(&current_email_draft, temp);
+            Push(&currentEmailDraft, temp);
 
             printf("Perubahan berhasil di-redo\n\n");
         }
