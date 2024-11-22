@@ -12,9 +12,9 @@ void STARTFILE(char * path) {
     ADVFILE();
 }
 void ADVFILE() {
-    retvalFILE = fscanf(open_file, "%c", &currentCharFILE);
+    retval = fscanf(pita, "%c", &currentChar);
     // printf("%c", currentChar);
-    EOPFILE = (retvalFILE == EOF);
+    EOP = (retval == EOF);
     // printf("%c", currentChar);
     if (EOPFILE) fclose(open_file);
 }

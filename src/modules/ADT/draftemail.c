@@ -1,5 +1,5 @@
 #include "draftemail.h"
-ListDin draft_email_data;
+
 // how to run: gcc draftemail.c mesinkatafile.c mesinkarakterfile.c datetime.c listdindraft.c
 
 void createEmptyDraftEmail(DraftEmail *draftEmail){
@@ -84,16 +84,12 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path
         // printf("%d\n", new_draft_email.reply_to);
         ADVWORDFILE();
 
-        new_draft_email.status_penerima = wordToBooleanFILE(currentWordFILE);
+        new_draft_email.status_penerima = wordToBooleanFILE(currentWord);
         ADVWORDFILE();
 
-        new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
-        ADVWORDFILE();
-
-        new_draft_email.star = wordToBooleanFILE(currentWordFILE);
+        new_draft_email.status_cc = wordToBooleanFILE(currentWord);
         ADVWORDFILE();
         // printf("i:%d\n", i);
-        // printDraftEmail(new_draft_email);printf("\n");
         insertLastDin(draft_email_data, new_draft_email);
     }
 
@@ -118,14 +114,10 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
 //     CreateListDin(&draft_email_data, 100);
 //     int n_draft_email;
 
-//     readDraftEmailCFG(&n_draft_email, &draft_email_data, "../../../config/default");
-//     int neff = NEFFDin(draft_email_data);
-//     for (int i = 0; i < n_draft_email; i++){
-//         printDraftEmail(draft_email_data.buffer[i]);printf("\n");
-//     }
-
-//     // DraftEmail copy_draft_email;
-//     // copyDraftEmail(&copy_draft_email, &draft_email_data.buffer[0]);
-//     // printDraftEmail(copy_draft_email);
-//     return 0;
-// }
+    readDraftEmailCFG(&n_draft_email, &draft_email_data);
+    int neff = NEFFDin(draft_email_data);
+    for (int i = 0; i < n_draft_email; i++){
+        printDraftEmail(draft_email_data.buffer[i]);
+    }
+    return 0;
+}
