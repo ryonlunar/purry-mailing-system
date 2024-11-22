@@ -10,7 +10,7 @@
 #define CAPACITY 100
 
 /* Definisi elemen dan address */
-typedef int ElType;
+typedef DraftEmail ElType;
 typedef struct {
 	ElType buffer[CAPACITY]; 
 	int idxHead;
@@ -57,7 +57,7 @@ void dequeue(PrioQueue *pq, ElType *val);
         pq mungkin kosong */
 
 /* *** Display Queue *** */
-void displayPrioQueue(PrioQueue pq);
+//void displayPrioQueue(PrioQueue pq);
 /* Proses : Menuliskan isi PrioQueue dengan traversal, PrioQueue ditulis di antara kurung 
    siku; antara dua elemen dipisahkan dengan separator "koma", tanpa tambahan 
    karakter di depan, di tengah, atau di belakang, termasuk spasi dan enter */
