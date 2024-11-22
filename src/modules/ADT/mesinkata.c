@@ -94,10 +94,12 @@ void intToChar(int n, char *buffer){
     snprintf(buffer, 10, "%d", n);
 };
 
-void charToInt(char *buffer, int *n){
+int charToInt(char *buffer){
+    int n;
     int i = 0;
     while (buffer[i] != '\0'){
-        *n = *n * 10 + (buffer[i] - '0');
+        n = n * 10 + (buffer[i] - '0');
         i++;
     }
+    return n;
 };
