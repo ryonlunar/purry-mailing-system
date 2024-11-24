@@ -1,10 +1,10 @@
 #include "mesinkatafile.h"
 
-boolean EndWord;
-Word currentWord;
+boolean EndWordFILE;
+Word currentWordFILE;
 
 void IgnoreBlanksFILE(){
-    while (currentChar == BLANK && EOP == false){
+    while (currentCharFILE == BLANK && EOPFILE == false){
         ADVFILE();
     }
 };
@@ -23,15 +23,19 @@ void ADVWORDFILE(){
 
 void CopyWordFILE(){
     int i=0;
-      while((currentChar != BLANK) && (i < NMax)){
-         currentWord.TabWord[i] = currentChar;
+      while((currentCharFILE != BLANK) && (i < NMax)){
+        if(currentCharFILE == '\\'){
+            currentWordFILE.TabWord[i] = '\n';
+         }else{
+            currentWordFILE.TabWord[i] = currentCharFILE;
+         }
          ADVFILE();
          if(i < NMax){
             i++;
          }
       }
-      currentWord.Length = i;
-      currentWord.TabWord[i] = '\0';
+      currentWordFILE.Length = i;
+      currentWordFILE.TabWord[i] = '\0';
 };
 
 boolean strcompFILE(char *str1, char *str2){
@@ -142,4 +146,54 @@ boolean wordcompFILE(Word word1, Word word2){
         }
     }
     return true;
+}
+
+DateTime wordToDateTimeFILE(Word word){
+    DateTime result;
+    createEmptyDateTime(&result);
+    int i = 0;
+    while (word.TabWord[i] != '-'){
+        result.year = result.year * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    i++;
+
+    while (word.TabWord[i] != '-'){
+        result.month = result.month * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    i++;
+
+    while (word.TabWord[i] != ' '){
+        result.day = result.day * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    i++;
+
+    while (word.TabWord[i] != ':'){
+        result.hour = result.hour * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    i++;
+
+    while (word.TabWord[i] != ':'){
+        result.minute = result.minute * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    i++;
+
+    while (i < word.Length){
+        result.second = result.second * 10 + (word.TabWord[i] - '0');
+        i++;
+    }
+    return result;
+}
+
+void addPathToFILE(Word word, char *path){
+    int i = 0;
+    while (i < word.Length){
+        path[i] = word.TabWord[i];
+        i++;
+    }
+    path[i] = '\0';
 }

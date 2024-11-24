@@ -19,8 +19,8 @@ typedef struct
 } Word;
 
 /* State Mesin Word */
-extern boolean EndWord;
-extern Word currentWord;
+extern boolean EndWordFILE;
+extern Word currentWordFILE;
 
 void IgnoreBlanksFILE();
 /* Mengabaikan satu atau beberapa BLANK
@@ -67,7 +67,7 @@ char wordToCharFILE(Word word);
 
 boolean wordToBooleanFILE(Word word);
 
-// Timestamp wordToTimestampFILE(Word word);
+DateTime wordToDateTimeFILE(Word word);
 
 void wordToStringFILE(Word word, char *buffer);
 
