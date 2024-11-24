@@ -84,10 +84,10 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path
         // printf("%d\n", new_draft_email.reply_to);
         ADVWORDFILE();
 
-        new_draft_email.status_penerima = wordToBooleanFILE(currentWord);
+        new_draft_email.status_penerima = wordToBooleanFILE(currentWordFILE);
         ADVWORDFILE();
 
-        new_draft_email.status_cc = wordToBooleanFILE(currentWord);
+        new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
         ADVWORDFILE();
         // printf("i:%d\n", i);
         insertLastDin(draft_email_data, new_draft_email);
@@ -114,10 +114,14 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
 //     CreateListDin(&draft_email_data, 100);
 //     int n_draft_email;
 
-    readDraftEmailCFG(&n_draft_email, &draft_email_data);
-    int neff = NEFFDin(draft_email_data);
-    for (int i = 0; i < n_draft_email; i++){
-        printDraftEmail(draft_email_data.buffer[i]);
-    }
-    return 0;
-}
+//     readDraftEmailCFG(&n_draft_email, &draft_email_data);
+//     int neff = NEFFDin(draft_email_data);
+//     for (int i = 0; i < n_draft_email; i++){
+//         printDraftEmail(draft_email_data.buffer[i]);printf("\n");
+//     }
+
+//     // DraftEmail copy_draft_email;
+//     // copyDraftEmail(&copy_draft_email, &draft_email_data.buffer[0]);
+//     // printDraftEmail(copy_draft_email);
+//     return 0;
+// }
