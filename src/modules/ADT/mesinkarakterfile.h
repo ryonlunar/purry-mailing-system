@@ -8,8 +8,8 @@
 
 #define MARKFILE '\n'
 /* State Mesin */
-extern char currentChar;
-extern boolean EOP;
+extern char currentCharFILE;
+extern boolean EOPFILE;
 
 void STARTFILE();
 /* Mesin siap dioperasikan. Pita disiapkan untuk dibaca.

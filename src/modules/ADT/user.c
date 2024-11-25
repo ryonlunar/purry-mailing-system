@@ -23,9 +23,10 @@ boolean isUserEqual(User user1, User user2){
 
 User getUserByID(User *user_data, int n_user, int id){
     User user;
+    int num;
     createEmptyUser(&user);
     for (int i = 0; i < n_user; i++){
-        if (atoi(user_data[i].id.TabWord) == id){
+        if (charToInt(user_data[i].id.TabWord) == id){
             return user_data[i];
         }
     }

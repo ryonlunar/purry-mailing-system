@@ -1,20 +1,20 @@
 #include "mesinkarakterfile.h"
 #include <stdio.h>
 
-char currentChar;
-boolean EOP;
+char currentCharFILE;
+boolean EOPFILE;
 
-static FILE *pita;
+static FILE *open_file;
 static int retval;
 
 void STARTFILE() {
-    pita = fopen("../../../config/email.config", "r");
+    open_file = fopen("../../../config/email.config", "r");
     ADVFILE();
 }
 void ADVFILE() {
-    retval = fscanf(pita, "%c", &currentChar);
-    printf("%c", currentChar);
-    EOP = (currentChar == EOF);
+    retval = fscanf(open_file, "%c", &currentCharFILE);
     // printf("%c", currentChar);
-    if (EOP) fclose(pita);
+    EOPFILE = (retval == EOF);
+    // printf("%c", currentChar);
+    if (EOPFILE) fclose(open_file);
 }

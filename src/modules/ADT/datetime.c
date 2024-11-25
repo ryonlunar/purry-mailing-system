@@ -76,3 +76,7 @@ boolean isEarlierThan(DateTime dt1, DateTime dt2){
 
     }
 }
+
+void printDateTime(DateTime dt){
+    printf("%04d-%02d-%02d %02d:%02d:%02d", dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second);
+}
