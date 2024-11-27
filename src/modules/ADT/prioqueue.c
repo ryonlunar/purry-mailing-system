@@ -37,7 +37,7 @@ void enqueue(PrioQueue *pq, ElType newEmail){
     while (i != IDX_HEAD(*pq)){
         i = (i + CAPACITY) % CAPACITY;
         int ilast = (i - 1 + CAPACITY) % CAPACITY;
-        if (isEarlierThan(pq->buffer[i].timestamp,pq->buffer[ilast].timestamp)){
+        if (!isEarlierThan(pq->buffer[i].timestamp,pq->buffer[ilast].timestamp)){
             copyDraftEmail(&copy,&pq->buffer[i]);
             copyDraftEmail(&pq->buffer[i],&pq->buffer[ilast]);
             copyDraftEmail(&pq->buffer[ilast],&copy);
