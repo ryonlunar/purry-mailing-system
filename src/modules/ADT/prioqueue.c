@@ -76,6 +76,33 @@ void enqueueDesc(PrioQueue *pq, ElType newEmail){
     }
 };
 
+void enqueueDesc(PrioQueue *pq, ElType newEmail){
+    DraftEmail copy;
+
+    createEmptyDraftEmail(&copy);
+
+    if (isEmpty(*pq)) {
+        IDX_HEAD(*pq) = 0;
+    }
+    IDX_TAIL(*pq) = (IDX_TAIL(*pq) + 1) % CAPACITY;
+    TAIL(*pq) = newEmail;
+    
+    int i = IDX_TAIL(*pq);
+    while (i != IDX_HEAD(*pq)){
+        i = (i + CAPACITY) % CAPACITY;
+        int ilast = (i - 1 + CAPACITY) % CAPACITY;
+        if (isEarlierThan(pq->buffer[i].timestamp,pq->buffer[ilast].timestamp)){
+            copyDraftEmail(&copy,&pq->buffer[i]);
+            copyDraftEmail(&pq->buffer[i],&pq->buffer[ilast]);
+            copyDraftEmail(&pq->buffer[ilast],&copy);
+        }
+        else {
+            break;
+        }
+        i--;
+    }
+};
+
 void dequeue(PrioQueue *pq, ElType *newEmail){
     *newEmail = HEAD(*pq);
     if (IDX_HEAD(*pq) == IDX_TAIL(*pq)) {
