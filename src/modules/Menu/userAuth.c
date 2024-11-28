@@ -275,3 +275,13 @@ void incrementID(char *id){
     intToChar(n, id);
 };
 
+void readUserCFG(User *user_data, int *n_user){
+    int i = 0;
+    while (id[i] != '\0'){
+        i++;
+    }
+    int n = charToInt(id);
+    n++;
+    intToChar(n, id);
+};
+
