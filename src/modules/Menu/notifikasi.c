@@ -1,6 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "notifikasi.h"
+#include "prioqueue.h"
+#include "datetime.h"
+#include "mesinkata.h"
+#include "mesinkatafile.h"
+#include "listdindraft.h"
+#include "draftemail.h"
+#include "statuskepentingan.h"
 
 void notifikasi(PrioQueue email_masuk, ListDin email_data){
     PrioQueue notif_biasa, notif_penting;
@@ -11,25 +18,38 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
     initStatusKepentingan(&S);
     updateStatusKepentingan(&S, email_data);
 
-    // Memfilter email masuk yang belum dibaca berdasarkan tingkat kepentingan
     if (isEmpty(email_masuk)){
         printf("Tidak ada notifikasi.\n");
     }
     else {
+        // Memfilter email masuk yang belum dibaca berdasarkan tingkat kepentingan
+        DraftEmail email;
+        printf("Notifikasi:\n");
         while (!isEmpty(email_masuk)){
-            DraftEmail email;
             dequeue(&email_masuk, &email);
             if (email.status_penerima == false || email.status_cc == false){
                 if (getStatusKepentingan(S, email.sender_id, email.receiver_id) > MAX_IMPORTANCE || getStatusKepentingan(S, email.sender_id, email.cc_id) > MAX_IMPORTANCE){
-                    enqueue(&notif_penting, email);
+                    enqueueAsc(&notif_penting, email);
                 }
                 else {
-                    enqueue(&notif_biasa, email);
+                    enqueueAsc(&notif_biasa, email);
                 }
             }
         }
+        // Menampilkan notifikasi
+        while (!isEmpty(notif_penting)){
+            dequeue(&notif_penting, &email);
+            printDateTime(email.timestamp);
+            printf(" [IMPORTANT] ");
+            printWordFILE(email.subject);
+            printf("\n");
+        }
+        while (!isEmpty(notif_biasa)){
+            dequeue(&notif_biasa, &email);
+            printDateTime(email.timestamp);
+            printf(" ");
+            printWordFILE(email.subject);
+            printf("\n");
+        }
     }
-
-    // Menampilkan notifikasi 
-    
 }

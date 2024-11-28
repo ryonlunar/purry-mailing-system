@@ -266,7 +266,13 @@ boolean passwordValid(Word password){
 };
 
 void incrementID(char *id){
-
+    int i = 0;
+    while (id[i] != '\0'){
+        i++;
+    }
+    int n = charToInt(id);
+    n++;
+    intToChar(n, id);
 };
 
 void readUserCFG(User *user_data, int *n_user){
