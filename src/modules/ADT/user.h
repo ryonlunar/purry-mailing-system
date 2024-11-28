@@ -20,6 +20,8 @@ boolean isUserEqual(User user1, User user2);
 
 User getUserByID(User *user_data, int n_user, int id);
 
-int getIDByEmail(ListStatik daftar_user, Word email);
+int getIDByEmail(ListStatik daftar_user, int n_user, Word email);
+
+Word getEmailByID(ListStatik daftar_user, int n_user, int id);
 
 #endif
