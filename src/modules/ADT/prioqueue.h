@@ -45,7 +45,13 @@ int length(PrioQueue pq);
 /* Mengirimkan banyaknya elemen prioqueue. Mengirimkan 0 jika pq kosong. */
 
 /* *** Primitif Add/Delete *** */
-void enqueue(PrioQueue *pq, ElType newEmail);
+void enqueueAsc(PrioQueue *pq, ElType newEmail);
+/* Proses: Menambahkan val pada pq dengan aturan FIFO */
+/* I.S. pq mungkin kosong, tabel penampung elemen pq TIDAK penuh */
+/* F.S. val disisipkan pada posisi yang sesuai, IDX_TAIL "mundur" dalam buffer melingkar.,
+        pq terurut membesar */
+
+void enqueueDesc(PrioQueue *pq, ElType newEmail);
 /* Proses: Menambahkan val pada pq dengan aturan FIFO */
 /* I.S. pq mungkin kosong, tabel penampung elemen pq TIDAK penuh */
 /* F.S. val disisipkan pada posisi yang sesuai, IDX_TAIL "mundur" dalam buffer melingkar.,
