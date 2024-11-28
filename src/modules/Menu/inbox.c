@@ -1,13 +1,108 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "boolean.h"
+#include "mesinkata.h"
 #include "inbox.h"
+
+void openInbox(PrioQueue *inbox, ListDin *star){
+    int page;
+    int pagestar;
+    int totalpage = length(*inbox)/5;
+    if (length(*inbox)%5 != 0){
+        totalpage += 1;
+    }
+    int totalpagestar = listLengthDin(*star)/5;
+    if (listLengthDin(*star)%5 != 0){
+        totalpagestar += 1;
+    }
+
+    while(1){
+        if (strcomp("DAFTAR_INBOX", currentWord.TabWord, currentWord.Length)){
+            page = 1;
+            displayPageInbox(*inbox,page);
+            printf(">> ");
+            STARTWORD();
+            printf("\n");
+            while(strcomp("LANJUT",currentWord.TabWord, currentWord.Length) || strcomp("SEBELUM",currentWord.TabWord, currentWord.Length)){
+                if (strcomp("LANJUT",currentWord.TabWord, currentWord.Length)){
+                    page++;
+                    if (page > totalpage){
+                        page--;
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        printf("|                        Anda sudah berada di page paling akhir                         |\n");
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        displayPageInbox(*inbox,page);
+                    } else {
+                        displayPageInbox(*inbox,page);
+                    }
+                } else if (strcomp("SEBELUM",currentWord.TabWord, currentWord.Length)){
+                    page--;
+                    if (page == 0){
+                        page++;
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        printf("|                         Anda sudah berada di page paling awal                         |\n");
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        displayPageInbox(*inbox,page);
+                    } else {
+                        displayPageInbox(*inbox,page);
+                    }
+                }
+                printf(">> ");
+                STARTWORD();
+                printf("\n");
+            }
+        } else if (strcomp("BACA_PESAN",currentWord.TabWord, currentWord.Length)){
+            ADVWORD();
+            //belum selesai
+        } else if (strcomp("DAFTAR_STARRED",currentWord.TabWord, currentWord.Length)){
+            pagestar = 1;
+            displayPageStarred(*star,pagestar);
+            printf(">> ");
+            STARTWORD();
+            printf("\n");
+            while(strcomp("LANJUT",currentWord.TabWord, currentWord.Length) || strcomp("SEBELUM",currentWord.TabWord, currentWord.Length)){
+                if (strcomp("LANJUT",currentWord.TabWord, currentWord.Length)){
+                    pagestar++;
+                    if (pagestar > totalpagestar){
+                        pagestar--;
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        printf("|                        Anda sudah berada di page paling akhir                         |\n");
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        displayPageStarred(*star,page);
+                    } else {
+                        displayPageStarred(*star,page);
+                    }
+                } else if (strcomp("SEBELUM",currentWord.TabWord, currentWord.Length)){
+                    pagestar--;
+                    if (pagestar == 0){
+                        pagestar++;
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        printf("|                         Anda sudah berada di page paling awal                         |\n");
+                        printf("[---------------------------------------------------------------------------------------]\n");
+                        displayPageStarred(*star,page);
+                    } else {
+                        displayPageStarred(*star,page);
+                    }
+                }
+                printf(">> ");
+                STARTWORD();
+                printf("\n");
+            }
+        } else if (strcomp("STAR",currentWord.TabWord, currentWord.Length)){
+            //belum selesai
+        } else if (strcomp("UNSTAR",currentWord.TabWord, currentWord.Length)){
+            //belum selesai
+        } else if (strcomp("KELUAR",currentWord.TabWord, currentWord.Length)){
+            //manggil main()
+        }
+    }
+}
 
 void displayPageInbox(PrioQueue inbox, int page){
     if (isEmpty(inbox)){
         printf("[-----------------------------------[ Daftar Inbox ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
-        printf("|                                INBOX anda masih kosong                                |\n");
+        printf("|                                INBOX Anda masih kosong                                |\n");
         printf("[---------------------------------------------------------------------------------------]\n");
     }
     else {
@@ -17,7 +112,7 @@ void displayPageInbox(PrioQueue inbox, int page){
         printf("| %-9s| %-10s| %-22s| %-7s| %-20s| %-8s|\n", "Email ID", "Subject", "Pengirim", "Status", "Timestamp", "Starred");
         
         int i = page*5 - 5;
-        int totalpage = page/5;
+        int totalpage = length(inbox)/5;
         if (length(inbox)%5 != 0){
             totalpage += 1;
         }
@@ -54,7 +149,7 @@ void displayPageStarred(ListDin star, int page){
     if (isEmptyDin(star)){
         printf("[-----------------------------------[ Daftar Starred ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
-        printf("|                                Starred anda masih kosong                                |\n");
+        printf("|                                Starred Anda masih kosong                                |\n");
         printf("[---------------------------------------------------------------------------------------]\n");
     }
     else {
@@ -117,10 +212,6 @@ void deleteStar(ListDin *star, int idx){
     star->nEff--; 
 }
 
-void processCommand(PrioQueue *Inbox, ListDin *Star, char *command){
-    // lanjut besok tidur dulu
-}
-
 boolean isEmailInInbox(PrioQueue inbox, int id){
     boolean found = false;
     int i = IDX_HEAD(inbox);
@@ -134,7 +225,7 @@ boolean isEmailInInbox(PrioQueue inbox, int id){
     return found;
 }
 
-boolean isEmailStarred(ListDin star, int id){
+int isEmailStarred(ListDin star, int id){
     for (int i = 0; i<listLengthDin(star);i++){
         if (star.buffer[i].email_id == id){
             return i;

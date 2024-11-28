@@ -11,6 +11,9 @@
 
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
+void openInbox(PrioQueue *Inbox, ListDin *Star);
+/* Memproses input perintah dari user */
+
 void displayPageInbox(PrioQueue pq, int page);
 /* Menampilkan halaman inbox berdasarkan page */
 
@@ -26,8 +29,6 @@ void unstar(PrioQueue *Inbox, ListDin *Star, int id);
 void deleteStar(ListDin *star, int idx);
 /* Menghapus elemen ke-idx pada listdin untuk melakukan unstar*/
 
-void processCommand(PrioQueue *Inbox, ListDin *Star, char *command);
-/* Memproses input perintah dari user */
 
 boolean isEmailInInbox(PrioQueue Inbox, int id);
 /* Mengecek apakah email ada di daftar inbox */
