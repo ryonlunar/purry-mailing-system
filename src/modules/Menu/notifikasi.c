@@ -29,10 +29,10 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
             dequeue(&email_masuk, &email);
             if (email.status_penerima == false || email.status_cc == false){
                 if (getStatusKepentingan(S, email.sender_id, email.receiver_id) > MAX_IMPORTANCE || getStatusKepentingan(S, email.sender_id, email.cc_id) > MAX_IMPORTANCE){
-                    enqueue(&notif_penting, email);
+                    enqueueAsc(&notif_penting, email);
                 }
                 else {
-                    enqueue(&notif_biasa, email);
+                    enqueueAsc(&notif_biasa, email);
                 }
             }
         }
