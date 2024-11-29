@@ -52,6 +52,10 @@ boolean isFullDin(ListDin l){
     return(NEFFDin(l) == CAPACITYDin(l));
 };
 
+void insertAtDin(ListDin *l, int idx){
+    
+};
+
 void insertLastDin(ListDin *l, DraftEmail val) {
     // printf("NEFF: %d\n", NEFFDin(*l));
     if (NEFFDin(*l) >= CAPACITYDin(*l) / 2) {

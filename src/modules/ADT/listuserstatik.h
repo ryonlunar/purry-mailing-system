@@ -7,24 +7,28 @@
 #define LISTUSERSTATIK_H
 
 #include "boolean.h"
+#include "mesinkatafile.h"
+#include "mesinkarakterfile.h"
 #include "user.h"
 
 /*  Kamus Umum */
-#define CAPACITY 20
+#define USER_CAPACITY 20
 /* Kapasitas penyimpanan */
-#define IDX_MIN 0
+#define IDX_MIN_USER 0
 /* Indeks minimum list */
-#define IDX_UNDEF -1
+#define IDX_UNDEF_USER -1
 /* Indeks tak terdefinisi*/
-#define MARK (User){{"-1", 1}, {"-1", 1}, {"-1", 1}}
+#define MARK_USER (User){{"-1", 1}, {"-1", 1}, {"-1", 1}}
 /* Nilai elemen tak terdefinisi*/
 
 /* Definisi elemen dan koleksi objek */
-typedef User ElType;  /* type elemen List */
+// typedef struct User User;
 typedef int IdxType;
 typedef struct {
-   ElType contents[CAPACITY]; /* memori tempat penyimpan elemen (container) */
+   User contents[USER_CAPACITY]; /* memori tempat penyimpan elemen (container) */
 } ListStatik;
+
+extern ListStatik user_data;
 /* Indeks yang digunakan [0..CAPACITY-1] */
 /* Jika l adalah ListStatik, cara deklarasi dan akses: */
 /* Deklarasi : l : ListStatik */
@@ -106,7 +110,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2);
 
 /* ********** SEARCHING ********** */
 /* ***  Perhatian : List boleh kosong!! *** */
-int indexOf(ListStatik l, ElType val);
+int indexOf(ListStatik l, User val);
 /* Search apakah ada elemen List l yang bernilai val */
 /* Jika ada, menghasilkan indeks i terkecil, dengan ELMT(l,i) = val */
 /* Jika tidak ada atau jika l kosong, mengirimkan IDX_UNDEF */
@@ -114,42 +118,44 @@ int indexOf(ListStatik l, ElType val);
 
 /* ********** MENAMBAH ELEMEN ********** */
 /* *** Menambahkan elemen terakhir *** */
-void insertFirst(ListStatik *l, ElType val);
+void insertFirst(ListStatik *l, User val);
 /* Proses: Menambahkan val sebagai elemen pertama List */
 /* I.S. List l boleh kosong, tetapi tidak penuh */
 /* F.S. val adalah elemen pertama l yang baru */
 /* *** Menambahkan elemen pada index tertentu *** */
-void insertAt(ListStatik *l, ElType val, IdxType idx);
+void insertAt(ListStatik *l, User val, IdxType idx);
 /* Proses: Menambahkan val sebagai elemen pada index idx List */
 /* I.S. List l tidak kosong dan tidak penuh, idx merupakan index yang valid di l */
 /* F.S. val adalah elemen yang disisipkan pada index idx l */
 /* *** Menambahkan elemen terakhir *** */
-void insertLast(ListStatik *l, ElType val);
+void insertLast(ListStatik *l, User val);
 /* Proses: Menambahkan val sebagai elemen terakhir List */
 /* I.S. List l boleh kosong, tetapi tidak penuh */
 /* F.S. val adalah elemen terakhir l yang baru */
 
 /* ********** MENGHAPUS ELEMEN ********** */
 /* *** Menghapus elemen pertama *** */
-void deleteFirst(ListStatik *l, ElType *val);
+void deleteFirst(ListStatik *l, User *val);
 /* Proses : Menghapus elemen pertama List */
 /* I.S. List tidak kosong */
 /* F.S. val adalah nilai elemen pertama l sebelum penghapusan, */
 /*      Banyaknya elemen List berkurang satu */
 /*      List l mungkin menjadi kosong */
 /* *** Menghapus elemen pada index tertentu *** */
-void deleteAt(ListStatik *l, ElType *val, IdxType idx);
+void deleteAt(ListStatik *l, User *val, IdxType idx);
 /* Proses : Menghapus elemen pada index idx List */
 /* I.S. List tidak kosong, idx adalah index yang valid di l */
 /* F.S. val adalah nilai elemen pada index idx l sebelum penghapusan, */
 /*      Banyaknya elemen List berkurang satu */
 /*      List l mungkin menjadi kosong */
 /* *** Menghapus elemen terakhir *** */
-void deleteLast(ListStatik *l, ElType *val);
+void deleteLast(ListStatik *l, User *val);
 /* Proses : Menghapus elemen terakhir List */
 /* I.S. List tidak kosong */
 /* F.S. val adalah nilai elemen terakhir l sebelum penghapusan, */
 /*      Banyaknya elemen List berkurang satu */
 /*      List l mungkin menjadi kosong */
+
+void readUserCFG(ListStatik *user_data, int *n_user, char * path);
 
 #endif

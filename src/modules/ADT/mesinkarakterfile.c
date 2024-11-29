@@ -5,16 +5,16 @@ char currentCharFILE;
 boolean EOPFILE;
 
 static FILE *open_file;
-static int retval;
+static int retvalFILE;
 
-void STARTFILE() {
-    open_file = fopen("../../../config/email.config", "r");
+void STARTFILE(char * path) {
+    open_file = fopen(path, "r");
     ADVFILE();
 }
 void ADVFILE() {
-    retval = fscanf(open_file, "%c", &currentCharFILE);
+    retvalFILE = fscanf(open_file, "%c", &currentCharFILE);
     // printf("%c", currentChar);
-    EOPFILE = (retval == EOF);
+    EOPFILE = (retvalFILE == EOF);
     // printf("%c", currentChar);
     if (EOPFILE) fclose(open_file);
 }

@@ -4,6 +4,8 @@
 #include "user.h"
 #include "stdio.h"
 
+extern int n_draft_email;
+extern int n_user;
 
 int main(){
 

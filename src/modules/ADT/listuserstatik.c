@@ -1,13 +1,15 @@
 #include "listuserstatik.h"
 #include <stdio.h>
+ListStatik user_data;
 
+// how to run: gcc listuserstatik.c user.c mesinkatafile.c mesinkarakterfile.c datetime.c mesinkata.c mesinkarakter.c
 
 void CreateListStatik(ListStatik *l)
 {
-    for (int i = 0; i < CAPACITY; i++)
+    for (int i = 0; i < USER_CAPACITY; i++)
     {
-        // copyUser(&ELMT(*l, i), MARK);
-        ELMT(*l, i) = MARK;
+        // copyUser(&ELMT(*l, i), MARK_USER);
+        ELMT(*l, i) = MARK_USER;
     }
 }
 
@@ -17,13 +19,13 @@ int listLength(ListStatik l)
 
     // }
     int count = 0;
-    for (int i = 0; i < CAPACITY; i++)
+    for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK))
+        if (!isUserEqual(ELMT(l, i), MARK_USER))
         {
             count++;
         }
-        if (isUserEqual(ELMT(l, i), MARK))
+        if (isUserEqual(ELMT(l, i), MARK_USER))
         {
             break;
         }
@@ -33,9 +35,9 @@ int listLength(ListStatik l)
 
 IdxType getFirstIdx(ListStatik l)
 {
-    for (int i = 0; i < CAPACITY; i++)
+    for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK))
+        if (!isUserEqual(ELMT(l, i), MARK_USER))
         {
             return i;
         }
@@ -49,7 +51,7 @@ IdxType getLastIdx(ListStatik l)
 
 boolean isIdxValid(ListStatik l, IdxType i)
 {
-    if (i >= IDX_MIN && i < CAPACITY)
+    if (i >= IDX_MIN_USER && i < USER_CAPACITY)
     {
         return true;
     }
@@ -64,7 +66,7 @@ boolean isIdxEff(ListStatik l, IdxType i)
     // while(1){
 
     // }
-    if (i >= IDX_MIN && i <= getLastIdx(l))
+    if (i >= IDX_MIN_USER && i <= getLastIdx(l))
     {
         return true;
     }
@@ -90,7 +92,7 @@ boolean isEmpty(ListStatik l)
 boolean isFull(ListStatik l)
 {
     
-    if (listLength(l) == CAPACITY)
+    if (listLength(l) == USER_CAPACITY)
     {
         return true;
     }
@@ -109,7 +111,7 @@ boolean isFull(ListStatik l)
 
 //     CreateListStatik(l);
     
-//     while (n < 0 || n > CAPACITY)
+//     while (n < 0 || n > USER_CAPACITY)
 //     {
 //         scanf("%d", &n);
 //     }
@@ -174,7 +176,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2)
 
 }
 
-int indexOf(ListStatik l, ElType val)
+int indexOf(ListStatik l, User val)
 {
     for (int i = 0; i < listLength(l); i++)
     {
@@ -184,10 +186,10 @@ int indexOf(ListStatik l, ElType val)
         }
     }
 
-    return IDX_UNDEF;
+    return IDX_UNDEF_USER;
 }
 
-void insertFirst(ListStatik *l, ElType val)
+void insertFirst(ListStatik *l, User val)
 {
 
     if (isEmpty(*l))
@@ -204,7 +206,7 @@ void insertFirst(ListStatik *l, ElType val)
     }
 }
 
-void insertAt(ListStatik *l, ElType val, IdxType idx)
+void insertAt(ListStatik *l, User val, IdxType idx)
 {   
 
     int i;
@@ -217,13 +219,13 @@ void insertAt(ListStatik *l, ElType val, IdxType idx)
     ELMT(*l, idx)  = val;
 }
 
-void insertLast(ListStatik *l, ElType val)
+void insertLast(ListStatik *l, User val)
 {
-
+    printf("listLength: %d\n", listLength(*l));
     ELMT(*l, listLength(*l)) = val;
 }
 
-void deleteFirst(ListStatik *l, ElType *val)
+void deleteFirst(ListStatik *l, User *val)
 {
 
     *val = ELMT(*l,0);
@@ -234,7 +236,7 @@ void deleteFirst(ListStatik *l, ElType *val)
     }
 }
 
-void deleteAt(ListStatik *l, ElType *val, IdxType idx)
+void deleteAt(ListStatik *l, User *val, IdxType idx)
 {
 
     *val = ELMT(*l,idx);
@@ -245,10 +247,51 @@ void deleteAt(ListStatik *l, ElType *val, IdxType idx)
     }
 }
 
-void deleteLast(ListStatik *l, ElType *val)
+void deleteLast(ListStatik *l, User *val)
 {   
 
     *val = ELMT(*l, listLength(*l) - 1);
 
-    ELMT(*l, listLength(*l) - 1) = MARK;
+    ELMT(*l, listLength(*l) - 1) = MARK_USER;
 }
+
+void readUserCFG(ListStatik *user_data, int *n_user, char * path){
+    char user_path[255];
+    snprintf(user_path, sizeof(user_path), "%s/%s", path, "pengguna.config");
+    printf("%s\n", user_path);
+    STARTWORDFILE(user_path);
+    *n_user = wordToIntFILE(currentWordFILE);
+    // printWordFILE(currentWordFILE);printf("\n");cls
+    ADVWORDFILE();
+    for(int i = 0; i < *n_user; i++){
+        User new_user;
+        createEmptyUser(&new_user);
+        
+        // printWordFILE(currentWordFILE);printf("\n");
+        copyWordwWordFILE(&new_user.id, &currentWordFILE);
+        // printf("%d\n", new_user.id);
+        // printWordFILE(new_user.id);printf("\n");
+        ADVWORDFILE();
+
+        // printWordFILE(currentWordFILE);printf("\n");
+        copyWordwWordFILE(&new_user.email, &currentWordFILE);
+        // printWordFILE(new_user.email);printf("\n");
+        ADVWORDFILE();
+
+        // printWordFILE(currentWordFILE);printf("\n");
+        copyWordwWordFILE(&new_user.password, &currentWordFILE);
+        // printWordFILE(new_user.password);printf("\n");
+        ADVWORDFILE();
+
+        
+        insertAt(user_data, new_user, i);
+    }
+    
+};
+
+// int main(){
+//     int n_user;
+//     readUserCFG(&user_data, &n_user, "../../../config");
+//     printList(user_data);
+//     return 0;
+// }

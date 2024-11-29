@@ -23,6 +23,7 @@ typedef struct DraftEmail
     boolean status_cc;
 } DraftEmail;
 
+extern ListDin draft_email_data;
 /*  Kamus Umum */
 #define IDX_MIN 0
 /* Indeks minimum list */
@@ -48,7 +49,7 @@ void printBody(DraftEmail draftEmail);
 
 void printDraftEmail(DraftEmail draftEmail);
 
-void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data);
+void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path);
 
 void removeNewLine(char *str);
 

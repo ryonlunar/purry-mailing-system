@@ -1,8 +1,8 @@
 /* File: mesinkar.h */
 /* Definisi Mesin Karakter */
 
-#ifndef __MESIN_KAR_H_
-#define __MESIN_KAR_H_
+#ifndef __MESIN_KARFILE_H_
+#define __MESIN_KARFILE_H_
 
 #include "boolean.h"
 
@@ -11,7 +11,7 @@
 extern char currentCharFILE;
 extern boolean EOPFILE;
 
-void STARTFILE();
+void STARTFILE(char *path);
 /* Mesin siap dioperasikan. Pita disiapkan untuk dibaca.
    Karakter pertama yang ada pada pita posisinya adalah pada jendela.
    I.S. : sembarang
