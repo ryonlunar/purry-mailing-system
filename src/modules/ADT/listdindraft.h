@@ -160,6 +160,8 @@ void insertAtDin(ListDin *l, int idx, DraftEmail val);
 
 void deleteAtDin(ListDin *l, int idx);
 
+void deleteAtDin(ListDin *l, int idx);
+
 void insertLastDin(ListDin *l, DraftEmail val);
 /* Proses: Menambahkan val sebagai elemen terakhir list */
 /* I.S. List l boleh kosong, tetapi tidak penuh */
