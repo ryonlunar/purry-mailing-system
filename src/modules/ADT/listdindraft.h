@@ -14,9 +14,9 @@
 #include "mesinkatafile.h"
 
 /*  Kamus Umum */
-#define IDX_MIN 0
+#define IDX_MIN_DIN 0
 /* Indeks minimum list */
-#define IDX_UNDEF -1
+#define IDX_UNDEF_DIN -1
 /* Indeks tak terdefinisi*/
 /* Definisi elemen dan koleksi objek */
 typedef struct DraftEmail DraftEmail; 
@@ -156,6 +156,8 @@ void sortDin(ListDin *l, boolean asc);
 
 /* ********** MENAMBAH DAN MENGHAPUS ELEMEN DI AKHIR ********** */
 /* *** Menambahkan elemen terakhir *** */
+void insertAtDin(ListDin *l, int idx);
+
 void insertLastDin(ListDin *l, DraftEmail val);
 /* Proses: Menambahkan val sebagai elemen terakhir list */
 /* I.S. List l boleh kosong, tetapi tidak penuh */

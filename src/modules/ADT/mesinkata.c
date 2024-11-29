@@ -43,6 +43,12 @@ void CopyWord(){
     currentWord.TabWord[currentWord.Length] = '\0';
 };
 
+void printWord(Word word){
+    for (int i = 0; i < word.Length; i++){
+        printf("%c", word.TabWord[i]);
+    }
+};
+
 boolean strcomp(char *str1, char *str2, int comparedLength){
     int i = 0;
     while (str1[i] != '\0' && str2[i] != '\0'){

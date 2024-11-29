@@ -14,5 +14,7 @@ void START() {
 void ADV() {
     retval = fscanf(pita, "%c", &currentChar);
     EOP = (currentChar == MARK);
-    if (EOP) fclose(pita);
+    if (EOP) {
+        fflush(stdin);
+    };
 }
