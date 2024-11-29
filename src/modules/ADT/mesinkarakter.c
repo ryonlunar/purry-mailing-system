@@ -12,7 +12,10 @@ void START() {
     ADV();
 }
 void ADV() {
+    // printf("masuk\n");
     retval = fscanf(pita, "%c", &currentChar);
     EOP = (currentChar == MARK);
-    if (EOP) fclose(pita);
+    if (EOP) {
+        fflush(stdin);
+    };
 }
