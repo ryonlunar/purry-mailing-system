@@ -1,8 +1,10 @@
 #ifndef __USER_H_
 #define __USER_H_
 
-#include "mesinkata.h"
-#include "listuserstatik.h"
+#include "mesinkatafile.h"
+#include "boolean.h"
+#include "mesinkarakterfile.h"
+
 
 typedef struct
 {
