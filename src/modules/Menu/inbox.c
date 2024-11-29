@@ -61,16 +61,32 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             }
         } else if (strcomp("BACA_PESAN", currentWord.TabWord, currentWord.Length)) {
             ADVWORD();
-            int email_id = getEmailId(currentWord);
-            if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id) != -1){
-                    printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
-                    int user_id = charToInt(user.id.TabWord);
-                    if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){
-                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;
-                    } else if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].cc_id){
-                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_cc = true;
+            boolean is_email = true;
+            char email_prefix[] = "EMAIL";
+            int prefix_length = 5;
+
+            if (currentWord.Length < prefix_length) {
+                is_email = false;
+            } else {
+                for (int i = 0; i < prefix_length; i++) {
+                    if (currentWord.TabWord[i] != email_prefix[i]) {
+                        is_email = false;
+                        break;
                     }
+                }
+            }
+            if (is_email) {
+                char email_string[10];
+                int j = 0;
+
+                for (int i = prefix_length; i < currentWord.Length; i++) {
+                    email_string[j] = currentWord.TabWord[i];
+                    j++;
+                }
+                email_string[j] = '\0';
+                int email_id = charToInt(email_string);
+                if (isEmailInInbox(*inbox,email_id)){
+                    //printDraftEmail(); 
                 } else {
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }

@@ -17,6 +17,7 @@ extern isRunning;
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
 void mainInbox(PrioQueue *inbox, ListDin *star);
+/* Memproses Inbox Utama. Fungsi ini yang akan dipanggil di main */
 
 void openInbox(PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
