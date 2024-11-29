@@ -9,9 +9,16 @@
 
 #define MAX_EMAILS 1000
 
+extern isRunning;
+
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
-void openInbox(PrioQueue *Inbox, ListDin *Star);
+void mainInbox(PrioQueue *inbox, ListDin *star);
+
+void openInbox(PrioQueue *inbox, ListDin *star);
+/* Memproses input perintah dari user */
+
+void openStarred(PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
 void displayPageInbox(PrioQueue pq, int page);
@@ -20,20 +27,16 @@ void displayPageInbox(PrioQueue pq, int page);
 void displayPageStarred(ListDin star, int page);
 /* Menampilkan halaman starred berdasarkan page */
 
-void addStar(PrioQueue *Inbox, ListDin *Star, int id);
+void addStar(ListDin *star, DraftEmail email);
 /* Menambahkan email ke daftar starred */
 
-void unstar(PrioQueue *Inbox, ListDin *Star, int id);
+void unstar(ListDin *star, DraftEmail *email);
 /* Menghapus email dari daftar starred */
 
-void deleteStar(ListDin *star, int idx);
-/* Menghapus elemen ke-idx pada listdin untuk melakukan unstar*/
-
-
-boolean isEmailInInbox(PrioQueue Inbox, int id);
+boolean isEmailInInbox(PrioQueue inbox, int email_id);
 /* Mengecek apakah email ada di daftar inbox */
 
-int isEmailStarred(ListDin Star, int id);
+int isEmailStarred(ListDin star, int email_id);
 /* Mengecek apakah email ada di daftar starred.
 Jika ada akan mengembalikan indeks, jika tidak ada akan mengembalikan -1 */
 
