@@ -3,8 +3,11 @@
 
 #include "mesinkata.h"
 #include "listuserstatik.h"
+#include "mesinkatafile.h"
+#include "boolean.h"
+#include "mesinkarakterfile.h"
 
-typedef struct 
+typedef struct
 {
     Word id;
     Word email;

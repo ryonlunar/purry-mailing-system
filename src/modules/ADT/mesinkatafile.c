@@ -4,13 +4,13 @@ boolean EndWordFILE;
 Word currentWordFILE;
 
 void IgnoreBlanksFILE(){
-    while (currentCharFILE == BLANK && EOPFILE == false){
+    while (currentCharFILE == BLANKFILE && EOPFILE == false){
         ADVFILE();
     }
 };
 
-void STARTWORDFILE(){
-    STARTFILE();
+void STARTWORDFILE(char * path){
+    STARTFILE(path);
     IgnoreBlanksFILE();
     CopyWordFILE();
 };
@@ -23,14 +23,14 @@ void ADVWORDFILE(){
 
 void CopyWordFILE(){
     int i=0;
-      while((currentCharFILE != BLANK) && (i < NMax)){
+      while((currentCharFILE != BLANKFILE) && (i < NMaxFILE)){
         if(currentCharFILE == '\\'){
             currentWordFILE.TabWord[i] = '\n';
          }else{
             currentWordFILE.TabWord[i] = currentCharFILE;
          }
          ADVFILE();
-         if(i < NMax){
+         if(i < NMaxFILE){
             i++;
          }
       }
@@ -157,6 +157,7 @@ DateTime wordToDateTimeFILE(Word word){
         i++;
     }
     i++;
+    // printWordFILE(word);
 
     while (word.TabWord[i] != '-'){
         result.month = result.month * 10 + (word.TabWord[i] - '0');
@@ -196,4 +197,13 @@ void addPathToFILE(Word word, char *path){
         i++;
     }
     path[i] = '\0';
+}
+
+void customStrcpy(char *destination, const char *source) {
+    while (*source) {  // Copy until we reach the null terminator
+        *destination = *source;
+        destination++;
+        source++;
+    }
+    *destination = '\0';  // Add the null terminator to the destination
 }

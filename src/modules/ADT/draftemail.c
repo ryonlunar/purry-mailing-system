@@ -1,5 +1,5 @@
 #include "draftemail.h"
-
+ListDin draft_email_data;
 // how to run: gcc draftemail.c mesinkatafile.c mesinkarakterfile.c datetime.c listdindraft.c
 
 void createEmptyDraftEmail(DraftEmail *draftEmail){
@@ -37,8 +37,11 @@ void printDraftEmail(DraftEmail draftEmail){
     printf("Status CC: %d\n", draftEmail.status_cc);
 }
 
-void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
-    STARTWORDFILE();
+void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path){
+    char email_path[255];
+    snprintf(email_path, sizeof(email_path), "%s/%s", path, "email.config");
+    printf("%s\n", email_path);
+    STARTWORDFILE(email_path);
     *n_draftEmail = wordToIntFILE(currentWordFILE);
     ADVWORDFILE();
     for(int i = 0; i < *n_draftEmail; i++){
@@ -64,7 +67,7 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
 
         // printWordFILE(currentWordFILE);
         new_draft_email.timestamp = wordToDateTimeFILE(currentWordFILE);
-        // printTimestamp(new_draft_email.timestamp);printf("\n");
+        // printDateTime(new_draft_email.timestamp);printf("\n");
         ADVWORDFILE();
 
         copyWordwWordFILE(&new_draft_email.subject, &currentWordFILE);
@@ -85,6 +88,7 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data){
         new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
         ADVWORDFILE();
         // printf("i:%d\n", i);
+        // printDraftEmail(new_draft_email);printf("\n");
         insertLastDin(draft_email_data, new_draft_email);
     }
 
@@ -105,11 +109,10 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
 
 
 // int main(){
-//     ListDin draft_email_data;
 //     CreateListDin(&draft_email_data, 100);
 //     int n_draft_email;
 
-//     readDraftEmailCFG(&n_draft_email, &draft_email_data);
+//     readDraftEmailCFG(&n_draft_email, &draft_email_data, "../../../config");
 //     int neff = NEFFDin(draft_email_data);
 //     for (int i = 0; i < n_draft_email; i++){
 //         printDraftEmail(draft_email_data.buffer[i]);printf("\n");

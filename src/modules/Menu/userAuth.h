@@ -19,7 +19,5 @@ boolean passwordValid(Word password);
 
 void incrementID(char *id);
 
-void readUserCFG(User *user_data, int *n_user);
-
 #endif
 

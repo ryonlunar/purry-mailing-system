@@ -1,22 +1,24 @@
 /* File: mesinkata.h */
 /* Definisi Mesin Word: Model Akuisisi Versi I */
 
-#ifndef __MESINKATA_H__
-#define __MESINKATA_H__
+#ifndef __MESINKATAFILE_H__
+#define __MESINKATAFILE_H__
 
 #include "boolean.h"
 #include "mesinkarakterfile.h"
+#include "mesinkata.h"
+#include "mesinkarakter.h"
 #include <stdio.h>
 #include "datetime.h"
 
-#define NMax 1001
-#define BLANK '\n'
+#define NMaxFILE 1001
+#define BLANKFILE '\n'
 
-typedef struct
-{
-   char TabWord[NMax]; /* container penyimpan kata, indeks yang dipakai [0..NMax-1] */
-   int Length;
-} Word;
+// typedef struct
+// {
+//    char TabWord[NMaxFILE]; /* container penyimpan kata, indeks yang dipakai [0..NMax-1] */
+//    int Length;
+// } Word;
 
 /* State Mesin Word */
 extern boolean EndWordFILE;
@@ -27,7 +29,7 @@ void IgnoreBlanksFILE();
    I.S. : currentChar sembarang
    F.S. : currentChar ≠ BLANK atau currentChar = MARK */
 
-void STARTWORDFILE();
+void STARTWORDFILE(char * path);
 /* I.S. : currentChar sembarang
    F.S. : EndWord = true, dan currentChar = MARK;
           atau EndWord = false, currentWord adalah kata yang sudah diakuisisi,
@@ -72,5 +74,7 @@ DateTime wordToDateTimeFILE(Word word);
 void wordToStringFILE(Word word, char *buffer);
 
 void copyWordwWordFILE(Word *Output , Word *Input);
+
+void customStrcpy(char *dest, const char *src);
 
 #endif

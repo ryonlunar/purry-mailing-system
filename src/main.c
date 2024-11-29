@@ -3,11 +3,17 @@
 #include "userAuth.h"
 #include "user.h"
 #include "stdio.h"
+#include "listuserstatik.h"
+#include "listdindraft.h"
 
+extern int n_draft_email;
+extern int n_user;
 
 int main(){
 
-    User user_data[20];
+    ListStatik user_data;
+    CreateListStatik(&user_data);
+    // User user_data[20];
     int n_user;
 
     //Placeholder list dinamis data type Email
@@ -17,12 +23,19 @@ int main(){
     createEmptyUser(&current_user);
 
     int func_id; //func_id menyesuaikan index dari array commands
-    Word commands[3]; //ini nanti bakal ditambah lagi seiring bertambahnya command
-    cpyStringToWord("register", &commands[0], false);
-    cpyStringToWord("login", &commands[1], false);
-    cpyStringToWord("logout", &commands[2], false);
+    Word commands[100]; //ini nanti bakal ditambah lagi seiring bertambahnya command
+    cpyStringToWord("quit", &commands[0], false);
+    cpyStringToWord("register", &commands[1], false);
+    cpyStringToWord("login", &commands[2], false);
+    cpyStringToWord("logout", &commands[3], false);
+    cpyStringToWord("draft", &commands[4], false);
+    cpyStringToWord("inbox", &commands[5], false);
+    cpyStringToWord("status_kepentingan", &commands[6], false);
+    cpyStringToWord("save", &commands[7], false);
+    cpyStringToWord("load", &commands[8], false);
+
     
-    readUserCFG(user_data, &n_user);
+    readUserCFG(user_data.contents, &n_user);
 
     int wordcount = 0;
 
@@ -59,11 +72,11 @@ int main(){
             printf("Maaf, Anda telah login pada %s untuk sesi ini\n", current_user.email.TabWord);
             break;
         }
-        uRegister(user_data, &n_user);
+        uRegister(user_data.contents, &n_user);
         break;
 
     case 1:
-        uLogin(user_data, &n_user, &current_user);
+        uLogin(user_data.contents, &n_user, &current_user);
         break;  
     
     case 2:
