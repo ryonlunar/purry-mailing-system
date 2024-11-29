@@ -84,7 +84,7 @@ void openInbox(PrioQueue *inbox, ListDin *star){
                 email_string[j] = '\0';
                 int email_id = charToInt(email_string);
                 if (isEmailInInbox(*inbox,email_id)){
-                    //printDraftEmail();
+                    //printDraftEmail(); 
                 } else {
                     printf("Email dengan ID %03d tidak ada di Daftar Inbox.\n", email_id);
                 }
