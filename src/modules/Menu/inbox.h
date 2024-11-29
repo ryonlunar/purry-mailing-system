@@ -21,7 +21,7 @@ void openInbox(PrioQueue *inbox, ListDin *star);
 void openStarred(PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
-void displayPageInbox(PrioQueue pq, int page);
+void displayPageInbox(PrioQueue inbox, int page);
 /* Menampilkan halaman inbox berdasarkan page */
 
 void displayPageStarred(ListDin star, int page);
