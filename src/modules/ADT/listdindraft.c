@@ -52,9 +52,31 @@ boolean isFullDin(ListDin l){
     return(NEFFDin(l) == CAPACITYDin(l));
 };
 
-void insertAtDin(ListDin *l, int idx){
-    
-};
+void insertAtDin(ListDin *l, int idx, DraftEmail val) {
+    if (NEFFDin(*l) >= CAPACITYDin(*l)) {
+        expandListDin(l, 20);
+    }
+    if (idx < 0 || idx > NEFFDin(*l)) {
+        printf("Invalid index.\n");
+        return;
+    }
+    for (int i = NEFFDin(*l); i > idx; i--) {
+        ELMTDin(*l, i) = ELMTDin(*l, i - 1);
+    }
+    ELMTDin(*l, idx) = val;
+    NEFFDin(*l)++;
+}
+
+void deleteAtDin(ListDin *l, int idx) {
+    if (idx < 0 || idx >= NEFFDin(*l)) {
+        printf("Invalid index.\n");
+        return;
+    }
+    for (int i = idx; i < NEFFDin(*l) - 1; i++) {
+        ELMTDin(*l, i) = ELMTDin(*l, i + 1);
+    }
+    NEFFDin(*l)--;
+}
 
 void insertLastDin(ListDin *l, DraftEmail val) {
     // printf("NEFF: %d\n", NEFFDin(*l));

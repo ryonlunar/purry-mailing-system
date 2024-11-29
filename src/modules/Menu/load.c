@@ -37,13 +37,13 @@ void loadData(char * path){
     CreateListDin(&draft_email_data, 100);
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
-    // printf("Data Seluruh User:\n");
-    // printList(user_data);
-    // printf("\n");
-    // printf("Data Seluruh Draft Email:\n");
-    // for(int i = 0; i < n_draft_email; i++){
-    //     printDraftEmail(draft_email_data.buffer[i]);printf("\n");
-    // }
+    printf("Data Seluruh User:\n");
+    printList(user_data);
+    printf("\n");
+    printf("Data Seluruh Draft Email:\n");
+    for(int i = 0; i < n_draft_email; i++){
+        printDraftEmail(draft_email_data.buffer[i]);printf("\n");
+    }
 
 }
 
