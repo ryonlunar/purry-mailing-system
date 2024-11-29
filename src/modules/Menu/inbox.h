@@ -12,15 +12,16 @@
 
 extern isRunning;
 
+extern isRunning;
+
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
-void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
-/* Memproses Inbox Utama. Fungsi ini yang akan dipanggil di main */
+void mainInbox(PrioQueue *inbox, ListDin *star);
 
-void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
+void openInbox(PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
-void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
+void openStarred(PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
 void displayPageInbox(User user, PrioQueue inbox, int page);
@@ -30,14 +31,16 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page);
 /* Menampilkan halaman starred berdasarkan page */
 
 void addStar(ListDin *star, DraftEmail email);
+void addStar(ListDin *star, DraftEmail email);
 /* Menambahkan email ke daftar starred */
 
-void unstar(ListDin *star, DraftEmail email);
+void unstar(ListDin *star, DraftEmail *email);
 /* Menghapus email dari daftar starred */
 
-int isEmailInInbox(PrioQueue inbox, int email_id);
+boolean isEmailInInbox(PrioQueue inbox, int email_id);
 /* Mengecek apakah email ada di daftar inbox */
 
+int isEmailStarred(ListDin star, int email_id);
 int isEmailStarred(ListDin star, int email_id);
 /* Mengecek apakah email ada di daftar starred.
 Jika ada akan mengembalikan indeks, jika tidak ada akan mengembalikan -1 */
