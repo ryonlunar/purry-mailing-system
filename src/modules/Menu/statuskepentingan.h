@@ -5,10 +5,10 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "boolean.h"
-#include "matrix.h"
-#include "mesinkata.h"
-#include "listdindraft.h"
+#include "../ADT/boolean.h"
+#include "../ADT/matrix.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/listdindraft.h"
 
 #define MAX_USER 20
 
