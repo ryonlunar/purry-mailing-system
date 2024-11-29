@@ -1,0 +1,113 @@
+#include "buatdraft.h"
+#include "mesinkata.h"
+#include "user.h"
+
+void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox){
+
+    Stack current_email_draft;
+    CreateEmpty(&current_email_draft);
+
+    Stack undoRedo;
+    CreateEmpty(&undoRedo);
+
+    DraftEmail temp;
+    createEmptyDraftEmail(&temp);
+
+    while(1){
+
+        if(strcomp("BUAT_DRAFT", currentWord.TabWord, currentWord.Length)){
+
+            DraftEmail newestDraft;
+            createEmptyDraftEmail(&newestDraft);
+
+            printf("Masukkan Email Penerima: ");
+            STARTWORD();
+            newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
+
+            printf("Masukkan Penerima CC: ");
+            STARTWORD();
+            newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
+
+            printf("Masukkan Subjek: ");
+            STARTWORD();
+            newestDraft.subject = currentWord;
+
+            printf("Masukkan Body: \n");
+            STARTWORD();
+            newestDraft.body = currentWord;
+
+            setToCurrentTime(&newestDraft.timestamp);
+
+            Push(&current_email_draft, newestDraft);
+
+            printf("Draft berhasil dibuat\n\n");
+
+        }else if(strcomp("BATAL", currentWord.TabWord, currentWord.Length)){
+
+            printf("Draft email berhasil dibatalkan!\n\n");
+
+            break;
+
+        }else if(strcomp("UBAH_DRAFT", currentWord.TabWord, currentWord.Length)){
+
+            DraftEmail newestDraft = InfoTop(current_email_draft);
+
+            printf("Masukkan Email Penerima: ");
+            STARTWORD();
+            newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
+
+            printf("Masukkan Penerima CC: ");
+            STARTWORD();
+            newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
+
+            printf("Masukkan Subjek: ");
+            STARTWORD();
+            newestDraft.subject = currentWord;
+
+            printf("Masukkan Body: \n");
+            STARTWORD();
+            newestDraft.body = currentWord;
+
+            setToCurrentTime(&newestDraft.timestamp);
+
+            Push(&current_email_draft, newestDraft);
+
+            printf("Draft berhasil diubah\n\n");     
+
+        }else if(strcomp("KIRIM_DRAFT", currentWord.TabWord, currentWord.Length)){
+
+            setToCurrentTime(&InfoTop(current_email_draft).timestamp);
+
+            enqueue(&(*daftar_inbox), InfoTop(current_email_draft));
+
+            printf("Draft Email berhasil dikirim!\n\n");
+
+            break;
+
+        }else if(strcomp("LIHAT_DRAFT", currentWord.TabWord, currentWord.Length)){
+
+            printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id)).TabWord;
+            printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id)).TabWord;
+            printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
+            printf("Body: \n%s\n", InfoTop(current_email_draft).body.TabWord);
+
+        }else if(strcomp("UNDO", currentWord.TabWord, currentWord.Length)){
+
+            Pop(&current_email_draft, &temp);
+            Push(&undoRedo, temp);
+
+            printf("Perubahan berhasil di-undo\n\n");
+
+        }else if(strcomp("REDO", currentWord.TabWord, currentWord.Length)){
+
+            Pop(&undoRedo, &temp);
+            Push(&current_email_draft, temp);
+
+            printf("Perubahan berhasil di-redo\n\n");
+        }
+
+        printf(">> ");
+        STARTWORD();
+    }
+
+}

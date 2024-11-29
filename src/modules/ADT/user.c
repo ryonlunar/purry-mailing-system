@@ -32,3 +32,30 @@ User getUserByID(User *user_data, int n_user, int id){
     }
     return user;
 };
+
+int getIDByEmail(ListStatik daftar_user, int n_user, Word email){
+    int i = 0;
+    while(i<n_user){
+
+        if(strcomp(daftar_user.contents[i].email.TabWord, email.TabWord, email.Length)){
+            return charToInt(daftar_user.contents[i].id.TabWord);
+        }
+
+        i+=1;
+    }
+    return -1;
+}
+
+Word getEmailByID(ListStatik daftar_user, int n_user, int id){
+    int i = 0;
+    while(i<n_user){
+
+        if(charToInt(daftar_user.contents[i].id.TabWord) == id) return daftar_user.contents[i].email;
+
+        i+=1;
+    }
+    Word a;
+    a.TabWord = '';
+    a.Length = 0;
+    return a;
+}

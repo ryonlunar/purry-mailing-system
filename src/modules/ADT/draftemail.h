@@ -9,7 +9,7 @@
 #include "datetime.h"
 #include "listdindraft.h"
 
-typedef struct DraftEmail
+typedef struct
 {
     int email_id;
     int sender_id;
