@@ -5,6 +5,6 @@
 #include "prioqueue.h"
 #include "stack.h"
 
-void onOpenDraftEmail(User user, PrioQueue *daftarInbox);
+void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox);
 
 #endif
