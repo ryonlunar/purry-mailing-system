@@ -3,15 +3,19 @@
 #include "boolean.h"
 #include "mesinkata.h"
 #include "user.h"
+#include "user.h"
 #include "inbox.h"
 
 int isRunning = 1;
 
 void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
+void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
     while (isRunning){
         if (strcomp("DAFTAR_INBOX", currentWord.TabWord, currentWord.Length)){
             openInbox(user,daftar_user,n_user,inbox,star);
+            openInbox(user,daftar_user,n_user,inbox,star);
         } else if (strcomp("DAFTAR_STARRED", currentWord.TabWord, currentWord.Length)){
+            openStarred(user,daftar_user,n_user,inbox,star);
             openStarred(user,daftar_user,n_user,inbox,star);
         }
         if (isRunning){
@@ -24,11 +28,13 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 }
 
 void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
+void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
     int page = 1;
     int totalpage = length(*inbox)/5;
     if (length(*inbox)%5 != 0){
         totalpage += 1;
     }
+    displayPageInbox(user,*inbox,page);
     displayPageInbox(user,*inbox,page);
 
     while(isRunning){
@@ -45,7 +51,9 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                 printf("|                        Anda sudah berada di page paling akhir                         |\n");
                 printf("[---------------------------------------------------------------------------------------]\n");
                 displayPageInbox(user,*inbox,page);
+                displayPageInbox(user,*inbox,page);
             } else {
+                displayPageInbox(user,*inbox,page);
                 displayPageInbox(user,*inbox,page);
             }
         } else if (strcomp("SEBELUM", currentWord.TabWord, currentWord.Length)) {
@@ -56,38 +64,19 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                 printf("|                         Anda sudah berada di page paling awal                         |\n");
                 printf("[---------------------------------------------------------------------------------------]\n");
                 displayPageInbox(user,*inbox,page);
+                displayPageInbox(user,*inbox,page);
             } else {
+                displayPageInbox(user,*inbox,page);
                 displayPageInbox(user,*inbox,page);
             }
         } else if (strcomp("BACA_PESAN", currentWord.TabWord, currentWord.Length)) {
             ADVWORD();
-            boolean is_email = true;
-            char email_prefix[] = "EMAIL";
-            int prefix_length = 5;
-
-            if (currentWord.Length < prefix_length) {
-                is_email = false;
-            } else {
-                for (int i = 0; i < prefix_length; i++) {
-                    if (currentWord.TabWord[i] != email_prefix[i]) {
-                        is_email = false;
-                        break;
-                    }
-                }
-            }
-            if (is_email) {
-                char email_string[10];
-                int j = 0;
-
-                for (int i = prefix_length; i < currentWord.Length; i++) {
-                    email_string[j] = currentWord.TabWord[i];
-                    j++;
-                }
-                email_string[j] = '\0';
-                int email_id = charToInt(email_string);
+            int email_id = getEmailId(currentWord);
+            if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id)){
-                    //printDraftEmail(); 
+                    //getEmailByID()
                 } else {
+                    printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }
             } else {
@@ -97,14 +86,15 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id) != -1){
-                    if (isEmailStarred(*star,email_id) != -1){
+                if (isEmailInInbox(*inbox,email_id)){
+                    if (isEmailStarred(*star,email_id)){
                         printf("EMAIL%03d telah berada di STARRED.\n");
                     } else {
                         addStar(star,inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n");
                     }
                 } else {
+                    printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }
             } else {
@@ -114,8 +104,8 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailStarred(*star,email_id)!=-1){
-                    unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
+                if (isEmailStarred(*star,email_id)){
+                    //unstar(star, );
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n");
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n");
@@ -126,7 +116,9 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
         } else if (strcomp("DAFTAR_INBOX", currentWord.TabWord, currentWord.Length)){
             page = 1;
             displayPageInbox(user,*inbox,page);
+            displayPageInbox(user,*inbox,page);
         } else if (strcomp("DAFTAR_STARRED", currentWord.TabWord, currentWord.Length)){
+            openStarred(user,daftar_user,n_user,inbox,star);
             openStarred(user,daftar_user,n_user,inbox,star);
         } else {
             printf("Input Tidak Sesuai. Silakan Coba Lagi\n");
@@ -135,12 +127,13 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 }
 
 void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
-    int pagestar = 1;
+    int pagestar;
     int totalpagestar = listLengthDin(*star)/5;
     if (listLengthDin(*star)%5 != 0){
         totalpagestar += 1;
     }
 
+    displayPageStarred(user,*inbox,*star,pagestar);
     displayPageStarred(user,*inbox,*star,pagestar);
 
     while(isRunning){
@@ -157,7 +150,9 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 printf("|                        Anda sudah berada di page paling akhir                         |\n");
                 printf("[---------------------------------------------------------------------------------------]\n");
                 displayPageStarred(user,*inbox,*star,pagestar);
+                displayPageStarred(user,*inbox,*star,pagestar);
             } else {
+                displayPageStarred(user,*inbox,*star,pagestar);
                 displayPageStarred(user,*inbox,*star,pagestar);
             }
         } else if (strcomp("SEBELUM", currentWord.TabWord, currentWord.Length)) {
@@ -168,11 +163,15 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 printf("|                         Anda sudah berada di page paling awal                         |\n");
                 printf("[---------------------------------------------------------------------------------------]\n");
                 displayPageStarred(user,*inbox,*star,pagestar);
+                displayPageStarred(user,*inbox,*star,pagestar);
             } else {
+                displayPageStarred(user,*inbox,*star,pagestar);
                 displayPageStarred(user,*inbox,*star,pagestar);
             }
         } else if (strcomp("BACA_PESAN", currentWord.TabWord, currentWord.Length)) {
             ADVWORD();
+            int email_id = getEmailId(currentWord);
+            if (email_id != -1){
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
                 if (isEmailStarred(*star,email_id) != -1){
@@ -185,6 +184,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                     }
                 } else {
                     printf("Email%03d tidak ada di Daftar Starred.\n", email_id);
+                    printf("Email%03d tidak ada di Daftar Starred.\n", email_id);
                 }
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
@@ -193,14 +193,15 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id)!=-1){
-                    if (isEmailStarred(*star,email_id)!=-1){
+                if (isEmailInInbox(*inbox,email_id)){
+                    if (isEmailStarred(*star,email_id)){
                         printf("EMAIL%03d telah berada di STARRED.\n");
                     } else {
                         addStar(star,inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n");
                     }
                 } else {
+                    printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }
             } else {
@@ -210,8 +211,8 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailStarred(*star,email_id)!=-1){
-                    unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
+                if (isEmailStarred(*star,email_id)){
+                    //unstar(star, );
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n");
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n");
@@ -221,8 +222,10 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             }
         } else if (strcomp("DAFTAR_INBOX", currentWord.TabWord, currentWord.Length)){
             openInbox(user,daftar_user,n_user,inbox,star);
+            openInbox(user,daftar_user,n_user,inbox,star);
         } else if (strcomp("DAFTAR_STARRED", currentWord.TabWord, currentWord.Length)){
             pagestar = 1;
+            displayPageStarred(user,*inbox,*star,pagestar);
             displayPageStarred(user,*inbox,*star,pagestar);
         } else {
             printf("Input tidak sesuai. Silakan coba lagi\n");
@@ -230,6 +233,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
     }
 }
 
+void displayPageInbox(User user, PrioQueue inbox, int page){
 void displayPageInbox(User user, PrioQueue inbox, int page){
     if (isEmpty(inbox)){
         printf("[-----------------------------------[ Daftar Inbox ]------------------------------------]\n");
@@ -252,11 +256,9 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
         char* read_status;
         char* star_status;
         boolean read;
-        int user_id = charToInt(user.id.TabWord);
-
-        if (user_id == inbox.buffer[i].receiver_id){
+        if (user.id == inbox.buffer[i].receiver_id){
             read = inbox.buffer[i].status_penerima;
-        } else if (user_id == inbox.buffer[i].cc_id){
+        } else if (user.id == inbox.buffer[i].cc_id){
             read = inbox.buffer[i].cc_id;
         }
 
@@ -265,6 +267,7 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
         } else {
             read_status = "Unread";
         }
+
 
         if (inbox.buffer[i].star){
             star_status = "Yes";
@@ -288,6 +291,7 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
 }
 
 void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
+void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
     if (isEmptyDin(star)){
         printf("[-----------------------------------[ Daftar Starred ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
@@ -308,11 +312,9 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
 
         char* read_status;
         boolean read;
-        int user_id = charToInt(user.id.TabWord);
-
-        if (user_id == inbox.buffer[i].receiver_id){
+        if (user.id == inbox.buffer[i].receiver_id){
             read = inbox.buffer[i].status_penerima;
-        } else if (user_id == inbox.buffer[i].cc_id){
+        } else if (user.id == inbox.buffer[i].cc_id){
             read = inbox.buffer[i].cc_id;
         }
 
@@ -346,20 +348,19 @@ void addStar(ListDin *star, DraftEmail email){
     } else {
         insertAtDin(star,i,email);
     }
-    email.star = true;
 }
 
-void unstar(ListDin *star, DraftEmail email){
-    int check = isEmailStarred(*star,email.email_id);
+void unstar(ListDin *star, DraftEmail *email){
+    int check = isEmailStarred(*star,email->email_id);
     if (check == getLastIdxDin(*star)){
-        deleteLastDin(star,&email);
+        deleteLastDin(star,email);
     } else {
         deleteAtDin(star,check);
     }
-    email.star = false;
 }
 
-int isEmailInInbox(PrioQueue inbox, int email_id){
+boolean isEmailInInbox(PrioQueue inbox, int email_id){
+    boolean found = false;
     int i = IDX_HEAD(inbox);
     while (i < length(inbox)) {
         if (email_id == inbox.buffer[i].email_id) {
@@ -377,6 +378,29 @@ int isEmailStarred(ListDin star, int email_id){
         }
     }
     return -1;
+}
+
+int getEmailId(Word currentWord) {
+    char email_prefix[] = "EMAIL";
+    int prefix_length = 5;
+
+    if (currentWord.Length <= prefix_length) {
+        return -1;
+    }
+    for (int i = 0; i < prefix_length; i++) {
+        if (currentWord.TabWord[i] != email_prefix[i]) {
+            return -1;
+        }
+    }
+    char email_string[10];
+    int j = 0;
+
+    for (int i = prefix_length; i < currentWord.Length; i++) {
+        email_string[j] = currentWord.TabWord[i];
+        j++;
+    }
+    email_string[j] = '\0';
+    return charToInt(email_string);
 }
 
 int getEmailId(Word currentWord) {

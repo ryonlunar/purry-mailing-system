@@ -16,16 +16,16 @@ extern isRunning;
 
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
-void mainInbox(PrioQueue *inbox, ListDin *star);
+void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
 /* Memproses Inbox Utama. Fungsi ini yang akan dipanggil di main */
 
-void openInbox(PrioQueue *inbox, ListDin *star);
+void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
-void openStarred(PrioQueue *inbox, ListDin *star);
+void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
 /* Memproses input perintah dari user */
 
-void displayPageInbox(PrioQueue inbox, int page);
+void displayPageInbox(User user, PrioQueue inbox, int page);
 /* Menampilkan halaman inbox berdasarkan page */
 
 void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page);
