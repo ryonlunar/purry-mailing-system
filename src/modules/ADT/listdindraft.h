@@ -156,7 +156,9 @@ void sortDin(ListDin *l, boolean asc);
 
 /* ********** MENAMBAH DAN MENGHAPUS ELEMEN DI AKHIR ********** */
 /* *** Menambahkan elemen terakhir *** */
-void insertAtDin(ListDin *l, int idx);
+void insertAtDin(ListDin *l, int idx, DraftEmail val);
+
+void deleteAtDin(ListDin *l, int idx);
 
 void insertLastDin(ListDin *l, DraftEmail val);
 /* Proses: Menambahkan val sebagai elemen terakhir list */

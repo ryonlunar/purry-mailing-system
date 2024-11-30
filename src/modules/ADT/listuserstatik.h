@@ -9,6 +9,8 @@
 #include "boolean.h"
 #include "mesinkatafile.h"
 #include "mesinkarakterfile.h"
+#include "mesinkata.h"
+#include "mesinkarakter.h"
 #include "user.h"
 
 /*  Kamus Umum */
@@ -157,5 +159,10 @@ void deleteLast(ListStatik *l, User *val);
 /*      List l mungkin menjadi kosong */
 
 void readUserCFG(ListStatik *user_data, int *n_user, char * path);
+
+int getIDByEmail(ListStatik daftar_user, int n_user, Word email);
+
+Word getEmailByID(ListStatik daftar_user, int n_user, int id);
+
 
 #endif

@@ -86,8 +86,8 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
         }else if(strcomp("LIHAT_DRAFT", currentWord.TabWord, currentWord.Length)){
 
-            printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id)).TabWord;
-            printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id)).TabWord;
+            printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
+            printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
             printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
             printf("Body: \n%s\n", InfoTop(current_email_draft).body.TabWord);
 
