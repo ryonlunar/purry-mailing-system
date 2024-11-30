@@ -32,10 +32,10 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page);
 void addStar(ListDin *star, DraftEmail email);
 /* Menambahkan email ke daftar starred */
 
-void unstar(ListDin *star, DraftEmail *email);
+void unstar(ListDin *star, DraftEmail email);
 /* Menghapus email dari daftar starred */
 
-boolean isEmailInInbox(PrioQueue inbox, int email_id);
+int isEmailInInbox(PrioQueue inbox, int email_id);
 /* Mengecek apakah email ada di daftar inbox */
 
 int isEmailStarred(ListDin star, int email_id);

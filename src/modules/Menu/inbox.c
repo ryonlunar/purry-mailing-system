@@ -62,8 +62,8 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id)){
-                    //getEmailByID()
+                if (isEmailInInbox(*inbox,email_id) != -1){
+                    printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                 } else {
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }
@@ -74,11 +74,11 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id)){
-                    if (isEmailStarred(*star,email_id)){
+                if (isEmailInInbox(*inbox,email_id) != -1){
+                    if (isEmailStarred(*star,email_id) != -1){
                         printf("EMAIL%03d telah berada di STARRED.\n");
                     } else {
-                        //addStar(star, );
+                        addStar(star,inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n");
                     }
                 } else {
@@ -91,8 +91,8 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailStarred(*star,email_id)){
-                    //unstar(star, );
+                if (isEmailStarred(*star,email_id)!=-1){
+                    unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n");
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n");
@@ -112,7 +112,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 }
 
 void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
-    int pagestar;
+    int pagestar = 1;
     int totalpagestar = listLengthDin(*star)/5;
     if (listLengthDin(*star)%5 != 0){
         totalpagestar += 1;
@@ -153,7 +153,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
                 if (isEmailStarred(*star,email_id) != -1){
-                    //printDraftEmail();
+                    printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                 } else {
                     printf("Email%03d tidak ada di Daftar Starred.\n", email_id);
                 }
@@ -164,11 +164,11 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailInInbox(*inbox,email_id)){
-                    if (isEmailStarred(*star,email_id)){
+                if (isEmailInInbox(*inbox,email_id)!=-1){
+                    if (isEmailStarred(*star,email_id)!=-1){
                         printf("EMAIL%03d telah berada di STARRED.\n");
                     } else {
-                        //addStar(star, );
+                        addStar(star,inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n");
                     }
                 } else {
@@ -181,8 +181,8 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
-                if (isEmailStarred(*star,email_id)){
-                    //unstar(star, );
+                if (isEmailStarred(*star,email_id)!=-1){
+                    unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n");
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n");
@@ -223,9 +223,11 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
         char* read_status;
         char* star_status;
         boolean read;
-        if (user.id == inbox.buffer[i].receiver_id){
+        int user_id = charToInt(user.id.TabWord);
+
+        if (user_id == inbox.buffer[i].receiver_id){
             read = inbox.buffer[i].status_penerima;
-        } else if (user.id == inbox.buffer[i].cc_id){
+        } else if (user_id == inbox.buffer[i].cc_id){
             read = inbox.buffer[i].cc_id;
         }
 
@@ -270,16 +272,18 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
         printf("| %-9s| %-10s| %-22s| %-7s| %-20s|\n", "Email ID", "Subject", "Pengirim", "Status", "Timestamp");
         
         int i = page*5 - 5;
-        int totalpage = page/5;
+        int totalpage = listLengthDin(star)/5;
         if (listLengthDin(star)%5 != 0){
             totalpage += 1;
         }
 
         char* read_status;
         boolean read;
-        if (user.id == inbox.buffer[i].receiver_id){
+        int user_id = charToInt(user.id.TabWord);
+
+        if (user_id == inbox.buffer[i].receiver_id){
             read = inbox.buffer[i].status_penerima;
-        } else if (user.id == inbox.buffer[i].cc_id){
+        } else if (user_id == inbox.buffer[i].cc_id){
             read = inbox.buffer[i].cc_id;
         }
 
@@ -315,26 +319,24 @@ void addStar(ListDin *star, DraftEmail email){
     }
 }
 
-void unstar(ListDin *star, DraftEmail *email){
-    int check = isEmailStarred(*star,email->email_id);
+void unstar(ListDin *star, DraftEmail email){
+    int check = isEmailStarred(*star,email.email_id);
     if (check == getLastIdxDin(*star)){
-        deleteLastDin(star,email);
+        deleteLastDin(star,&email);
     } else {
         deleteAtDin(star,check);
     }
 }
 
-boolean isEmailInInbox(PrioQueue inbox, int email_id){
-    boolean found = false;
+int isEmailInInbox(PrioQueue inbox, int email_id){
     int i = IDX_HEAD(inbox);
-
-    while (!found && i<length(inbox)){
-        if (email_id == inbox.buffer[i].email_id){
-            found = true;
+    while (i < length(inbox)) {
+        if (email_id == inbox.buffer[i].email_id) {
+            return i;
         }
         i++;
     }
-    return found;
+    return -1; 
 }
 
 int isEmailStarred(ListDin star, int email_id){
