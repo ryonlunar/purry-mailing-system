@@ -6,11 +6,20 @@
 #include "../ADT/mesinkarakter.h"
 #include <sys/stat.h>
 
+#ifndef __LOAD_H_
+#define __LOAD_H_
+
 extern int n_draft_email;
 extern int n_user;
+extern int n_pagination;
+extern int n_min_important;
 
 void loadData(char * path);
 
 void loadUI();
 
 int checkConfigFolder(const Word word, char * path);
+
+void readUmumCFG(char * path, int * n_pagination, int * n_min_important);
+
+#endif

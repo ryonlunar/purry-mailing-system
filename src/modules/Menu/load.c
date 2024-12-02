@@ -35,16 +35,31 @@ void loadUI(){
 void loadData(char * path){
 
     CreateListDin(&draft_email_data, 100);
+
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
-    printf("Data Seluruh User:\n");
-    printList(user_data);
-    printf("\n");
-    printf("Data Seluruh Draft Email:\n");
-    for(int i = 0; i < n_draft_email; i++){
-        printDraftEmail(draft_email_data.buffer[i]);printf("\n");
-    }
+    readUmumCFG(path, &n_pagination, &n_min_important);
 
+    printf("Anda akan melakukan pemuatan dari:\n");
+    printf("%s", path);
+    
+    printf("Mohon tunggu...\n");
+    printf("1...\n");
+    printf("2...\n");
+    printf("3...\n");
+    printf("Pemuatan selesai!\n");
+
+    
+    // For debugging
+    // printf("Data Seluruh User:\n");
+    // printList(user_data);
+    // printf("\n");
+    // printf("Data Seluruh Draft Email:\n");
+    // for(int i = 0; i < n_draft_email; i++){
+    //     printDraftEmail(draft_email_data.buffer[i]);printf("\n");
+    // }
+    // printf("pagination : %d", n_pagination);
+    // printf("min important : %d", n_min_important);
 }
 
 int checkConfigFolder(Word word, char *path){
@@ -53,7 +68,7 @@ int checkConfigFolder(Word word, char *path){
     struct stat path_stat;
     if(strcomp(word.TabWord, " ", 1)){
         customStrcpy(full_path, base_path);
-        printf("Folder konfigurasi tidak ditemukan. Silahkan type admin\n");
+        printf("Folder konfigurasi tidak ditemukan. Silahkan type default jika tidak memiliki draft sebelumnya\n");
         return 0;
     }
     else{
@@ -71,6 +86,16 @@ int checkConfigFolder(Word word, char *path){
         printf("Folder konfigurasi ditemukan!\n");
         return 1;
     }
+}
+
+void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
+    char umum_path[255];
+    snprintf(umum_path, sizeof(umum_path), "%s/%s", path, "umum.config");
+    printf("%s\n", umum_path);
+    STARTWORDFILE(umum_path);
+    *n_pagination = wordToIntFILE(currentWordFILE);
+    ADVWORDFILE();
+    *n_min_important = wordToIntFILE(currentWordFILE);
 }
 
 int main(){

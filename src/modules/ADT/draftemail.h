@@ -21,6 +21,7 @@ typedef struct DraftEmail
     int reply_to;
     boolean status_penerima;
     boolean status_cc;
+    boolean star;
 } DraftEmail;
 
 extern ListDin draft_email_data;
@@ -40,10 +41,9 @@ extern ListDin draft_email_data;
 #define getDraftEmailReplyTo(DE) (DE).reply_to
 #define getDraftEmailStatus(DE) (DE).status_penerima
 #define getDraftEmailStatusCC(DE) (DE).status_cc
+#define getDraftEmailStar(DE) (DE).star
 
 void createEmptyDraftEmail(DraftEmail *draftEmail);
-
-void createDraftEmail(DraftEmail *draftEmail, Word email_id, Word sender_id, Word receiver_id, Word cc_id, Word subject, Word body, Word reply_to, Word status, Word status_cc);
 
 void printBody(DraftEmail draftEmail);
 

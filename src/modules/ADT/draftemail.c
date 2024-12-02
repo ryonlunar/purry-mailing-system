@@ -22,6 +22,7 @@ void createEmptyDraftEmail(DraftEmail *draftEmail){
     draftEmail->reply_to = 0;
     draftEmail->status_penerima = false;
     draftEmail->status_cc = false;
+    draftEmail->star = false;
 }
 
 void printDraftEmail(DraftEmail draftEmail){
@@ -35,6 +36,7 @@ void printDraftEmail(DraftEmail draftEmail){
     printf("Reply To: %d\n", draftEmail.reply_to);
     printf("Status: %d\n", draftEmail.status_penerima);
     printf("Status CC: %d\n", draftEmail.status_cc);
+    printf("Star: %d\n", draftEmail.star);
 }
 
 void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path){
@@ -86,6 +88,9 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path
         ADVWORDFILE();
 
         new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
+        ADVWORDFILE();
+
+        new_draft_email.star = wordToBooleanFILE(currentWordFILE);
         ADVWORDFILE();
         // printf("i:%d\n", i);
         // printDraftEmail(new_draft_email);printf("\n");
