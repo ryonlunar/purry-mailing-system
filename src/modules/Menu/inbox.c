@@ -75,6 +75,12 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
                     printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    int user_id = charToInt(user.id.TabWord);
+                    if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){
+                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;
+                    } else if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].cc_id){
+                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_cc = true;
+                    }
                 } else {
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
@@ -177,6 +183,12 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             if (email_id != -1){
                 if (isEmailStarred(*star,email_id) != -1){
                     printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    int user_id = charToInt(user.id.TabWord);
+                    if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){
+                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;
+                    } else if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].cc_id){
+                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_cc = true;
+                    }
                 } else {
                     printf("Email%03d tidak ada di Daftar Starred.\n", email_id);
                     printf("Email%03d tidak ada di Daftar Starred.\n", email_id);
@@ -349,6 +361,7 @@ void addStar(ListDin *star, DraftEmail email){
     } else {
         insertAtDin(star,i,email);
     }
+    email.star = true;
 }
 
 void unstar(ListDin *star, DraftEmail email){
@@ -358,6 +371,7 @@ void unstar(ListDin *star, DraftEmail email){
     } else {
         deleteAtDin(star,check);
     }
+    email.star = false;
 }
 
 int isEmailInInbox(PrioQueue inbox, int email_id){
