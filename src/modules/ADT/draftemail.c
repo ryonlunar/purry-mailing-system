@@ -89,6 +89,9 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path
 
         new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
         ADVWORDFILE();
+
+        new_draft_email.star = wordToBooleanFILE(currentWordFILE);
+        ADVWORDFILE();
         // printf("i:%d\n", i);
         // printDraftEmail(new_draft_email);printf("\n");
         insertLastDin(draft_email_data, new_draft_email);
