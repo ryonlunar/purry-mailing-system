@@ -7,7 +7,7 @@ void uRegister(User *user_data, int *n_user){
     
     //register function
 
-    if (n_user == 20){
+    if (*n_user == 20){
         printf("Maaf, user sudah mencapai batas maksimal\n");
         return;
     }
@@ -38,7 +38,6 @@ void uRegister(User *user_data, int *n_user){
         }
 
         if (wordcount == 1){
-            char *regex = "";
             if (EmailValidRegex(word_input)){
                 if (!isEmailTaken(word_input, user_data, *n_user)){
                     
@@ -91,13 +90,13 @@ void uRegister(User *user_data, int *n_user){
     
     //append new user to user_data
     user_data[*n_user] = new_user;
-    *n_user++;
+    (*n_user)++;
 
 };
 
 void uLogin(User *user_data, int *n_user, User *current_user){
     
-    if (current_user->id.TabWord != "0"){
+    if (!strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
         printf("Anda sudah login di %s pada sesi ini!\n", current_user->email.TabWord);
         return;
     }
@@ -170,7 +169,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 };
 
 void uLogout(User *current_user){
-    if (current_user->id.TabWord == "0"){
+    if (strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
         printf("Anda belum login!\n");
         return;
     }
