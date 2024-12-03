@@ -1,5 +1,5 @@
 #include "load.h"
-#include "string.h"
+// #include "string.h"
 int n_draft_email;
 int n_user;
 
