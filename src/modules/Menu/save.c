@@ -2,7 +2,7 @@
 
 // how to run this files : gcc -I ../ADT/listdindraft.c ../ADT/listuserstatik.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c
 
-void saveData(path){
+void saveData(char* path){
     char email_config_path[255];
     char pengguna_config_path[255];
     char umum_config_path[255];
@@ -77,7 +77,7 @@ void saveUI(){
 
 int checkConfigFolderSave(Word word, char * path){
     char* base_path = "../../../config/"; // Base path
-    char full_path[255]; // Full path
+    char full_path[999]; // Full path
     struct stat path_stat;
 
     if(!checkFolderName(word)){
@@ -89,14 +89,14 @@ int checkConfigFolderSave(Word word, char * path){
     }
 
     if(stat(full_path, &path_stat) == -1){
-        printf("Belum terdapat folder bernama : %s. Akan dilakukan pembuatan folder bernama : %s terlebih dahulu\n\n", word.TabWord);
+        printf("Belum terdapat folder bernama : %s. Akan dilakukan pembuatan folder bernama : %s terlebih dahulu\n\n", word.TabWord, word.TabWord);
 
         printf("Mohon tunggu...\n");
         printf("1...\n");
         printf("2...\n");
         printf("3...\n");
 
-        if(mkdir(full_path) == -1){
+        if(mkdir(full_path, 0755) == -1){
             printf("Gagal membuat folder konfigurasi\n");
             return 0;
         } else {
