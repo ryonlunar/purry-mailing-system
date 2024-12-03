@@ -244,8 +244,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
 }
 
 void displayPageInbox(User user, PrioQueue inbox, int page){
-void displayPageInbox(User user, PrioQueue inbox, int page){
-    if (isEmpty(inbox)){
+    if (isEmptyPq(inbox)){
         printf("[-----------------------------------[ Daftar Inbox ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
         printf("|                                INBOX Anda masih kosong                                |\n");
