@@ -1,4 +1,5 @@
 #include "queue.h"
+#include "stdio.h"
 
 void CreateQueue(Queue *q) {
     IDX_HEAD(*q) = IDX_UNDEF;
