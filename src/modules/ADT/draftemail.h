@@ -43,10 +43,12 @@ typedef struct DraftEmail
 
 void createEmptyDraftEmail(DraftEmail *draftEmail);
 
-void printBody(DraftEmail draftEmail);
+void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2);
 
 void printDraftEmail(DraftEmail draftEmail);
 
-void removeNewLine(char *str);
+// void printBody(DraftEmail draftEmail);
+
+// void removeNewLine(char *str);s
 
 #endif
