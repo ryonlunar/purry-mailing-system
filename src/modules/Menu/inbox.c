@@ -287,12 +287,16 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
         }
 
         while (i<page*5 && i != length(inbox)){
+
+            User sender = getUserByID(user_data.contents, USER_CAPACITY, inbox.buffer[i].sender_id);
+            char *datetime = dateTimeToString(inbox.buffer[i].timestamp);
+
             printf("| EMAIL%03d | Subyek%03d | %-22s| %-7s| %-20s| %-8s|\n",  
                     inbox.buffer[i].email_id,
-                    inbox.buffer[i].subject,
-                    inbox.buffer[i].sender_id,
+                    inbox.buffer[i].email_id,
+                    sender.email.TabWord,
                     read_status,
-                    inbox.buffer[i].timestamp,
+                    datetime,
                     star_status);
             i++;
         }
@@ -339,12 +343,16 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
         }
 
         while (i<page*5 && i != listLengthDin(star)){
+
+            User sender = getUserByID(user_data.contents, USER_CAPACITY, inbox.buffer[i].sender_id);
+            char *datetime = dateTimeToString(inbox.buffer[i].timestamp);
+
             printf("| EMAIL%03d | Subyek%03d | %-22s| %-7s| %-17s|\n",  
-                    star.buffer[i].email_id,
-                    star.buffer[i].subject,
-                    star.buffer[i].sender_id,
+                    inbox.buffer[i].email_id,
+                    inbox.buffer[i].email_id,
+                    sender.email.TabWord,
                     read_status,
-                    star.buffer[i].timestamp);
+                    datetime);
             i++;
         }
         printf("[---------------------------------------------------------------------------------------]\n");
