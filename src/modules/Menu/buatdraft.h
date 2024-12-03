@@ -1,9 +1,10 @@
 #ifndef buatdraft_h
 #define buatdraft_h
 
-#include "draftemail.h"
-#include "prioqueue.h"
-#include "stack.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/prioqueue.h"
+#include "../ADT/stack.h"
+#include "../ADT/listuserstatik.h"
 
 void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox);
 
