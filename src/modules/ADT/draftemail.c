@@ -1,5 +1,4 @@
 #include "draftemail.h"
-ListDin draft_email_data;
 // how to run: gcc draftemail.c mesinkatafile.c mesinkarakterfile.c datetime.c listdindraft.c
 
 void createEmptyDraftEmail(DraftEmail *draftEmail){
