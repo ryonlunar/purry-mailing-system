@@ -7,6 +7,11 @@ void uRegister(User *user_data, int *n_user){
     
     //register function
 
+    if (n_user == 20){
+        printf("Maaf, user sudah mencapai batas maksimal\n");
+        return;
+    }
+
     User new_user;
     Word word_input;
     boolean valid_email = false;
