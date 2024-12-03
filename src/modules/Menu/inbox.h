@@ -1,12 +1,16 @@
 #ifndef INBOX_H
 #define INBOX_H
 
-#include "boolean.h"
-#include "listuserstatik.h"
-#include "prioqueue.h"  
-#include "listdindraft.h"
-#include "draftemail.h"
-#include "datetime.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include "../ADT/boolean.h"
+#include "../ADT/listuserstatik.h"
+#include "../ADT/prioqueue.h"  
+#include "../ADT/listdindraft.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/datetime.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/user.h"
 
 #define MAX_EMAILS 1000
 

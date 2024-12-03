@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "notifikasi.h"
-#include "prioqueue.h"
-#include "datetime.h"
-#include "mesinkata.h"
-#include "mesinkatafile.h"
-#include "listdindraft.h"
-#include "draftemail.h"
+#include "../ADT/boolean.h"
+#include "../ADT/prioqueue.h"
+#include "../ADT/datetime.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/listdindraft.h"
+#include "../ADT/draftemail.h"
 #include "statuskepentingan.h"
 
 void notifikasi(PrioQueue email_masuk, ListDin email_data){

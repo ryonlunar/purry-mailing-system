@@ -1,7 +1,7 @@
-#include "mesinkata.h"
-#include "userAuth.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "../ADT/mesinkata.h"
+#include "userAuth.h"
 
 void uRegister(User *user_data, int *n_user){
     

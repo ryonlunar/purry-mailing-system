@@ -1,9 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "boolean.h"
-#include "mesinkata.h"
-#include "user.h"
-#include "user.h"
+#include "../ADT/boolean.h"
+#include "../ADT/listuserstatik.h"
+#include "../ADT/prioqueue.h"  
+#include "../ADT/listdindraft.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/datetime.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/user.h"
 #include "inbox.h"
 
 int isRunning = 1;
