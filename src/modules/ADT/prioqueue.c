@@ -54,7 +54,7 @@ void enqueueDesc(PrioQueue *pq, ElType newEmail){
 
     createEmptyDraftEmail(&copy);
 
-    if (isEmpty(*pq)) {
+    if (isEmptyPq(*pq)) {
         IDX_HEAD(*pq) = 0;
     }
     IDX_TAIL(*pq) = (IDX_TAIL(*pq) + 1) % CAPACITY;
