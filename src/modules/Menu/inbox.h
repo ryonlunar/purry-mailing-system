@@ -14,7 +14,7 @@
 
 #define MAX_EMAILS 1000
 
-extern isRunning;
+extern int isRunning;
 
 extern isRunning;
 
