@@ -18,14 +18,14 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
     initStatusKepentingan(&S);
     updateStatusKepentingan(&S, email_data);
 
-    if (isEmpty(email_masuk)){
+    if (isEmptyPq(email_masuk)){
         printf("Tidak ada notifikasi.\n");
     }
     else {
         // Memfilter email masuk yang belum dibaca berdasarkan tingkat kepentingan
         DraftEmail email;
         printf("Notifikasi:\n");
-        while (!isEmpty(email_masuk)){
+        while (!isEmptyPq(email_masuk)){
             dequeue(&email_masuk, &email);
             if (email.status_penerima == false || email.status_cc == false){
                 if (getStatusKepentingan(S, email.sender_id, email.receiver_id) > MAX_IMPORTANCE || getStatusKepentingan(S, email.sender_id, email.cc_id) > MAX_IMPORTANCE){
@@ -37,14 +37,14 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
             }
         }
         // Menampilkan notifikasi
-        while (!isEmpty(notif_penting)){
+        while (!isEmptyPq(notif_penting)){
             dequeue(&notif_penting, &email);
             printDateTime(email.timestamp);
             printf(" [IMPORTANT] ");
             printWordFILE(email.subject);
             printf("\n");
         }
-        while (!isEmpty(notif_biasa)){
+        while (!isEmptyPq(notif_biasa)){
             dequeue(&notif_biasa, &email);
             printDateTime(email.timestamp);
             printf(" ");
