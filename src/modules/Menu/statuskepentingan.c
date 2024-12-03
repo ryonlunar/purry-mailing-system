@@ -22,7 +22,7 @@ void tambahKepentingan(StatusKepentingan *S, int id_pengirim, int id_penerima){
 }
 
 void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data){
-    int i, j;
+    int i;
     for (i = 0; i < listLengthDin(email_data); i++){
         DraftEmail email = ELMTDin(email_data, i);
         tambahKepentingan(status_kepentingan, getDraftEmailSenderID(email), getDraftEmailReceiverID(email));
