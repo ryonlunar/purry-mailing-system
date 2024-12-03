@@ -6,16 +6,16 @@ void CreatePrioQueue(PrioQueue *pq){
     IDX_TAIL(*pq) = IDX_UNDEF;
 };
 
-boolean isEmpty(PrioQueue q) {
+boolean isEmptyPq(PrioQueue q) {
     return IDX_HEAD(q) == IDX_UNDEF;
 };
 
-boolean isFull(PrioQueue q) {
+boolean isFullPq(PrioQueue q) {
     return (IDX_TAIL(q) + 1) % CAPACITY == IDX_HEAD(q);
 };
 
 int length(PrioQueue pq){
-    if (isEmpty(pq)) {
+    if (isEmptyPq(pq)) {
         return 0;
     } else {
         return (IDX_TAIL(pq) - IDX_HEAD(pq) + CAPACITY) % CAPACITY + 1;
@@ -27,7 +27,7 @@ void enqueueAsc(PrioQueue *pq, ElType newEmail){
 
     createEmptyDraftEmail(&copy);
 
-    if (isEmpty(*pq)) {
+    if (isEmptyPq(*pq)) {
         IDX_HEAD(*pq) = 0;
     }
     IDX_TAIL(*pq) = (IDX_TAIL(*pq) + 1) % CAPACITY;

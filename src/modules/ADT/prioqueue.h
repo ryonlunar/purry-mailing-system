@@ -35,11 +35,13 @@ void CreatePrioQueue(PrioQueue *pq);
 /* Proses : Melakukan alokasi, membuat sebuah pq kosong */
 
 /* ********* Prototype ********* */
-boolean isEmpty(PrioQueue pq);
+boolean isEmptyPq(PrioQueue pq);
 /* Mengirim true jika pq kosong: lihat definisi di atas */
-boolean isFull(PrioQueue pq);
+boolean isFullPq(PrioQueue pq);
 /* Mengirim true jika tabel penampung elemen pq sudah penuh */
-/* yaitu IDX_TAIL akan selalu di belakang IDX_HEAD dalam buffer melingkar*/
+/* yaitu IDX_TAIL aka#define GRN   "\x1B[32m"
+#define RED   "\x1B[31m"
+#define RESET "\x1B[0m"n selalu di belakang IDX_HEAD dalam buffer melingkar*/
 
 int length(PrioQueue pq);
 /* Mengirimkan banyaknya elemen prioqueue. Mengirimkan 0 jika pq kosong. */

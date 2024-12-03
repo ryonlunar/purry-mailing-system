@@ -42,6 +42,7 @@ IdxType getFirstIdx(ListStatik l)
             return i;
         }
     }
+    return 0;
 }
 
 IdxType getLastIdx(ListStatik l)
@@ -76,7 +77,7 @@ boolean isIdxEff(ListStatik l, IdxType i)
     }
 }
 
-boolean isEmpty(ListStatik l)
+boolean isEmptyLus(ListStatik l)
 {
     
     if (listLength(l) == 0)
@@ -89,7 +90,7 @@ boolean isEmpty(ListStatik l)
     }
 }
 
-boolean isFull(ListStatik l)
+boolean isFullLus(ListStatik l)
 {
     
     if (listLength(l) == USER_CAPACITY)
@@ -192,7 +193,7 @@ int indexOf(ListStatik l, User val)
 void insertFirst(ListStatik *l, User val)
 {
 
-    if (isEmpty(*l))
+    if (isEmptyLus(*l))
     {
         ELMT(*l, 0) = val;
     }
@@ -208,8 +209,6 @@ void insertFirst(ListStatik *l, User val)
 
 void insertAt(ListStatik *l, User val, IdxType idx)
 {   
-
-    int i;
 
     for (int i = listLength(*l); i > idx; i--)
     {
