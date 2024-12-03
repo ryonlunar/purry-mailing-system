@@ -11,10 +11,10 @@
 #define COL_CAP 20
 
 typedef int IdxType; /* Indeks baris, kolom */
-typedef int ElType;
+typedef int ElTypeMatrix;
 typedef struct
 {
-    ElType mem[ROW_CAP][COL_CAP];
+    ElTypeMatrix mem[ROW_CAP][COL_CAP];
     int rowEff; /* banyaknya/ukuran baris yang terdefinisi */
     int colEff; /* banyaknya/ukuran baris yang terdefinisi */
 } Matrix;
@@ -47,7 +47,7 @@ IdxType getColEff(Matrix m);
 boolean isIdxEff(Matrix m, IdxType i, IdxType j);
 /* Mengirimkan true jika i, j adalah indeks efektif bagi Matrix m */
 
-ElType getElmt(Matrix m, IdxType i, IdxType j);
+ElTypeMatrix getElmt(Matrix m, IdxType i, IdxType j);
 /* Mengirimkan elemen m(i, j) */
 
 void setRowEff(Matrix *m, int nRows);
@@ -58,7 +58,7 @@ void setColEff(Matrix *m, int nCols);
 /* I.S. Matrix m terdefinisi */
 /* F.S. COL_EFF(m) diisi dengan nCols */
 
-void setElmt(Matrix *m, IdxType i, IdxType j, ElType x);
+void setElmt(Matrix *m, IdxType i, IdxType j, ElTypeMatrix x);
 /* I.S. Matrix m terdefinisi */
 /* F.S. Elemen m(i, j) diisi dengan x */
 
