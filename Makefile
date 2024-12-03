@@ -1,17 +1,35 @@
+# Compiler and flags
 CC = gcc
 CFLAGS = -Wall -Werror -std=c17
 
-# Compile all C files in the src, src/* and src/*/* directories
-build:
-	$(CC) $(CFLAGS) $(wildcard src/*.c src/*/*.c src/*/*/*.c) -o bin/main
+# Directories
+SRC_DIR = src
+BIN_DIR = bin
+MODULES_DIR = $(SRC_DIR)/modules
 
-# Run the compiled program
-run:
-	./bin/main
+# Source files
+SRC = $(wildcard $(SRC_DIR)/*.c $(MODULES_DIR)/*/*.c)
+OBJ = $(SRC:.c=.o)
 
-# Compile and run the program
-all: build run
+# Target executable
+TARGET = $(BIN_DIR)/main
 
-# Clean up the compiled program
+# Default rule
+all: $(TARGET)
+
+# Create bin directory if it doesn't exist, then compile and link
+$(TARGET): $(OBJ)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
+
+# Rule to compile object files
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Run the program
+run: all
+	./$(TARGET)
+
+# Clean up generated files
 clean:
-	rm bin/main
+	rm -f $(OBJ) $(TARGET)
