@@ -134,9 +134,9 @@ void copyWordwWordFILE(Word *Output , Word *Input){
     Output->Length = i;
 };
 
-DateTime wordToDateTime(Word word){
+// DateTime wordToDateTime(Word word){
     
-}
+// }
 
 boolean wordcompFILE(Word word1, Word word2){
     if (word1.Length != word2.Length){
