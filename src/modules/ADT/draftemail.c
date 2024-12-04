@@ -42,7 +42,7 @@ void printDraftEmail(DraftEmail draftEmail){
 void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path){
     char email_path[255];
     snprintf(email_path, sizeof(email_path), "%s/%s", path, "email.config");
-    printf("%s\n", email_path);
+    // printf("%s\n", email_path);
     STARTWORDFILE(email_path);
     *n_draftEmail = wordToIntFILE(currentWordFILE);
     ADVWORDFILE();
@@ -110,6 +110,7 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
     draftEmail->reply_to = draftEmail2->reply_to;
     draftEmail->status_penerima = draftEmail2->status_penerima;
     draftEmail->status_cc = draftEmail2->status_cc;
+    draftEmail->star = draftEmail2->star;
 }
 
 
@@ -117,7 +118,7 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
 //     CreateListDin(&draft_email_data, 100);
 //     int n_draft_email;
 
-//     readDraftEmailCFG(&n_draft_email, &draft_email_data, "../../../config");
+//     readDraftEmailCFG(&n_draft_email, &draft_email_data, "../../../config/default");
 //     int neff = NEFFDin(draft_email_data);
 //     for (int i = 0; i < n_draft_email; i++){
 //         printDraftEmail(draft_email_data.buffer[i]);printf("\n");

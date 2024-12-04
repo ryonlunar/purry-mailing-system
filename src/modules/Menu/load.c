@@ -1,7 +1,9 @@
 #include "load.h"
-#include "string.h"
+
 int n_draft_email;
 int n_user;
+int n_min_important;
+int n_pagination;
 
 // how to run this file: gcc -I./ADT load.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c 
 
@@ -28,12 +30,13 @@ void loadUI(){
         else {
             ADV();
         }
-        // printf("file path : %s\n", path);
     }
+    ADV();
 }
 
 void loadData(char * path){
 
+    printf("Loading...\n");
     CreateListDin(&draft_email_data, 100);
 
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
@@ -41,7 +44,7 @@ void loadData(char * path){
     readUmumCFG(path, &n_pagination, &n_min_important);
 
     printf("Anda akan melakukan pemuatan dari:\n");
-    printf("%s", path);
+    printf("%s\n", path);
     
     printf("Mohon tunggu...\n");
     printf("1...\n");
@@ -58,13 +61,13 @@ void loadData(char * path){
     // for(int i = 0; i < n_draft_email; i++){
     //     printDraftEmail(draft_email_data.buffer[i]);printf("\n");
     // }
-    // printf("pagination : %d", n_pagination);
-    // printf("min important : %d", n_min_important);
+    // printf("pagination : %d\n", n_pagination);
+    // printf("min important : %d\n", n_min_important);
 }
 
 int checkConfigFolder(Word word, char *path){
     char* base_path = "../../../config/"; // Base path
-    char full_path[255]; // Full path
+    char full_path[1000]; // Full path
     struct stat path_stat;
     if(strcomp(word.TabWord, " ", 1)){
         customStrcpy(full_path, base_path);
@@ -77,7 +80,7 @@ int checkConfigFolder(Word word, char *path){
         customStrcpy(path, full_path);
         // strcpy(path, full_path);
     }
-    printf("Full path: %s\n", full_path);
+    // printf("Full path: %s\n", full_path);
     if (stat(full_path, &path_stat) == -1){
         printf("Folder konfigurasi tidak ditemukan. Silakan coba lagi.\n");
         return 0;
@@ -91,14 +94,14 @@ int checkConfigFolder(Word word, char *path){
 void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
     char umum_path[255];
     snprintf(umum_path, sizeof(umum_path), "%s/%s", path, "umum.config");
-    printf("%s\n", umum_path);
+    // printf("%s\n", umum_path);
     STARTWORDFILE(umum_path);
     *n_pagination = wordToIntFILE(currentWordFILE);
     ADVWORDFILE();
     *n_min_important = wordToIntFILE(currentWordFILE);
 }
 
-int main(){
-    loadUI();
-    return 0;
-}
+// int main(){
+//     loadUI();
+//     return 0;
+// }

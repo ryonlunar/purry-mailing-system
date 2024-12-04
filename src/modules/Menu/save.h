@@ -1,6 +1,8 @@
 #ifndef __SAVE_H_
 #define __SAVE_H_
 
+#include "../ADT/draftemail.h"
+#include "../ADT/user.h"
 #include "../ADT/listdindraft.h"
 #include "../ADT/listuserstatik.h"
 #include "../ADT/mesinkarakter.h"
@@ -13,7 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void saveData();
+void saveData(char * path);
 
 void saveUI();
 

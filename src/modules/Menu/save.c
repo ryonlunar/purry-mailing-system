@@ -1,11 +1,11 @@
 #include "save.h"
 
-// how to run this files : gcc -I ../ADT/listdindraft.c ../ADT/listuserstatik.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c
+// how to run this files : gcc -I./ADT save.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c load.c
 
-void saveData(path){
-    char email_config_path[255];
-    char pengguna_config_path[255];
-    char umum_config_path[255];
+void saveData(char * path){
+    char email_config_path[1000];
+    char pengguna_config_path[1000];
+    char umum_config_path[1000];
 
     snprintf(email_config_path, sizeof(email_config_path), "%s/%s", path, "email.config");
     snprintf(pengguna_config_path, sizeof(pengguna_config_path), "%s/%s", path, "pengguna.config");
@@ -34,6 +34,7 @@ void saveData(path){
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].reply_to);
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].status_penerima);
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].status_cc);
+        fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].star);
     }
 
     fclose(email_config_file);
@@ -58,26 +59,33 @@ void saveData(path){
 
 void saveUI(){
     Word input;
-    char path[255];
-    printf("Masukkan nama folder penyimpanan: ");
-    STARTWORD();
-
-    cpyStringToWord("", &input, false);
-    while (!EndWord)
-    {
-        cpyStringToWord(currentWord.TabWord, &input, false);
-        ADVWORD();
+    boolean is_valid = false;
+    char path[1000];
+    printf("%c",currentChar);
+    while(!is_valid){
+        cpyStringToWord(" ", &input, false);
+        printf("Masukkan nama folder penyimpanan: ");
+        STARTWORD();
+        while (!EndWord)
+        {
+            cpyStringToWord(currentWord.TabWord, &input, false);
+            ADVWORD();
+        }
+        printWordFILE(input);printf("\n");
+        if(checkConfigFolderSave(input,path)){
+            is_valid = true;
+        } else {
+            ADV();
+        }
     }
-
-    checkConfigFolderSave(input,path);
     printf("file path : %s\n", path);
-
     saveData(path);
+    ADV();
 }
 
 int checkConfigFolderSave(Word word, char * path){
     char* base_path = "../../../config/"; // Base path
-    char full_path[255]; // Full path
+    char full_path[1000]; // Full path
     struct stat path_stat;
 
     if(!checkFolderName(word)){
@@ -89,14 +97,14 @@ int checkConfigFolderSave(Word word, char * path){
     }
 
     if(stat(full_path, &path_stat) == -1){
-        printf("Belum terdapat folder bernama : %s. Akan dilakukan pembuatan folder bernama : %s terlebih dahulu\n\n", word.TabWord);
+        printf("Belum terdapat folder bernama : %s. Akan dilakukan pembuatan folder bernama : %s terlebih dahulu\n\n", word.TabWord, word.TabWord);
 
         printf("Mohon tunggu...\n");
         printf("1...\n");
         printf("2...\n");
         printf("3...\n");
 
-        if(mkdir(full_path) == -1){
+        if(mkdir(full_path, 0700) == -1){
             printf("Gagal membuat folder konfigurasi\n");
             return 0;
         } else {
@@ -112,14 +120,22 @@ int checkConfigFolderSave(Word word, char * path){
 }
 
 int checkFolderName(Word word){
-    int i = 0;
-    while (i < word.Length)
-    {
-        if (word.TabWord[i] == '<' || word.TabWord[i] == '>' || word.TabWord[i] == ':' || word.TabWord[i] == '"' || word.TabWord[i] == '/' || word.TabWord[i] == '\\' || word.TabWord[i] == '|' || word.TabWord[i] == '?' || word.TabWord[i] == '*' || i == 0 || word.TabWord[i] == ' ' || i >= 255)
-        {
+    printf("Mengecek nama folder...\n");
+    if(word.Length == 0 || word.Length > 255){
+        return 0;
+    }
+    for(int i = 0; i < word.Length; i++){
+        if((word.TabWord[i] == ' ') || (word.TabWord[i] == '/') || (word.TabWord[i] == '\\') || (word.TabWord[i] == ':') || (word.TabWord[i] == '*') || (word.TabWord[i] == '?') || (word.TabWord[i] == '"') || (word.TabWord[i] == '<') || (word.TabWord[i] == '>') || (word.TabWord[i] == '|')){
             return 0;
+        } else {
+            return 1;
         }
-        i++;
     }
     return 1;
+}
+
+int main(){
+    loadUI();
+    saveUI();
+    return 0;
 }
