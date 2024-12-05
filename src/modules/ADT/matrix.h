@@ -33,7 +33,7 @@ void createMatrix(int nRows, int nCols, Matrix *m);
 /* ********** Selektor Matriks ********** */
 #define ROW_EFF(M) (M).rowEff
 #define COL_EFF(M) (M).colEff
-#define ELMT(M, i, j) (M).mem[(i)][(j)]
+#define ELMT_M(M, i, j) (M).mem[(i)][(j)]
 
 boolean isMatrixIdxValid(int i, int j);
 /* Mengirimkan true jika i, j, adalah indeks valid untuk matriks apapun */

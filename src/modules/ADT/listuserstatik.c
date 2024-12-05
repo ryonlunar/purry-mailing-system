@@ -8,8 +8,8 @@ void CreateListStatik(ListStatik *l)
 {
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        // copyUser(&ELMT(*l, i), MARK_USER);
-        ELMT(*l, i) = MARK_USER;
+        // copyUser(&ELMT_LUS(*l, i), MARK_USER);
+        ELMT_LUS(*l, i) = MARK_USER;
     }
 }
 
@@ -21,11 +21,11 @@ int listLength(ListStatik l)
     int count = 0;
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK_USER))
+        if (!isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             count++;
         }
-        if (isUserEqual(ELMT(l, i), MARK_USER))
+        if (isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             break;
         }
@@ -37,7 +37,7 @@ IdxType getFirstIdx(ListStatik l)
 {
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK_USER))
+        if (!isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             return i;
         }
@@ -135,7 +135,7 @@ boolean isFullLus(ListStatik l)
 //             }
 //             wordcount++;
 //         }
-//         ELMT(*l, i) = user;
+//         ELMT_LUS(*l, i) = user;
 //     }
 // }
 
@@ -147,10 +147,10 @@ void printList(ListStatik l)
     {
         if (i == listLength(l) - 1)
         {
-            printf("    [%s\n    %s\n    %s]\n", ELMT(l, i).id.TabWord, ELMT(l, i).email.TabWord, ELMT(l, i).password.TabWord);
+            printf("    [%s\n    %s\n    %s]\n", ELMT_LUS(l, i).id.TabWord, ELMT_LUS(l, i).email.TabWord, ELMT_LUS(l, i).password.TabWord);
             break;
         }
-        printf("    [%s\n    %s\n    %s]\n,", ELMT(l, i).id.TabWord, ELMT(l, i).email.TabWord, ELMT(l, i).password.TabWord);
+        printf("    [%s\n    %s\n    %s]\n,", ELMT_LUS(l, i).id.TabWord, ELMT_LUS(l, i).email.TabWord, ELMT_LUS(l, i).password.TabWord);
     }
 
     printf("]");
@@ -167,7 +167,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2)
 
     for (int i = 0; i < listLength(l1); i++)
     {
-        if (!isUserEqual(ELMT(l1, i), ELMT(l2, i)))
+        if (!isUserEqual(ELMT_LUS(l1, i), ELMT_LUS(l2, i)))
         {
             return false;
         }
@@ -181,7 +181,7 @@ int indexOfLS(ListStatik l, User val)
 {
     for (int i = 0; i < listLength(l); i++)
     {
-        if (isUserEqual(ELMT(l, i), val))
+        if (isUserEqual(ELMT_LUS(l, i), val))
         {
             return i;
         }
@@ -195,15 +195,15 @@ void insertFirstLS(ListStatik *l, User val)
 
     if (isEmptyLus(*l))
     {
-        ELMT(*l, 0) = val;
+        ELMT_LUS(*l, 0) = val;
     }
     else
     {
         for (int i = listLength(*l); i >= 0; i--)
         {
-            ELMT(*l, i + 1) = ELMT(*l, i);
+            ELMT_LUS(*l, i + 1) = ELMT_LUS(*l, i);
         }
-        ELMT(*l, 0) = val;
+        ELMT_LUS(*l, 0) = val;
     }
 }
 
@@ -212,46 +212,46 @@ void insertAtLS(ListStatik *l, User val, IdxType idx)
 
     for (int i = listLength(*l); i > idx; i--)
     {
-        ELMT(*l, i) = ELMT(*l, i-1);
+        ELMT_LUS(*l, i) = ELMT_LUS(*l, i-1);
     }
 
-    ELMT(*l, idx)  = val;
+    ELMT_LUS(*l, idx)  = val;
 }
 
 void insertLastLS(ListStatik *l, User val)
 {
     printf("listLength: %d\n", listLength(*l));
-    ELMT(*l, listLength(*l)) = val;
+    ELMT_LUS(*l, listLength(*l)) = val;
 }
 
 void deleteFirstLS(ListStatik *l, User *val)
 {
 
-    *val = ELMT(*l,0);
+    *val = ELMT_LUS(*l,0);
 
     for(int i = 0; i < listLength(*l); i++)
     {
-        ELMT(*l, i) = ELMT(*l, i + 1);
+        ELMT_LUS(*l, i) = ELMT_LUS(*l, i + 1);
     }
 }
 
 void deleteAtLS(ListStatik *l, User *val, IdxType idx)
 {
 
-    *val = ELMT(*l,idx);
+    *val = ELMT_LUS(*l,idx);
 
     for(int i = idx; i < listLength(*l); i++)
     {
-        ELMT(*l, i) = ELMT(*l, i + 1);
+        ELMT_LUS(*l, i) = ELMT_LUS(*l, i + 1);
     }
 }
 
 void deleteLastLS(ListStatik *l, User *val)
 {   
 
-    *val = ELMT(*l, listLength(*l) - 1);
+    *val = ELMT_LUS(*l, listLength(*l) - 1);
 
-    ELMT(*l, listLength(*l) - 1) = MARK_USER;
+    ELMT_LUS(*l, listLength(*l) - 1) = MARK_USER;
 }
 
 void readUserCFG(ListStatik *user_data, int *n_user, char * path){

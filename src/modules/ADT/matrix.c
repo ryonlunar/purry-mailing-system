@@ -11,7 +11,7 @@ void createMatrix(int nRows, int nCols, Matrix *m){
     int i, j;
     for (i = 0; i < nRows; i++){
         for (j = 0; j < nCols; j++){
-            ELMT(*m, i, j) = 0;
+            ELMT_M(*m, i, j) = 0;
         }
     }
 }
@@ -57,7 +57,7 @@ void copyMatrix(Matrix mIn, Matrix *mOut){
     int i, j;
     for (i = 0; i < ROW_EFF(mIn); i++){
         for (j = 0; j < COL_EFF(mIn); j++){
-            ELMT(*mOut, i, j) = ELMT(mIn, i, j);
+            ELMT_M(*mOut, i, j) = ELMT_M(mIn, i, j);
         }
     }
 }
@@ -68,7 +68,7 @@ void readMatrix(Matrix *m, int nRow, int nCol){
     int i, j;
     for (i = 0; i < nRow; i++){
         for (j = 0; j < nCol; j++){
-            scanf("%d", &ELMT(*m, i, j));
+            scanf("%d", &ELMT_M(*m, i, j));
         }
     }
 }

@@ -35,13 +35,13 @@ extern ListStatik user_data;
 /* Jika l adalah ListStatik, cara deklarasi dan akses: */
 /* Deklarasi : l : ListStatik */
 /* Maka cara akses: 
-   ELMT(l,i) untuk mengakses elemen ke-i */
+   ELMT_LUS(l,i) untuk mengakses elemen ke-i */
 /* Definisi : 
    List kosong: semua elemen bernilai MARK
-   Definisi elemen pertama: ELMT(l,i) dengan i=0 */
+   Definisi elemen pertama: ELMT_LUS(l,i) dengan i=0 */
 
 /* ********** SELEKTOR ********** */
-#define ELMT(l, i) (l).contents[(i)]
+#define ELMT_LUS(l, i) (l).contents[(i)]
 
 /* ********** KONSTRUKTOR ********** */
 /* Konstruktor : create List kosong  */
@@ -114,7 +114,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2);
 /* ***  Perhatian : List boleh kosong!! *** */
 int indexOfLS(ListStatik l, User val);
 /* Search apakah ada elemen List l yang bernilai val */
-/* Jika ada, menghasilkan indeks i terkecil, dengan ELMT(l,i) = val */
+/* Jika ada, menghasilkan indeks i terkecil, dengan ELMT_LUS(l,i) = val */
 /* Jika tidak ada atau jika l kosong, mengirimkan IDX_UNDEF */
 /* Skema Searching yang digunakan bebas */
 

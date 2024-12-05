@@ -60,7 +60,7 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
     for (i = 0; i < N_USER(S); i++){
         printf("| %02d |", i + 1);
         for (j = 0; j < N_USER(S); j++){
-            printf(" %02d |", ELMT(MATRIX(S), i, j));
+            printf(" %02d |", ELMT_M(MATRIX(S), i, j));
         }
         printf("\n");
     }
