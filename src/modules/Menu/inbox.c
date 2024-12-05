@@ -20,6 +20,7 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
         }
     }
     printf("|----------------------       Anda keluar dari Daftar Inbox       ----------------------|\n");
+    // panggil main disini
 }
 
 void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
