@@ -37,6 +37,7 @@ void loadUI(){
 void loadData(char * path){
 
     CreateListDin(&draft_email_data, 100);
+    CreateListStatik(&user_data);
 
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
