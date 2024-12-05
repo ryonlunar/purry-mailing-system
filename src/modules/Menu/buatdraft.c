@@ -78,7 +78,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             setToCurrentTime(&InfoTop(current_email_draft).timestamp);
 
-            enqueueDescPQ(&(*daftar_inbox), InfoTop(current_email_draft));
+            enqueueAscPQ(&(*daftar_inbox), InfoTop(current_email_draft));
 
             printf("Draft Email berhasil dikirim!\n\n");
 
