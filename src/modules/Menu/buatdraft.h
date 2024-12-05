@@ -7,6 +7,7 @@
 #include "../ADT/listuserstatik.h"
 #include "../ADT/mesinkata.h"
 #include "../ADT/user.h"
+#include "../ADT/listdindraft.h"
 
 void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox);
 

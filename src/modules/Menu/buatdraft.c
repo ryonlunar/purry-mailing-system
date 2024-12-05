@@ -1,6 +1,11 @@
 #include "buatdraft.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/prioqueue.h"
+#include "../ADT/stack.h"
+#include "../ADT/listuserstatik.h"
 #include "../ADT/mesinkata.h"
 #include "../ADT/user.h"
+#include "../ADT/listdindraft.h"
 
 void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox){
 
@@ -79,6 +84,8 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             setToCurrentTime(&InfoTop(current_email_draft).timestamp);
 
             enqueueAscPQ(&(*daftar_inbox), InfoTop(current_email_draft));
+
+            insertLastDin(&draft_email_data, InfoTop(current_email_draft));
 
             printf("Draft Email berhasil dikirim!\n\n");
 
