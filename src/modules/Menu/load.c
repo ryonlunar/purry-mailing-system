@@ -66,7 +66,7 @@ void loadData(char * path){
 }
 
 int checkConfigFolder(Word word, char *path){
-    char* base_path = "../../../config/"; // Base path
+    char* base_path = "config/"; // Base path
     char full_path[999]; // Full path
     struct stat path_stat;
     if(strcomp(word.TabWord, " ", 1)){
