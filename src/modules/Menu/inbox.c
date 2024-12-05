@@ -34,8 +34,8 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
 void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
     int page = 1;
-    int totalpage = length(*inbox)/5;
-    if (length(*inbox)%5 != 0){
+    int totalpage = lengthPQ(*inbox)/5;
+    if (lengthPQ(*inbox)%5 != 0){
         totalpage += 1;
     }
     displayPageInbox(user,*inbox,page);
@@ -244,21 +244,21 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
 }
 
 void displayPageInbox(User user, PrioQueue inbox, int page){
-    if (isEmptyPq(inbox)){
+    if (isEmptyPQ(inbox)){
         printf("[-----------------------------------[ Daftar Inbox ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
         printf("|                                INBOX Anda masih kosong                                |\n");
         printf("[---------------------------------------------------------------------------------------]\n");
     }
     else {
-        printf("[-------------------------- Anda memiliki %d pesan pada Inbox ---------------------------]\n", length(inbox));
+        printf("[-------------------------- Anda memiliki %d pesan pada Inbox ---------------------------]\n", lengthPQ(inbox));
         printf("[-----------------------------------[ Daftar Inbox ]------------------------------------]\n");
         printf("[---------------------------------------------------------------------------------------]\n");
         printf("| %-9s| %-10s| %-22s| %-7s| %-20s| %-8s|\n", "Email ID", "Subject", "Pengirim", "Status", "Timestamp", "Starred");
         
         int i = page*5 - 5;
-        int totalpage = length(inbox)/5;
-        if (length(inbox)%5 != 0){
+        int totalpage = lengthPQ(inbox)/5;
+        if (lengthPQ(inbox)%5 != 0){
             totalpage += 1;
         }
 
@@ -286,7 +286,7 @@ void displayPageInbox(User user, PrioQueue inbox, int page){
             star_status = "No";
         }
 
-        while (i<page*5 && i != length(inbox)){
+        while (i<page*5 && i != lengthPQ(inbox)){
 
             User sender = getUserByID(user_data.contents, USER_CAPACITY, inbox.buffer[i].sender_id);
             char *datetime = dateTimeToString(inbox.buffer[i].timestamp);
@@ -385,7 +385,7 @@ void unstar(ListDin *star, DraftEmail email){
 
 int isEmailInInbox(PrioQueue inbox, int email_id){
     int i = IDX_HEAD(inbox);
-    while (i < length(inbox)) {
+    while (i < lengthPQ(inbox)) {
         if (email_id == inbox.buffer[i].email_id) {
             return i;
     while (i < length(inbox)) {

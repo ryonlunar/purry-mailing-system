@@ -62,7 +62,7 @@ boolean isIdxValid(ListStatik l, IdxType i)
     }
 }
 
-boolean isIdxEff(ListStatik l, IdxType i)
+boolean isIdxEffLS(ListStatik l, IdxType i)
 {
     // while(1){
 
@@ -177,7 +177,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2)
 
 }
 
-int indexOf(ListStatik l, User val)
+int indexOfLS(ListStatik l, User val)
 {
     for (int i = 0; i < listLength(l); i++)
     {
@@ -190,7 +190,7 @@ int indexOf(ListStatik l, User val)
     return IDX_UNDEF_USER;
 }
 
-void insertFirst(ListStatik *l, User val)
+void insertFirstLS(ListStatik *l, User val)
 {
 
     if (isEmptyLus(*l))
@@ -207,7 +207,7 @@ void insertFirst(ListStatik *l, User val)
     }
 }
 
-void insertAt(ListStatik *l, User val, IdxType idx)
+void insertAtLS(ListStatik *l, User val, IdxType idx)
 {   
 
     for (int i = listLength(*l); i > idx; i--)
@@ -218,13 +218,13 @@ void insertAt(ListStatik *l, User val, IdxType idx)
     ELMT(*l, idx)  = val;
 }
 
-void insertLast(ListStatik *l, User val)
+void insertLastLS(ListStatik *l, User val)
 {
     printf("listLength: %d\n", listLength(*l));
     ELMT(*l, listLength(*l)) = val;
 }
 
-void deleteFirst(ListStatik *l, User *val)
+void deleteFirstLS(ListStatik *l, User *val)
 {
 
     *val = ELMT(*l,0);
@@ -235,7 +235,7 @@ void deleteFirst(ListStatik *l, User *val)
     }
 }
 
-void deleteAt(ListStatik *l, User *val, IdxType idx)
+void deleteAtLS(ListStatik *l, User *val, IdxType idx)
 {
 
     *val = ELMT(*l,idx);
@@ -246,7 +246,7 @@ void deleteAt(ListStatik *l, User *val, IdxType idx)
     }
 }
 
-void deleteLast(ListStatik *l, User *val)
+void deleteLastLS(ListStatik *l, User *val)
 {   
 
     *val = ELMT(*l, listLength(*l) - 1);
@@ -286,7 +286,7 @@ void readUserCFG(ListStatik *user_data, int *n_user, char * path){
         ADVWORDFILE();
 
         
-        insertAt(user_data, new_user, i);
+        insertAtLS(user_data, new_user, i);
     }
 }
 

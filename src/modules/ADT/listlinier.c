@@ -16,12 +16,12 @@ void CreateList(List *l)
     FIRST(*l) = NULL;
 }
 
-boolean isEmpty(List l)
+boolean isEmptyLL(List l)
 {
     return FIRST(l) == NULL;
 }
 
-ElType getElmt(List l, int idx)
+ElType getElmtLL(List l, int idx)
 {
     Address p = FIRST(l);
     int i = 0;
@@ -33,7 +33,7 @@ ElType getElmt(List l, int idx)
     return INFO(p);
 }
 
-void setElmt(List *l, int idx, ElType val)
+void setElmtLL(List *l, int idx, ElType val)
 {
     Address p = FIRST(*l);
     int i = 0;
@@ -45,7 +45,7 @@ void setElmt(List *l, int idx, ElType val)
     INFO(p) = val;
 }
 
-int indexOf(List l, ElType val)
+int indexOfLL(List l, ElType val)
 {
     Address p = FIRST(l);
     int i = 0;
@@ -104,7 +104,7 @@ void insertAt(List *l, ElType val, int idx) {
         insertFirst(l, val);
     } 
 
-    else if (idx > 0 && idx <= length(*l)) {
+    else if (idx > 0 && idx <= lengthLL(*l)) {
         Address p = FIRST(*l);
         int i = 0;
 
@@ -156,7 +156,7 @@ void deleteLast(List *l, ElType *val)
 void deleteAt(List *l, int idx, ElType *val) {
     if (idx == 0) {
         deleteFirst(l, val);
-    } else if (idx > 0 && idx < length(*l)) {
+    } else if (idx > 0 && idx < lengthLL(*l)) {
         Address p = FIRST(*l);
         int i = 0;
         while (i < idx - 1 && p != NULL) {
@@ -188,7 +188,7 @@ void displayList(List l) {
     printf("]");
 }
 
-int length(List l) {
+int lengthLL(List l) {
 
     Address p = FIRST(l);
     int count = 0;

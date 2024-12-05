@@ -29,11 +29,11 @@ IdxType getColEff(Matrix m){
     return COL_EFF(m);
 }
 
-boolean isIdxEff(Matrix m, IdxType i, IdxType j){
+boolean isIdxEffM(Matrix m, IdxType i, IdxType j){
     return ((i >= 0 && i < ROW_EFF(m)) && (j >= 0 && j < COL_EFF(m)));
 }
 
-ElTypeMatrix getElmt(Matrix m, IdxType i, IdxType j){
+ElTypeMatrix getElmtM(Matrix m, IdxType i, IdxType j){
     return m.mem[i][j];
 }
 
@@ -45,7 +45,7 @@ void setColEff(Matrix *m, int nCols){
     COL_EFF(*m) = nCols;
 }
 
-void setElmt(Matrix *m, IdxType i, IdxType j, ElTypeMatrix x){
+void setElmtM(Matrix *m, IdxType i, IdxType j, ElTypeMatrix x){
     (*m).mem[i][j] = x;
 }
 

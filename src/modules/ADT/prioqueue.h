@@ -35,31 +35,31 @@ void CreatePrioQueue(PrioQueue *pq);
 /* Proses : Melakukan alokasi, membuat sebuah pq kosong */
 
 /* ********* Prototype ********* */
-boolean isEmptyPq(PrioQueue pq);
+boolean isEmptyPQ(PrioQueue pq);
 /* Mengirim true jika pq kosong: lihat definisi di atas */
-boolean isFullPq(PrioQueue pq);
+boolean isFullPQ(PrioQueue pq);
 /* Mengirim true jika tabel penampung elemen pq sudah penuh */
 /* yaitu IDX_TAIL aka#define GRN   "\x1B[32m"
 #define RED   "\x1B[31m"
 #define RESET "\x1B[0m"n selalu di belakang IDX_HEAD dalam buffer melingkar*/
 
-int length(PrioQueue pq);
+int lengthPQ(PrioQueue pq);
 /* Mengirimkan banyaknya elemen prioqueue. Mengirimkan 0 jika pq kosong. */
 
 /* *** Primitif Add/Delete *** */
-void enqueueAsc(PrioQueue *pq, ElType newEmail);
+void enqueueAscPQ(PrioQueue *pq, ElType newEmail);
 /* Proses: Menambahkan val pada pq dengan aturan FIFO */
 /* I.S. pq mungkin kosong, tabel penampung elemen pq TIDAK penuh */
 /* F.S. val disisipkan pada posisi yang sesuai, IDX_TAIL "mundur" dalam buffer melingkar.,
         pq terurut membesar */
 
-void enqueueDesc(PrioQueue *pq, ElType newEmail);
+void enqueueDescPQ(PrioQueue *pq, ElType newEmail);
 /* Proses: Menambahkan val pada pq dengan aturan FIFO */
 /* I.S. pq mungkin kosong, tabel penampung elemen pq TIDAK penuh */
 /* F.S. val disisipkan pada posisi yang sesuai, IDX_TAIL "mundur" dalam buffer melingkar.,
         pq terurut mengecil */
 
-void dequeue(PrioQueue *pq, ElType *newEmail);
+void dequeuePQ(PrioQueue *pq, ElType *newEmail);
 /* Proses: Menghapus val pada pq dengan aturan FIFO */
 /* I.S. pq tidak mungkin kosong */
 /* F.S. val = nilai elemen HEAD pd I.S., IDX_HEAD "mundur";

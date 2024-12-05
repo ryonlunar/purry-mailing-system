@@ -2,6 +2,8 @@
 // #include "string.h"
 int n_draft_email;
 int n_user;
+int n_pagination;
+int n_min_important;
 
 // how to run this file: gcc -I./ADT load.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c 
 
@@ -98,7 +100,7 @@ void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
     *n_min_important = wordToIntFILE(currentWordFILE);
 }
 
-int main(){
-    loadUI();
-    return 0;
-}
+// int main(){
+//     loadUI();
+//     return 0;
+// }

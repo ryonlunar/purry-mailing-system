@@ -44,10 +44,10 @@ IdxType getRowEff(Matrix m);
 IdxType getColEff(Matrix m);
 /* Mengirimkan indeks kolom terakhir/terbesar dari Matrix m */
 
-boolean isIdxEff(Matrix m, IdxType i, IdxType j);
+boolean isIdxEffM(Matrix m, IdxType i, IdxType j);
 /* Mengirimkan true jika i, j adalah indeks efektif bagi Matrix m */
 
-ElTypeMatrix getElmt(Matrix m, IdxType i, IdxType j);
+ElTypeMatrix getElmtM(Matrix m, IdxType i, IdxType j);
 /* Mengirimkan elemen m(i, j) */
 
 void setRowEff(Matrix *m, int nRows);
@@ -58,7 +58,7 @@ void setColEff(Matrix *m, int nCols);
 /* I.S. Matrix m terdefinisi */
 /* F.S. COL_EFF(m) diisi dengan nCols */
 
-void setElmt(Matrix *m, IdxType i, IdxType j, ElTypeMatrix x);
+void setElmtM(Matrix *m, IdxType i, IdxType j, ElTypeMatrix x);
 /* I.S. Matrix m terdefinisi */
 /* F.S. Elemen m(i, j) diisi dengan x */
 

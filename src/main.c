@@ -1,28 +1,35 @@
-#include "mesinkarakter.h"
-#include "mesinkata.h"
-#include "userAuth.h"
-#include "user.h"
 #include "stdio.h"
-#include "listuserstatik.h"
-#include "listdindraft.h"
+#include "modules/ADT/mesinkarakter.h"
+#include "modules/ADT/mesinkata.h"
+#include "modules/ADT/user.h"
+#include "modules/ADT/listuserstatik.h"
+#include "modules/ADT/listdindraft.h"
+#include "modules/ADT/prioqueue.h"
+#include "modules/Menu/userAuth.h"
+#include "modules/Menu/load.h"
+#include "modules/Menu/buatdraft.h"
 
-extern int n_draft_email;
-extern int n_user;
+#define RED   "\x1B[31m"
+#define GRN   "\x1B[32m"
+#define YEL   "\x1B[33m"
+#define BLU   "\x1B[34m"
+#define MAG   "\x1B[35m"
+#define CYN   "\x1B[36m"
+#define WHT   "\x1B[37m"
+#define RESET "\x1B[0m"
 
 int main(){
 
-    ListStatik user_data;
-    CreateListStatik(&user_data);
-    // User user_data[20];
-    int n_user;
-
-    //Placeholder list dinamis data type Email
-    //Email *email_data;
-
+    //variable declarations
+    boolean end_of_program = false;
     User current_user;
     createEmptyUser(&current_user);
+    PrioQueue daftar_inbox;
 
-    int func_id; //func_id menyesuaikan index dari array commands
+    //load config file at start
+    loadUI();
+
+    //initialize commands
     Word commands[100]; //ini nanti bakal ditambah lagi seiring bertambahnya command
     cpyStringToWord("quit", &commands[0], false);
     cpyStringToWord("register", &commands[1], false);
@@ -34,58 +41,70 @@ int main(){
     cpyStringToWord("save", &commands[7], false);
     cpyStringToWord("load", &commands[8], false);
 
-    
-    readUserCFG(user_data.contents, &n_user);
-
-    int wordcount = 0;
-
-    STARTWORD();
-
-    while (!EndWord){
+    while (!end_of_program){
         
-        lowerCase(currentWord.TabWord);
-        wordcount++;
-        ADVWORD();
+        int func_id = -1; //func_id menyesuaikan index dari array commands
 
-    }
+        int wordcount = 0; 
 
-    if (wordcount == 1 && currentWord.Length > 1){
-        for (int i = 0; i < 3; i++){
-            if(strcomp(commands[i].TabWord, currentWord.TabWord, currentWord.Length)){
-                func_id = i;
+        STARTWORD();
+
+        while (!EndWord){
+            
+            lowerCase(currentWord.TabWord);
+            wordcount++;
+            ADVWORD();
+
+        }
+
+        if (wordcount == 1 && currentWord.Length > 1){
+            for (int i = 0; i < 3; i++){
+                if(strcomp(commands[i].TabWord, currentWord.TabWord, currentWord.Length)){
+                    func_id = i;
+                }
             }
         }
-    }
 
-    else{
-        printf("Command tidak valid\n");
-    }
+        else{
+            printf("Command tidak valid\n");
+        }
+        
+        switch (func_id)
+        {
 
-    switch (func_id)
-    {
-    case 0:
-        if (n_user == 20){
-            printf("Maaf, user sudah mencapai batas maksimal\n");
+        case 0:
+            end_of_program = true;
+            break;
+        
+        case 1:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada" GRN "%s" RESET "untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
+            ADV();
+            uRegister(user_data.contents, &n_user);
+            break;
+
+        case 2:
+            ADV();
+            uLogin(user_data.contents, &n_user, &current_user);
+            break;
+        
+        case 3:
+            uLogout(&current_user);
+            break;
+        
+        case 4:
+            onOpenDraftEmail(current_user, user_data, n_user, &daftar_inbox);
+            break;
+
+        default:
             break;
         }
-        if (current_user.id.TabWord == "0"){
-            printf("Maaf, Anda telah login pada %s untuk sesi ini\n", current_user.email.TabWord);
-            break;
-        }
-        uRegister(user_data.contents, &n_user);
-        break;
-
-    case 1:
-        uLogin(user_data.contents, &n_user, &current_user);
-        break;  
-    
-    case 2:
-        uLogout(&current_user);
-        break;
-
-    default:
-        break;
+        ADV();
     }
+
+    fclose(stdin);
 
     return 0;
 }

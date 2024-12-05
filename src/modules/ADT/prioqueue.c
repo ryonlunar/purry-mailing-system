@@ -6,28 +6,28 @@ void CreatePrioQueue(PrioQueue *pq){
     IDX_TAIL(*pq) = IDX_UNDEF;
 };
 
-boolean isEmptyPq(PrioQueue q) {
+boolean isEmptyPQ(PrioQueue q) {
     return IDX_HEAD(q) == IDX_UNDEF;
 };
 
-boolean isFullPq(PrioQueue q) {
+boolean isFullPQ(PrioQueue q) {
     return (IDX_TAIL(q) + 1) % CAPACITY == IDX_HEAD(q);
 };
 
-int length(PrioQueue pq){
-    if (isEmptyPq(pq)) {
+int lengthPQ(PrioQueue pq){
+    if (isEmptyPQ(pq)) {
         return 0;
     } else {
         return (IDX_TAIL(pq) - IDX_HEAD(pq) + CAPACITY) % CAPACITY + 1;
     }
 };
 
-void enqueueAsc(PrioQueue *pq, ElType newEmail){
+void enqueueAscPQ(PrioQueue *pq, ElType newEmail){
     DraftEmail copy;
 
     createEmptyDraftEmail(&copy);
 
-    if (isEmptyPq(*pq)) {
+    if (isEmptyPQ(*pq)) {
         IDX_HEAD(*pq) = 0;
     }
     IDX_TAIL(*pq) = (IDX_TAIL(*pq) + 1) % CAPACITY;
@@ -49,12 +49,12 @@ void enqueueAsc(PrioQueue *pq, ElType newEmail){
     }
 };
 
-void enqueueDesc(PrioQueue *pq, ElType newEmail){
+void enqueueDescPQ(PrioQueue *pq, ElType newEmail){
     DraftEmail copy;
 
     createEmptyDraftEmail(&copy);
 
-    if (isEmptyPq(*pq)) {
+    if (isEmptyPQ(*pq)) {
         IDX_HEAD(*pq) = 0;
     }
     IDX_TAIL(*pq) = (IDX_TAIL(*pq) + 1) % CAPACITY;
@@ -103,7 +103,7 @@ void enqueueDesc(PrioQueue *pq, ElType newEmail){
     }
 };
 
-void dequeue(PrioQueue *pq, ElType *newEmail){
+void dequeuePQ(PrioQueue *pq, ElType *newEmail){
     *newEmail = HEAD(*pq);
     if (IDX_HEAD(*pq) == IDX_TAIL(*pq)) {
         IDX_HEAD(*pq) = IDX_UNDEF;
