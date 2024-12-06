@@ -173,6 +173,19 @@ void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path
 
 }
 
+void printListDin(ListDin l){
+    printf("[\n");
+    for (int i = 0; i < listLengthDin(l); i++){
+        if (i == listLengthDin(l) - 1){
+            printDraftEmail(ELMTDin(l, i));
+            break;
+        }
+        printDraftEmail(ELMTDin(l, i));
+        printf(",");
+    }
+    printf("]");
+}
+
 // int main(){
 //     DraftEmail draft_email;
 //     ListDin draft_email_data;
