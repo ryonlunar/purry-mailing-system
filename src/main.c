@@ -66,11 +66,12 @@ int main(){
     cpyStringToWord("status_kepentingan", &commands[6], false);
     cpyStringToWord("save", &commands[7], false);
     cpyStringToWord("load", &commands[8], false);
+    cpyStringToWord("notfikasi", &commands[9], false);
 
     //debugging commands
-    cpyStringToWord("displayls", &commands[9], false);
-    cpyStringToWord("displaydin", &commands[10], false);
-    cpyStringToWord("user", &commands[11], false);
+    cpyStringToWord("displayls", &commands[10], false);
+    cpyStringToWord("displaydin", &commands[11], false);
+    cpyStringToWord("user", &commands[12], false);
 
     while (!end_of_program){
         
@@ -164,18 +165,22 @@ int main(){
             // loadUI();
             break;
         
-        //debugging commands
         case 9:
+            // notifikasiUI();
+            break;
+
+        //debugging commands
+        case 10:
             printList(user_data);
             printf("\n");
             break;
         
-        case 10:
+        case 11:
             printListDin(draft_email_data);
             printf("\n");
             break;
         
-        case 11:
+        case 12:
             printf("Current User ID: ");
             printWord(current_user.id);
             printf("\nCurrent User Email: ");
