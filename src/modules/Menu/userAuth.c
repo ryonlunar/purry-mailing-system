@@ -3,6 +3,9 @@
 #include "../ADT/mesinkata.h"
 #include "userAuth.h"
 
+#define GRN   "\x1B[32m"
+#define RESET "\x1B[0m"
+
 void uRegister(User *user_data, int *n_user){
     
     //register function
@@ -117,7 +120,7 @@ void uRegister(User *user_data, int *n_user){
 void uLogin(User *user_data, int *n_user, User *current_user){
     
     if (!strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
-        printf("Anda sudah login di %s pada sesi ini!\n", current_user->email.TabWord);
+        printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user->email.TabWord);
         return;
     }
 

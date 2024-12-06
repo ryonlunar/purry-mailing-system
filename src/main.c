@@ -114,7 +114,7 @@ int main(){
         
         case 1:
             if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda telah login pada" GRN "%s" RESET "untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
             uRegister(user_data.contents, &n_user);
