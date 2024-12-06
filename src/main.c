@@ -11,6 +11,7 @@
 #include "modules/Menu/inbox.h"
 #include "modules/Menu/statuskepentingan.h"
 #include "modules/Menu/save.h"
+#include "modules/Menu/notifikasi.h"
 
 #define RED   "\x1B[31m"
 #define GRN   "\x1B[32m"
@@ -92,7 +93,6 @@ int main(){
     boolean end_of_program = false;
     User current_user;
     createEmptyUser(&current_user);
-    PrioQueue daftar_inbox;
     StatusKepentingan status_kepentingan;
     ListDin starred_email;
 
@@ -142,10 +142,11 @@ int main(){
     cpyStringToWord("help", &commands[13], false);
 
     while (!end_of_program){
-        
+        PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
+        CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
-
         int wordcount = 0;
+        showMainMenu();
 
         printf(BOLD YEL">> [~] "RESET);
         STARTWORD();
@@ -173,6 +174,7 @@ int main(){
 
         //clear stdin
         while ((getchar()) != '\n');
+        // ADV();
 
         switch (func_id)
         {
@@ -190,10 +192,18 @@ int main(){
             break;
 
         case 2:
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
             uLogin(user_data.contents, &n_user, &current_user);
             break;
         
         case 3:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
             uLogout(&current_user);
             break;
         
@@ -211,7 +221,13 @@ int main(){
                 printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
+            for(int i = 0; i < n_draft_email; i++){
+                if (draft_email_data.buffer[i].receiver_id == charToInt(current_user.id.TabWord)){
+                    enqueueAscPQ(&daftar_inbox, draft_email_data.buffer[i]);
+                }
+            }
             mainInbox(current_user, user_data, n_user, &daftar_inbox, &starred_email);
+            break;
         
         case 6:
             if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
@@ -230,11 +246,16 @@ int main(){
             break;
         
         case 8:
-            // loadUI();
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini, silahkan logout terlebih dahulu\n", current_user.email.TabWord);
+                break;
+            }
+            loadUI();
             break;
         
         case 9:
-            // notifikasiUI();
+            printf("Notifikasi on progres..\n");
+            // notifikasi();
             break;
 
         //debugging commands

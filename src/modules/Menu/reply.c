@@ -51,12 +51,12 @@ void printAllReply(ListDin draft_email_data, TreeNode * node){
     }
 }
 
-int main(){
-    User current_user;
-    loadUI();
-    current_user = getUserByID(user_data, n_user, 1);
-    printf("current user: %s\n", current_user.email.TabWord);
-    replyTo(current_user, &draft_email_data, user_data);
-}
+// int main(){
+//     User current_user;
+//     loadUI();
+//     current_user = getUserByID(user_data, n_user, 1);
+//     printf("current user: %s\n", current_user.email.TabWord);
+//     replyTo(current_user, &draft_email_data, user_data);
+// }
 
 

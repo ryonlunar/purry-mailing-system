@@ -75,4 +75,10 @@ int charToInt(char *buffer);
 
 void inputCommand(char * message ,Word *word);
 
+void inputLongCommand(char * message, Word *input);
+
+void truncate_string(const char *input, char *output, int max_length);
+
+void parseCommand(Word *input, char *command, char *parameter, int *email_id) ;
+
 #endif

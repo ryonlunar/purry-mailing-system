@@ -53,4 +53,7 @@ Jika ada akan mengembalikan indeks, jika tidak ada akan mengembalikan -1 */
 int getEmailId(Word currentWord);
 /* Mengambil ID email dari kata "EMAILXXX"*/
 
+void bacaPesanDisplay(DraftEmail email);
+/* Menampilkan pesan email */
+
 #endif
