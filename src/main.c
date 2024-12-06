@@ -130,7 +130,7 @@ int main(){
         
         case 4:
             if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
             onOpenDraftEmail(current_user, user_data, n_user, &daftar_inbox);
@@ -139,14 +139,14 @@ int main(){
         
         case 5:
             if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
             mainInbox(current_user, user_data, n_user, &daftar_inbox, &starred_email);
         
         case 6:
             if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
             displayStatusKepentingan(status_kepentingan, n_user);
@@ -154,7 +154,7 @@ int main(){
         
         case 7:
             if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
             saveUI();
