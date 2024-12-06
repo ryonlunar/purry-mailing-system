@@ -18,7 +18,7 @@ void createEmptyDraftEmail(DraftEmail *draftEmail){
     bodyword.Length = 1;
     bodyword.TabWord[0] = ' ';
     draftEmail->body = bodyword;
-    draftEmail->reply_to = 0;
+    draftEmail->reply_to = -1;
     draftEmail->status_penerima = false;
     draftEmail->status_cc = false;
     draftEmail->star = false;
