@@ -132,6 +132,7 @@ void copyWordwWordFILE(Word *Output , Word *Input){
     }
     Output->TabWord[Input->Length] = '\0';
     Output->Length = i;
+    Output->TabWord[i] = '\0';
 };
 
 // DateTime wordToDateTime(Word word){

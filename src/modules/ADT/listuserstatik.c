@@ -298,7 +298,6 @@ void readUserCFG(ListStatik *user_data, int *n_user, char * path){
         
         // printWordFILE(currentWordFILE);printf("\n");
         copyWordwWordFILE(&temp_id, &currentWordFILE);
-        // printf("%d\n", new_user.id);
         // printWordFILE(new_user.id);printf("\n");
         cpyStringToWord(temp_id.TabWord, &new_user.id, false);
         ADVWORDFILE();
@@ -315,7 +314,6 @@ void readUserCFG(ListStatik *user_data, int *n_user, char * path){
         cpyStringToWord(temp_pass.TabWord, &new_user.password, false);
         ADVWORDFILE();
         
-
         insertAtLS(user_data, new_user, i);
         // printf("%s\n",currentWordFILE.TabWord);
     }
