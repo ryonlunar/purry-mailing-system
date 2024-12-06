@@ -43,7 +43,7 @@ void loadData(char * path){
     readUserCFG(&user_data, &n_user, path);
     readUmumCFG(path, &n_pagination, &n_min_important);
     
-    printf("Anda akan melakukan pemuatan dari:\n");
+    printf("Anda akan melakukan pemuatan dari: ");
     printf("%s\n", path);
     
     printf("Mohon tunggu...\n");
@@ -80,7 +80,7 @@ int checkConfigFolder(Word word, char *path){
         customStrcpy(path, full_path);
         // strcpy(path, full_path);
     }
-    printf("Full path: %s\n", full_path);
+    // printf("Full path: %s\n", full_path);
     if (stat(full_path, &path_stat) == -1){
         printf("Folder konfigurasi tidak ditemukan. Silakan coba lagi.\n");
         return 0;
@@ -94,7 +94,7 @@ int checkConfigFolder(Word word, char *path){
 void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
     char umum_path[999];
     snprintf(umum_path, sizeof(umum_path), "%s/%s", path, "umum.config");
-    printf("%s\n", umum_path);
+    // printf("%s\n", umum_path);
     STARTWORDFILE(umum_path);
     *n_pagination = wordToIntFILE(currentWordFILE);
     ADVWORDFILE();

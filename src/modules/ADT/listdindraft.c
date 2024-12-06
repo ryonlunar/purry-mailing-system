@@ -116,7 +116,7 @@ void compressListDin(ListDin *l){
 void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path){
     char email_path[255];
     snprintf(email_path, sizeof(email_path), "%s/%s", path, "email.config");
-    printf("%s\n", email_path);
+    // printf("%s\n", email_path);
     STARTWORDFILE(email_path);
     *n_draftEmail = wordToIntFILE(currentWordFILE);
     ADVWORDFILE();

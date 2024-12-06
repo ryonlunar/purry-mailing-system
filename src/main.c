@@ -19,7 +19,72 @@
 #define MAG   "\x1B[35m"
 #define CYN   "\x1B[36m"
 #define WHT   "\x1B[37m"
+#define BOLD  "\x1B[1m"
 #define RESET "\x1B[0m"
+
+// Function to calculate string length manually
+int getStringLength(const char *str) {
+    int length = 0;
+    while (str[length] != '\0') {
+        length++;
+    }
+    return length;
+}
+
+void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) {
+    printf(GRN "%s", cornerLeft); // Left corner
+    for (int i = 0; i < width; i++) {
+        printf("%s", lineChar); // Line character
+    }
+    printf("%s\n" RESET, cornerRight); // Right corner
+}
+
+void showMainMenu() {
+    const char *menuItems[] = {
+        "quit                - Keluar dari aplikasi",
+        "register            - Mendaftar pengguna baru",
+        "login               - Masuk ke akun Anda",
+        "logout              - Keluar dari akun Anda",
+        "draft               - Membuka menu draf email",
+        "inbox               - Membuka kotak masuk",
+        "status_kepentingan  - Melihat status kepentingan email",
+        "notifikasi          - Melihat notifikasi email",
+        "save                - Menyimpan perubahan",
+        "load                - Memuat perubahan",
+        "displayls           - Menampilkan list user",
+        "displaydin          - Menampilkan list draft email",
+        "user                - Menampilkan user yang sedang login"
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLine("╔", "╗", "═", totalWidth);
+    printf(GRN "║ " RESET "%-*s" GRN "   ║\n" RESET, maxContentWidth, "PurryMail Main Menu");
+    printBorderLine("╠", "╣", "═", totalWidth);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(GRN "║ " RESET "%-*s" GRN "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLine("╚", "╝", "═", totalWidth);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'register;')\n");
+}
 
 int main(){
     
@@ -73,13 +138,16 @@ int main(){
     cpyStringToWord("displaydin", &commands[11], false);
     cpyStringToWord("user", &commands[12], false);
 
+    //HELPPPPPPPPPPPPPPPPPPPPP
+    cpyStringToWord("help", &commands[13], false);
+
     while (!end_of_program){
         
         int func_id = -1; //func_id menyesuaikan index dari array commands
 
         int wordcount = 0;
 
-        printf(">> [~] ");
+        printf(BOLD YEL">> [~] "RESET);
         STARTWORD();
 
         while (!EndWord){
@@ -188,6 +256,10 @@ int main(){
             printf("\nCurrent User Password: ");
             printWord(current_user.password);
             printf("\n");
+            break;
+
+        case 13:
+            showMainMenu();
             break;
 
         default:
