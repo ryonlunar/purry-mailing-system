@@ -7,6 +7,7 @@
 #include "../ADT/mesinkata.h"
 #include "../ADT/listdindraft.h"
 #include "../ADT/draftemail.h"
+#include "../ADT/user.h"
 #include "statuskepentingan.h"
 
 void notifikasi(PrioQueue email_masuk, ListDin email_data){
@@ -53,3 +54,22 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
         }
     }
 }
+
+PrioQueue filterEmailMasuk(PrioQueue email_masuk, ListDin email_data, User current_user){
+    PrioQueue email_not_read;
+    CreatePrioQueue(&email_not_read);
+
+    for (int i = 0; i < listLengthDin(email_data); i++){
+        if (((ELMTDin(email_data, i).status_penerima == false) && 
+            (ELMTDin(email_data, i).receiver_id == charToInt(current_user.id.TabWord))) || (
+            (ELMTDin(email_data, i).status_cc == false) && 
+            (ELMTDin(email_data, i).cc_id == charToInt(current_user.id.TabWord))))
+        {
+            enqueueAscPQ(&email_not_read, ELMTDin(email_data, i));
+        }
+    }
+    
+    return email_not_read;
+}
+
+

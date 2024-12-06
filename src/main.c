@@ -12,6 +12,7 @@
 #include "modules/Menu/statuskepentingan.h"
 #include "modules/Menu/save.h"
 #include "modules/Menu/notifikasi.h"
+#include "modules/Menu/notifikasi.h"
 
 #define RED   "\x1B[31m"
 #define GRN   "\x1B[32m"
@@ -131,7 +132,7 @@ int main(){
     cpyStringToWord("status_kepentingan", &commands[6], false);
     cpyStringToWord("save", &commands[7], false);
     cpyStringToWord("load", &commands[8], false);
-    cpyStringToWord("notfikasi", &commands[9], false);
+    cpyStringToWord("notifikasi", &commands[9], false);
 
     //debugging commands
     cpyStringToWord("displayls", &commands[10], false);
@@ -197,6 +198,13 @@ int main(){
                 break;
             }
             uLogin(user_data.contents, &n_user, &current_user);
+
+        //case 2 akan selalu panggil case 9!
+        case 9:
+            PrioQueue notif;
+            CreatePrioQueue(&notif);
+            notif = filterEmailMasuk(daftar_inbox, draft_email_data, current_user);
+            notifikasi(notif, draft_email_data);  
             break;
         
         case 3:
@@ -251,11 +259,6 @@ int main(){
                 break;
             }
             loadUI();
-            break;
-        
-        case 9:
-            printf("Notifikasi on progres..\n");
-            // notifikasi();
             break;
 
         //debugging commands
