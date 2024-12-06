@@ -15,7 +15,7 @@ void setToCurrentTime(DateTime *dt){
     t = time(NULL);
     ptr = localtime(&t);
 
-    (*dt).year = ptr->tm_year;
+    (*dt).year = ptr->tm_year + 1900;
     (*dt).month = ptr->tm_mon;
     (*dt).day = ptr->tm_mday;
     (*dt).hour = ptr->tm_hour;
