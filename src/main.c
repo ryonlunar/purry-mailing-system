@@ -67,6 +67,11 @@ int main(){
     cpyStringToWord("save", &commands[7], false);
     cpyStringToWord("load", &commands[8], false);
 
+    //debugging commands
+    cpyStringToWord("displayls", &commands[9], false);
+    cpyStringToWord("displaydin", &commands[10], false);
+    cpyStringToWord("user", &commands[11], false);
+
     while (!end_of_program){
         
         int func_id = -1; //func_id menyesuaikan index dari array commands
@@ -141,6 +146,27 @@ int main(){
         
         case 8:
             // loadUI();
+            break;
+        
+        //debugging commands
+        case 9:
+            printList(user_data);
+            printf("\n");
+            break;
+        
+        case 10:
+            printListDin(draft_email_data);
+            printf("\n");
+            break;
+        
+        case 11:
+            printf("Current User ID: ");
+            printWord(current_user.id);
+            printf("\nCurrent User Email: ");
+            printWord(current_user.email);
+            printf("\nCurrent User Password: ");
+            printWord(current_user.password);
+            printf("\n");
             break;
 
         default:
