@@ -1,0 +1,113 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "enkripsi.h"
+
+unsigned long lcg(unsigned long seed) {
+    unsigned long a = 1664525;
+    unsigned long c = 1013904223;
+    unsigned long m = 4294967296;
+    
+    seed = (a * seed + c) % m;
+    return seed;
+}
+
+char generate_enkripsi_kapital(char c, unsigned long seed, boolean *huruf[26]){
+    unsigned long key = lcg(seed) % 26;
+
+    c += key;
+    if(c > 90) c-=26;
+
+    while(!*huruf[c-65]){
+        c+=1;
+        if(c > 90) c-=26;
+    }
+
+    *huruf[c-65] = true;
+    return c;
+}
+
+void enkripsi(Word *body){
+
+    char key[53];
+    char temp;
+    boolean hurufTerpilih[26]; // A = 0
+
+    // KAPITAL
+    unsigned long p = (unsigned long)time(NULL) % 1000;
+    int i = 0;
+    memset(hurufTerpilih, 0, sizeof(hurufTerpilih));
+    while (i<26){
+        key[i] = generate_enkripsi_kapital('A'+i, p, &hurufTerpilih);
+        i+=1;
+        p+=1;
+    }
+    
+    //KECIL
+    p = (unsigned long)time(NULL) % 1000;
+    i = 0;
+    memset(hurufTerpilih, 0, sizeof(hurufTerpilih));
+    while (i<26){
+        key[i+26] = generate_enkripsi_kapital('a'+i, p, &hurufTerpilih);
+        i+=1;
+        p+=1;
+    }
+
+    Word nama_file;
+    printf("Masukkan nama file tempat penyimpanan kunci >> ");
+    ADVWORD();
+    char* base_path = "../../../config/";
+    char full_path[1000];
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, currentWord.TabWord);
+
+    FILE *sebuah_file = fopen(full_path, "w");
+    fprintf(sebuah_file, key);
+
+    i = 0;
+    while(i<(*body).Length){
+        if((*body).TabWord[i] >= 65 && (*body).TabWord[i] <= 90){
+            (*body).TabWord[i] = key[(*body).TabWord[i]-65];
+        }else if((*body).TabWord[i] >= 97 && (*body).TabWord[i] <= 122){
+            (*body).TabWord[i] = key[(*body).TabWord[i]-97+26];
+        }
+        i+=1;
+    }
+
+}
+
+void dekripsi(Word *body){
+
+    char key[53];
+
+    Word nama_file;
+    printf("Masukkan nama file tempat penyimpanan kunci >> ");
+    ADVWORD();
+    char* base_path = "../../../config/";
+    char full_path[1000];
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, currentWord.TabWord);
+
+    FILE *sebuah_file = fopen(full_path, "r");
+
+    fscanf(sebuah_file, key);
+
+    int idx, i = 0;
+    while(i<(*body).Length){
+        if((*body).TabWord[i] >= 65 && (*body).TabWord[i] <= 90){
+            idx = 0;
+            while(key[idx] != (*body).TabWord[i]){
+                idx+=1;
+            }
+            (*body).TabWord[i] = idx+65;
+        }else if((*body).TabWord[i] >= 97 && (*body).TabWord[i] <= 122){
+            idx = 26;
+            while(key[idx] != (*body).TabWord[i]){
+                idx+=1;
+            }
+            (*body).TabWord[i] = idx+97-26;
+        }
+        i+=1;
+    }
+
+}
