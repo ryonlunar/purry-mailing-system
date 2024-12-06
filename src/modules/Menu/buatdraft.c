@@ -75,12 +75,13 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             //clear stdin
             // while ((getchar()) != '\n');
+            newestDraft.sender_id = charToInt(user.id.TabWord);
 
             setToCurrentTime(&newestDraft.timestamp);
 
             Push(&current_email_draft, newestDraft);
 
-            printf("Draft berhasil dibuat\n\n");
+            printf("\nDraft berhasil dibuat\n\n");
 
         }else if(strcomp("batal", currentWord.TabWord, currentWord.Length)){
 
@@ -122,24 +123,26 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             //clear stdin
             // while ((getchar()) != '\n');
+            
+            newestDraft.sender_id = charToInt(user.id.TabWord);
 
             setToCurrentTime(&newestDraft.timestamp);
 
             Push(&current_email_draft, newestDraft);
 
-            printf("Draft berhasil diubah\n\n");     
+            printf("\nDraft berhasil diubah\n\n");     
 
         }else if(strcomp("kirim_draft", currentWord.TabWord, currentWord.Length)){
-
+            
             setToCurrentTime(&InfoTop(current_email_draft).timestamp);
+
+            InfoTop(current_email_draft).email_id = listLengthDin(draft_email_data)+1;
 
             enqueueAscPQ(&(*daftar_inbox), InfoTop(current_email_draft));
 
             insertLastDin(&draft_email_data, InfoTop(current_email_draft));
 
             printf("Draft Email berhasil dikirim!\n\n");
-
-            break;
 
         }else if(strcomp("lihat_draft", currentWord.TabWord, currentWord.Length)){
 
