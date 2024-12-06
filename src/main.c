@@ -78,7 +78,7 @@ int main(){
 
         int wordcount = 0;
 
-        printf(">> ");
+        printf(">> [~] ");
         STARTWORD();
 
         while (!EndWord){

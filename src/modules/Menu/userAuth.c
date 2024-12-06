@@ -11,7 +11,7 @@ void uRegister(User *user_data, int *n_user){
     //register function
 
     if (*n_user == 20){
-        printf("Maaf, user sudah mencapai batas maksimal\n");
+        printf("Maaf, user sudah mencapai batas maksimal!\n");
         return;
     }
 
@@ -22,7 +22,7 @@ void uRegister(User *user_data, int *n_user){
 
     while (!valid_email){
 
-        printf("Masukkan email address:\n");
+        printf("Masukkan email address: ");
 
         STARTWORD();
 
@@ -75,7 +75,7 @@ void uRegister(User *user_data, int *n_user){
 
         int wordcount = 0;
 
-        printf("Masukkan password:\n");
+        printf("Masukkan password: ");
 
         STARTWORD();
 
@@ -94,7 +94,7 @@ void uRegister(User *user_data, int *n_user){
                 valid_pass = true;
             }
             else{
-                printf("Password tidak valid, password harus kurang dari 20 karakter\n");
+                printf("Password tidak valid, password harus kurang dari 20 karakter!\n");
             }
         }
     }

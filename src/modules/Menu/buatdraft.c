@@ -113,7 +113,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             printf("Perubahan berhasil di-redo\n\n");
         }
 
-        printf(">> ");
+        printf(">> [~] > [DE] ");
         STARTWORD();
     }
 
