@@ -101,11 +101,28 @@ void intToChar(int n, char *buffer){
 };
 
 int charToInt(char *buffer){
-    int n;
+    int n = 0;
     int i = 0;
     while (buffer[i] != '\0'){
         n = n * 10 + (buffer[i] - '0');
         i++;
     }
     return n;
+};
+
+
+void inputCommand(char *message, Word *input){
+    int i = 0;
+    printf("%s", message);
+    cpyStringToWord(" ", input, false);
+    STARTWORD();
+    while (!EndWord){
+        i++;
+        cpyStringToWord(currentWord.TabWord, input, false);
+        ADVWORD();
+    }
+    if(i>1){
+        cpyStringToWord(" ", input, false);
+    }
+    ADV();
 };

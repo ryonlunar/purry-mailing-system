@@ -73,4 +73,6 @@ void wordToString(Word word, char *buffer);
 
 int charToInt(char *buffer);
 
+void inputCommand(char * message ,Word *word);
+
 #endif
