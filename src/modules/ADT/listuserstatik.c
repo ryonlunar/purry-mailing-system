@@ -360,3 +360,7 @@ Word getEmailByID(ListStatik daftar_user, int n_user, int id){
 //     }
 //     return 0;
 // }
+
+User getUserByID(ListStatik user_data, int n_user, int id){
+
+};

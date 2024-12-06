@@ -21,6 +21,4 @@ void copyUser(User *user1, User *user2);
 
 boolean isUserEqual(User user1, User user2);
 
-User getUserByID(User *user_data, int n_user, int id);
-
 #endif
