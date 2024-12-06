@@ -48,21 +48,34 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             DraftEmail newestDraft;
             createEmptyDraftEmail(&newestDraft);
 
-            printf("Masukkan Email Penerima: ");
-            STARTWORD();
+            printf("Masukkan Email Penerima: ");  
+            inputCommand(" ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
+            //clear stdin
+            // while ((getchar()) != '\n');
+
             printf("Masukkan Penerima CC: ");
-            ADVWORD();
+            inputCommand(" ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
+            //clear stdin
+            // while ((getchar()) != '\n');
+
             printf("Masukkan Subjek: ");
-            ADVWORD();
-            newestDraft.subject = currentWord;
+            STARTWORD();
+            inputLongCommand(" ",&currentWord);
+            copyWordwWordFILE(&newestDraft.subject, &currentWord);
+
+            //clear stdin
+            // while ((getchar()) != '\n');
 
             printf("Masukkan Body: \n");
-            ADVWORD();
-            newestDraft.body = currentWord;
+            inputLongCommand(" ",&currentWord);
+            copyWordwWordFILE(&newestDraft.body, &currentWord);
+
+            //clear stdin
+            // while ((getchar()) != '\n');
 
             setToCurrentTime(&newestDraft.timestamp);
 
@@ -78,23 +91,39 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
         }else if(strcomp("ubah_draft", currentWord.TabWord, currentWord.Length)){
 
-            DraftEmail newestDraft = InfoTop(current_email_draft);
+            DraftEmail newestDraft;
+            createEmptyDraftEmail(&newestDraft);
+            copyDraftEmail(&newestDraft, &InfoTop(current_email_draft));
+            // DraftEmail newestDraft = InfoTop(current_email_draft);
 
-            printf("Masukkan Email Penerima: ");
-            ADVWORD();
+            printf("Masukkan Email Penerima: ");  
+            inputCommand(" ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
+            //clear stdin
+            // while ((getchar()) != '\n');
+
             printf("Masukkan Penerima CC: ");
-            ADVWORD();
+            inputCommand(" ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
+            //clear stdin
+            // while ((getchar()) != '\n');
+
             printf("Masukkan Subjek: ");
-            ADVWORD();
-            newestDraft.subject = currentWord;
+            STARTWORD();
+            inputLongCommand(" ",&currentWord);
+            copyWordwWordFILE(&newestDraft.subject, &currentWord);
+
+            //clear stdin
+            // while ((getchar()) != '\n');
 
             printf("Masukkan Body: \n");
-            ADVWORD();
-            newestDraft.body = currentWord;
+            inputLongCommand(" ",&currentWord);
+            copyWordwWordFILE(&newestDraft.body, &currentWord);
+
+            //clear stdin
+            // while ((getchar()) != '\n');
 
             setToCurrentTime(&newestDraft.timestamp);
 
@@ -128,7 +157,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             printf("Perubahan berhasil di-undo\n\n");
 
-        }else if(strcomp("REDO", currentWord.TabWord, currentWord.Length)){
+        }else if(strcomp("redo", currentWord.TabWord, currentWord.Length)){
 
             Pop(&undoRedo, &temp);
             Push(&current_email_draft, temp);
