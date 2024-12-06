@@ -18,7 +18,7 @@ void uRegister(User *user_data, int *n_user){
     boolean valid_pass = false;
 
     while (!valid_email){
-        
+
         printf("Masukkan email address:\n");
 
         STARTWORD();
@@ -50,10 +50,14 @@ void uRegister(User *user_data, int *n_user){
                 }
                 else{
                     printf("Maaf, email address %s sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
+                    //clear stdin
+                    while ((getchar()) != '\n');
                 }
             }
             else{
                 printf("Maaf input email ini tidak valid!\n");
+                //clear stdin
+                while ((getchar()) != '\n');
             };
         }
 
@@ -62,6 +66,10 @@ void uRegister(User *user_data, int *n_user){
 
     while (!valid_pass)
     {
+        
+        //clear stdin
+        while ((getchar()) != '\n');
+
         int wordcount = 0;
 
         printf("Masukkan password:\n");
@@ -87,9 +95,21 @@ void uRegister(User *user_data, int *n_user){
             }
         }
     }
+
+    //clear stdin
+    while ((getchar()) != '\n');
+    printf("Registrasi berhasil!\n\n");
+
+    printf("new email: %s\n", new_user.email.TabWord);
+    // printf("new password: %s\n", new_user.password.TabWord);
     
+    intToChar(*n_user, new_user.id.TabWord);
+    printf("new user id! %s\n\n", new_user.id.TabWord);
     //append new user to user_data
-    user_data[*n_user] = new_user;
+    // copyWordwWordFILE(&user_data[*n_user-1].id,&new_user.id);
+    cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);
+    copyWordwWordFILE(&user_data[*n_user-1].email,&new_user.email);
+    copyWordwWordFILE(&user_data[*n_user-1].password,&new_user.password);
     (*n_user)++;
 
 };

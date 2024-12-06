@@ -8,8 +8,9 @@ void CreateListStatik(ListStatik *l)
 {
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        // copyUser(&ELMT_LUS(*l, i), MARK_USER);
-        ELMT_LUS(*l, i) = MARK_USER;
+        copyWordwWordFILE(&ELMT_LUS(*l, i).id, &MARK_USER.id);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).email, &MARK_USER.email);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).password, &MARK_USER.password);
     }
 }
 
@@ -276,7 +277,7 @@ void deleteLastLS(ListStatik *l, User *val)
     copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l) - 1).email, &MARK_USER.email);
     copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l) - 1).password, &MARK_USER.password);
 
-    ELMT_LUS(*l, listLength(*l) - 1) = MARK_USER;
+    // ELMT_LUS(*l, listLength(*l) - 1) = MARK_USER;
 }
 
 void readUserCFG(ListStatik *user_data, int *n_user, char * path){
