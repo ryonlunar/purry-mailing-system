@@ -8,6 +8,9 @@
 #include "modules/Menu/userAuth.h"
 #include "modules/Menu/load.h"
 #include "modules/Menu/buatdraft.h"
+#include "modules/Menu/inbox.h"
+#include "modules/Menu/statuskepentingan.h"
+#include "modules/Menu/save.h"
 
 #define RED   "\x1B[31m"
 #define GRN   "\x1B[32m"
@@ -19,15 +22,38 @@
 #define RESET "\x1B[0m"
 
 int main(){
-
+    
     //variable declarations
     boolean end_of_program = false;
     User current_user;
     createEmptyUser(&current_user);
     PrioQueue daftar_inbox;
+    StatusKepentingan status_kepentingan;
+    ListDin starred_email;
 
     //load config file at start
     loadUI();
+    
+    //clear stdin
+    while ((getchar()) != '\n');
+
+    // printListDin(draft_email_data);
+    // printList(user_data);
+
+    // printf("currentChar: %c\n", currentChar);
+    // printf("currentWord: %s\n", currentWord.TabWord);
+
+    //fetch data status_kepentingan
+    initStatusKepentingan(&status_kepentingan);
+    updateStatusKepentingan(&status_kepentingan, draft_email_data);
+
+    //fetch starred email after loading
+    CreateListDin(&starred_email, listLengthDin(draft_email_data));
+    for (int i = 0; i < listLengthDin(draft_email_data); i++){
+        if (draft_email_data.buffer[i].star){
+            insertLastDin(&starred_email, draft_email_data.buffer[i]);
+        }
+    }
 
     //initialize commands
     Word commands[100]; //ini nanti bakal ditambah lagi seiring bertambahnya command
@@ -45,8 +71,9 @@ int main(){
         
         int func_id = -1; //func_id menyesuaikan index dari array commands
 
-        int wordcount = 0; 
+        int wordcount = 0;
 
+        printf(">> ");
         STARTWORD();
 
         while (!EndWord){
@@ -58,9 +85,10 @@ int main(){
         }
 
         if (wordcount == 1 && currentWord.Length > 1){
-            for (int i = 0; i < 3; i++){
+            for (int i = 0; i < 100; i++){
                 if(strcomp(commands[i].TabWord, currentWord.TabWord, currentWord.Length)){
                     func_id = i;
+                    break;
                 }
             }
         }
@@ -68,7 +96,10 @@ int main(){
         else{
             printf("Command tidak valid\n");
         }
-        
+
+        //clear stdin
+        while ((getchar()) != '\n');
+
         switch (func_id)
         {
 
@@ -77,16 +108,14 @@ int main(){
             break;
         
         case 1:
-            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
                 printf("Maaf, Anda telah login pada" GRN "%s" RESET "untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
-            ADV();
             uRegister(user_data.contents, &n_user);
             break;
 
         case 2:
-            ADV();
             uLogin(user_data.contents, &n_user, &current_user);
             break;
         
@@ -96,12 +125,27 @@ int main(){
         
         case 4:
             onOpenDraftEmail(current_user, user_data, n_user, &daftar_inbox);
+            updateStatusKepentingan(&status_kepentingan, draft_email_data);
+            break;
+        
+        case 5:
+            mainInbox(current_user, user_data, n_user, &daftar_inbox, &starred_email);
+        
+        case 6:
+            displayStatusKepentingan(status_kepentingan, n_user);
+            break;
+        
+        case 7:
+            saveUI();
+            break;
+        
+        case 8:
+            // loadUI();
             break;
 
         default:
             break;
         }
-        ADV();
     }
 
     fclose(stdin);

@@ -106,12 +106,12 @@ void uLogin(User *user_data, int *n_user, User *current_user){
     Word word_input_email, word_input_pass;
 
     while (!valid_email && !valid_pass){
-        
+
         printf("Masukkan email address:\n");
 
         STARTWORD();
         
-        cpyStringToWord("", &word_input_email, false);
+        cpyStringToWord(" ", &word_input_email, false);
         
         int wordcount_email = 0;
 
@@ -124,11 +124,14 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 ADVWORD();
         }
 
+        //clear stdin
+        while ((getchar()) != '\n');
+
         printf("Masukkan password:\n");
 
         STARTWORD();
         
-        cpyStringToWord("", &word_input_pass, false);
+        cpyStringToWord(" ", &word_input_pass, false);
         
         int wordcount_pass = 0;
 
@@ -140,8 +143,11 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 
                 ADVWORD();
         }
-        
-        if (wordcount_email == 1 && wordcount_pass == 1){
+
+        //clear stdin
+        while ((getchar()) != '\n');
+
+        if (wordcount_email == 1 && wordcount_pass == 1){;
             for (int i = 0; i < *n_user; i++){
                 if (strcomp(user_data[i].email.TabWord, word_input_email.TabWord, word_input_email.Length)){
                     valid_email = true;
@@ -158,6 +164,10 @@ void uLogin(User *user_data, int *n_user, User *current_user){
             }
             else{
                 printf("Email atau password salah!\n");
+                // printf("is email valid? %d\n", valid_email);
+                // printf("The invaid email is: %s\n", word_input_email.TabWord);
+                // printf("is password valid? %d\n", valid_pass);
+                // printf("The invaid password is: %s\n", word_input_pass.TabWord);
             }
         }
         else{
