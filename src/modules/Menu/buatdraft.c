@@ -63,7 +63,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             // while ((getchar()) != '\n');
 
             printf("Masukkan Subjek: ");
-            STARTWORD();
             inputLongCommand(" ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
@@ -111,7 +110,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             // while ((getchar()) != '\n');
 
             printf("Masukkan Subjek: ");
-            STARTWORD();
             inputLongCommand(" ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
