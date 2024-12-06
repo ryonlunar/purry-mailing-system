@@ -42,9 +42,9 @@ void loadData(char * path){
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
     readUmumCFG(path, &n_pagination, &n_min_important);
-
+    
     printf("Anda akan melakukan pemuatan dari:\n");
-    printf("%s", path);
+    printf("%s\n", path);
     
     printf("Mohon tunggu...\n");
     printf("1...\n");
