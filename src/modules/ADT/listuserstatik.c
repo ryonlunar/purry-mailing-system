@@ -362,5 +362,15 @@ Word getEmailByID(ListStatik daftar_user, int n_user, int id){
 // }
 
 User getUserByID(ListStatik user_data, int n_user, int id){
+    int i = 0;
+    while(i<n_user){
+        if(charToInt(user_data.contents[i].id.TabWord) == id){
+            return user_data.contents[i];
+        }
+        i+=1;
+    }
+    User a;
+    createEmptyUser(&a);
+    return a;
 
 };
