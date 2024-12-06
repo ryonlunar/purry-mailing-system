@@ -209,54 +209,60 @@ boolean EmailValidRegex(Word email){
     1 is for domain
     2 is for TLD */
 
+    boolean status_change = false;
+
     while (i != -1){
 
         char val = email.TabWord[i];
 
         if (val == '.' && status == 2){  
             status = 1;
+            status_change = true;
         }
 
         else if (val == '@' &&  status == 1){
             status = 0;
+            status_change = true;
         }
 
-        switch (status)
-        {
-        case 0:
-            
-            if (((val < 'A') || (val > 'Z')) &&
-            ((val < 'a') || (val > 'z')) &&
-            ((val < '0') || (val > '9')) && 
-            (val != '_') && 
-            (val != '+') && 
-            (val != '-') && 
-            (val != '.') && 
-            (val != '%')) {return false;}   
-            break;
-        
-        case 1:
-            
-            if (((val < 'A') || (val > 'Z')) &&
-            ((val < 'a') || (val > 'z')) &&
-            ((val < '0') || (val > '9')) && 
-            (val != '-') && 
-            (val != '.')) {return false;}  
-            break;
+        if (!status_change){
+            switch (status)
+            {
+                case 0:
+                    
+                    if (((val < 'A') || (val > 'Z')) &&
+                    ((val < 'a') || (val > 'z')) &&
+                    ((val < '0') || (val > '9')) && 
+                    (val != '_') && 
+                    (val != '+') && 
+                    (val != '-') && 
+                    (val != '.') && 
+                    (val != '%')) {return false;}   
+                    break;
+                
+                case 1:
+                    
+                    if (((val < 'A') || (val > 'Z')) &&
+                    ((val < 'a') || (val > 'z')) &&
+                    ((val < '0') || (val > '9')) && 
+                    (val != '-') && 
+                    (val != '.')) {return false;}  
+                    break;
 
-        case 2:
-            count_TDC++;
-            if ((val < 'a' || val > 'z') &&
-            (val < 'A' || val > 'Z')
-            ) {return false;}
-            break;
+                case 2:
+                    count_TDC++;
+                    if ((val < 'a' || val > 'z') &&
+                    (val < 'A' || val > 'Z')
+                    ) {return false;}
+                    break;
 
-        default:
-            break;
+                default:
+                    break;
+            }
         }
-
         i--;
     }
+        
 
     if (count_TDC < 2){
         return false;
