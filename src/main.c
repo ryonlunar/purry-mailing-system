@@ -129,18 +129,34 @@ int main(){
             break;
         
         case 4:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
             onOpenDraftEmail(current_user, user_data, n_user, &daftar_inbox);
             updateStatusKepentingan(&status_kepentingan, draft_email_data);
             break;
         
         case 5:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
             mainInbox(current_user, user_data, n_user, &daftar_inbox, &starred_email);
         
         case 6:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
             displayStatusKepentingan(status_kepentingan, n_user);
             break;
         
         case 7:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
             saveUI();
             break;
         
@@ -170,6 +186,7 @@ int main(){
             break;
 
         default:
+            printf("Command tidak ditemukan!\n");
             break;
         }
     }

@@ -130,7 +130,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 
     while (!valid_email && !valid_pass){
 
-        printf("Masukkan email address:\n");
+        printf("Masukkan email address: ");
 
         STARTWORD();
         
@@ -150,7 +150,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
         //clear stdin
         while ((getchar()) != '\n');
 
-        printf("Masukkan password:\n");
+        printf("Masukkan password: ");
 
         STARTWORD();
         
