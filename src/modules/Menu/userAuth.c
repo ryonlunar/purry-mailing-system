@@ -128,7 +128,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
     boolean valid_pass = false;
     Word word_input_email, word_input_pass;
 
-    while (!valid_email && !valid_pass){
+    while (!valid_email || !valid_pass){
 
         printf("Masukkan email address: ");
 
