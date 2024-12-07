@@ -22,18 +22,24 @@
 
 int isRunning = 1;
 
-void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
+void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star){
     Word input;
 
     isRunning = 1;
-
-
+    printf("\n|----------------------       Selamat datang di Daftar Inbox       ----------------------|\n");
     while (isRunning){
         PrioQueue starred_inbox;
         CreatePrioQueue(&starred_inbox);
         for(int i = 0; i < n_draft_email; i++){
-            if(inbox->buffer[i].star){
-                enqueueAscPQ(&starred_inbox, inbox->buffer[i]);
+            if(star->buffer[i].star && (star->buffer[i].receiver_id == charToInt(user.id.TabWord) || star->buffer[i].cc_id == charToInt(user.id.TabWord))){
+                enqueueAscPQ(&starred_inbox, star->buffer[i]);
+            }
+        }
+        PrioQueue daftar_inbox;
+        CreatePrioQueue(&daftar_inbox);
+        for(int i = 0; i < n_draft_email; i++){
+            if (draft_email_data.buffer[i].receiver_id == charToInt(user.id.TabWord) || draft_email_data.buffer[i].cc_id == charToInt(user.id.TabWord)){
+                enqueueAscPQ(&daftar_inbox, draft_email_data.buffer[i]);
             }
         }
 
@@ -44,7 +50,7 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
         lowerCase(input.TabWord);
 
         if (strcompFILE("daftar_inbox", input.TabWord)){
-            openInbox(user,daftar_user,n_user,inbox,star);
+            openInbox(user,daftar_user,n_user,&daftar_inbox,star);
         } else if (strcompFILE("daftar_starred", input.TabWord)){
             openStarred(user,daftar_user,n_user, &starred_inbox,star);
         } else if (strcompFILE("keluar", input.TabWord)){
@@ -131,7 +137,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                         // addStar(star,inbox->buffer[isEmailInInbox(*inbox,email_id)]);
                         setStar(star,email_id,true);
                         inbox->buffer[isEmailInInbox(*inbox,email_id)].star = true;
-                        printf("apakah email star: %d\n", isEmailStarred(*star,email_id));
+                        // printf("apakah email star: %d\n", isEmailStarred(*star,email_id));
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n", email_id);
                     }
                 } else {
@@ -146,7 +152,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                     // unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
                     setStar(star,email_id,false);
                     inbox->buffer[isEmailInInbox(*inbox,email_id)].star = false;
-                    printf("apakah email star: %d\n", isEmailStarred(*star,email_id));
+                    // printf("apakah email star: %d\n", isEmailStarred(*star,email_id));
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n", email_id);
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n", email_id);
@@ -239,6 +245,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                         inbox->buffer[isEmailInInbox(*inbox,email_id)].star = true;
                         setStar(star,email_id,true);
                         printf("EMAIL%03d berhasil dipindahkan ke STARRED.\n", email_id);
+                        return;
                     }
                 } else {
                     printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
@@ -251,8 +258,9 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 if (isEmailStarred(*star,email_id)!=0){
                     inbox->buffer[isEmailInInbox(*inbox,email_id)].star = false;
                     setStar(star,email_id,false);
+                    // printf("apakah ini star: %d\n", isEmailStarred(*star,email_id));
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n", email_id);
-                    break;
+                    return;
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n", email_id);
                 }

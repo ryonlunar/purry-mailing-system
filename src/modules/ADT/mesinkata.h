@@ -81,4 +81,6 @@ void truncate_string(const char *input, char *output, int max_length);
 
 void parseCommand(Word *input, char *command, char *parameter, int *email_id) ;
 
+boolean isStringEmpty(char *str);
+
 #endif

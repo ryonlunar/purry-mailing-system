@@ -199,3 +199,18 @@ void parseCommand(Word *input, char *command, char *parameter, int *email_id) {
         *email_id = -1; // Invalid parameter format
     }
 }
+
+boolean isStringEmpty(char *value){
+    if(value[0] == '\0' || value[0] == '\n'){
+        return true;
+    }
+
+    int i = 0;
+    while (value[i] != '\0'){
+        if (value[i] != ' ' || value[i] != '\n'){
+            return false;
+        }
+        i++;
+    }
+    return true;
+}

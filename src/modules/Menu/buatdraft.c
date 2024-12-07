@@ -12,7 +12,7 @@
 #define RESET "\x1B[0m"
 
 
-void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox){
+void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draft_email){
 
     Stack current_email_draft;
     CreateEmpty(&current_email_draft);
@@ -50,31 +50,31 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
 
             DraftEmail newestDraft;
             createEmptyDraftEmail(&newestDraft);
-
-            printf("Masukkan Email Penerima: ");  
-            inputCommand("",&currentWord);
+ 
+            inputCommand("Masukkan Email Penerima: ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
-            printf("Masukkan Penerima CC: ");
-            inputCommand("",&currentWord);
+            inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
-
-            printf("Masukkan Subjek: ");
-            inputLongCommand("",&currentWord);
+            inputLongCommand("Masukkan Subjek: ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
-            printf("Masukkan Body: \n");
-            inputLongCommand("",&currentWord);
+            inputLongCommand("Masukkan Body: \n",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
+
+            if(!checkValidDraftEmail(newestDraft.receiver_id, newestDraft.cc_id, newestDraft.subject.TabWord, newestDraft.body.TabWord)){
+                printf("Draft gagal dibuat\n\n");
+                continue;
+            }
 
             //clear stdin
             // while ((getchar()) != '\n');
@@ -89,28 +89,29 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             break;
 
         }else if(strcomp("ubah_draft", currentWord.TabWord, currentWord.Length)){
+            if(IsEmpty(undoRedo)){
+                printf("Tidak ada perubahan yang bisa di-ubah\n\n");
+                continue;;
+            }
 
             DraftEmail newestDraft;
             createEmptyDraftEmail(&newestDraft);
             copyDraftEmail(&newestDraft, &InfoTop(current_email_draft));
             // DraftEmail newestDraft = InfoTop(current_email_draft);
 
-            printf("Masukkan Email Penerima: ");  
-            inputCommand("",&currentWord);
+            inputCommand("Masukkan Email Penerima : ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
-            printf("Masukkan Penerima CC: ");
-            inputCommand("",&currentWord);
+            inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
-            printf("Masukkan Subjek: ");
-            inputLongCommand("",&currentWord);
+            inputLongCommand("Masukkan Subjek: ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
             //clear stdin
@@ -119,6 +120,11 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             printf("Masukkan Body: \n");
             inputLongCommand("",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
+
+            if(!checkValidDraftEmail(newestDraft.receiver_id, newestDraft.cc_id, newestDraft.subject.TabWord, newestDraft.body.TabWord)){
+                printf("Draft email gagal diubah\n\n");
+                continue;
+            }
 
             //clear stdin
             // while ((getchar()) != '\n');
@@ -132,18 +138,26 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             printf("\nDraft berhasil diubah\n\n");     
 
         }else if(strcomp("kirim_draft", currentWord.TabWord, currentWord.Length)){
+            if(IsEmpty(current_email_draft)){
+                printf("Tidak ada draft email yang bisa dikirim\n\n");
+                continue;
+            }
             
             setToCurrentTime(&InfoTop(current_email_draft).timestamp);
 
             InfoTop(current_email_draft).email_id = listLengthDin(draft_email_data)+1;
 
-            enqueueAscPQ(&(*daftar_inbox), InfoTop(current_email_draft));
-
             insertLastDin(&draft_email_data, InfoTop(current_email_draft));
+
+            (*n_draft_email)++;
 
             printf("Draft Email berhasil dikirim!\n\n");
 
         }else if(strcomp("lihat_draft", currentWord.TabWord, currentWord.Length)){
+            if(IsEmpty(current_email_draft)){
+                printf("Tidak ada draft email yang bisa dilihat\n\n");
+                continue;;
+            }
 
             printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
             printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
@@ -151,6 +165,10 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             printf("Body: \n%s\n", InfoTop(current_email_draft).body.TabWord);
 
         }else if(strcomp("undo", currentWord.TabWord, currentWord.Length)){
+            if(IsEmpty(current_email_draft)){
+                printf("Tidak ada perubahan yang bisa di-undo\n\n");
+                continue;
+            }
 
             Pop(&current_email_draft, &temp);
             Push(&undoRedo, temp);
@@ -158,17 +176,41 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             printf("Perubahan berhasil di-undo\n\n");
 
         }else if(strcomp("redo", currentWord.TabWord, currentWord.Length)){
-
+            if(IsEmpty(undoRedo)){
+                printf("Tidak ada perubahan yang bisa di-redo\n\n");
+                continue;
+            }
             Pop(&undoRedo, &temp);
             Push(&current_email_draft, temp);
 
             printf("Perubahan berhasil di-redo\n\n");
         } else if(strcomp("selesai", currentWord.TabWord, currentWord.Length)){
+            printf("Anda akan keluar dari menu draft\n");
             break;
         } else {
             printf("Command tidak valid.\n");
-            printf("ketik tombol 'selesai' untuk keluar dari menu draft\n");
+            printf("ketik tombol 'selesai' atau 'batal' untuk keluar dari menu draft\n");
         }
     }
 
+}
+
+boolean checkValidDraftEmail(int id_penerima, int id_cc, char * subject, char * body){
+    boolean isValid = true;
+    if(id_penerima == -1){
+        printf("Email penerima tidak ditemukan\n");
+        isValid = false;
+    }
+
+    if(id_cc == id_penerima){
+        printf("Email penerima CC tidak boleh sama dengan email penerima\n");
+        isValid = false;
+    }
+
+    if(isStringEmpty(subject) || isStringEmpty(body)){
+        printf("Subject dan body tidak boleh kosong\n");
+        isValid = false;
+    }
+
+    return isValid;
 }

@@ -21,7 +21,7 @@ extern ListDin draft_email_data;
 
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
-void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
+void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star);
 /* Memproses Inbox Utama. Fungsi ini yang akan dipanggil di main */
 
 void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);

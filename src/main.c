@@ -222,7 +222,7 @@ int main(){
                 printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
-            onOpenDraftEmail(current_user, user_data, n_user, &daftar_inbox);
+            onOpenDraftEmail(current_user, user_data, n_user, &n_draft_email);
             updateStatusKepentingan(&status_kepentingan, draft_email_data);
             break;
         
@@ -231,12 +231,8 @@ int main(){
                 printf("Maaf, Anda belom login untuk sesi ini\n");
                 break;
             }
-            for(int i = 0; i < n_draft_email; i++){
-                if (draft_email_data.buffer[i].receiver_id == charToInt(current_user.id.TabWord)){
-                    enqueueAscPQ(&daftar_inbox, draft_email_data.buffer[i]);
-                }
-            }
-            mainInbox(current_user, user_data, n_user, &daftar_inbox, &draft_email_data);
+
+            mainInbox(current_user, user_data, n_user, &draft_email_data);
             break;
         
         case 6:
@@ -261,6 +257,7 @@ int main(){
                 break;
             }
             loadUI();
+            while ((getchar()) != '\n');
             end_of_program = false;
             createEmptyUser(&current_user);
             break;
