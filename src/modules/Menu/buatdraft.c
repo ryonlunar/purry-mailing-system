@@ -43,34 +43,36 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
         //clear stdin
         while ((getchar()) != '\n');
 
+        lowerCase(currentWord.TabWord);
+
         if(strcomp("buat_draft", currentWord.TabWord, currentWord.Length)){
 
             DraftEmail newestDraft;
             createEmptyDraftEmail(&newestDraft);
 
             printf("Masukkan Email Penerima: ");  
-            inputCommand(" ",&currentWord);
+            inputCommand("",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Penerima CC: ");
-            inputCommand(" ",&currentWord);
+            inputCommand("",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Subjek: ");
-            inputLongCommand(" ",&currentWord);
+            inputLongCommand("",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Body: \n");
-            inputLongCommand(" ",&currentWord);
+            inputLongCommand("",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
 
             //clear stdin
@@ -97,28 +99,28 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             // DraftEmail newestDraft = InfoTop(current_email_draft);
 
             printf("Masukkan Email Penerima: ");  
-            inputCommand(" ",&currentWord);
+            inputCommand("",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Penerima CC: ");
-            inputCommand(" ",&currentWord);
+            inputCommand("",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Subjek: ");
-            inputLongCommand(" ",&currentWord);
+            inputLongCommand("",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
             //clear stdin
             // while ((getchar()) != '\n');
 
             printf("Masukkan Body: \n");
-            inputLongCommand(" ",&currentWord);
+            inputLongCommand("",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
 
             //clear stdin
