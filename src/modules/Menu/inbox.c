@@ -10,6 +10,16 @@
 #include "../ADT/user.h"
 #include "inbox.h"
 
+#define RED   "\x1B[31m"
+#define GRN   "\x1B[32m"
+#define YEL   "\x1B[33m"
+#define BLU   "\x1B[34m"
+#define MAG   "\x1B[35m"
+#define CYN   "\x1B[36m"
+#define WHT   "\x1B[37m"
+#define BOLD  "\x1B[1m"
+#define RESET "\x1B[0m"
+
 int isRunning = 1;
 extern int n_pagination;
 extern int n_draft_email;
@@ -29,14 +39,16 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 
     while (isRunning){
         if (isRunning){
-            inputLongCommand(">> ", &input);
+            inputLongCommand(BOLD MAG">> [~] > [IB] "RESET, &input);
         }
 
-        if (strcompFILE("DAFTAR_INBOX", input.TabWord)){
+        lowerCase(input.TabWord);
+
+        if (strcompFILE("daftar_inbox", input.TabWord)){
             openInbox(user,daftar_user,n_user,inbox,star);
-        } else if (strcompFILE("DAFTAR_STARRED", input.TabWord)){
+        } else if (strcompFILE("daftar_starred", input.TabWord)){
             openStarred(user,daftar_user,n_user, &starred_inbox,star);
-        } else if (strcompFILE("KELUAR", input.TabWord)){
+        } else if (strcompFILE("keluar", input.TabWord)){
             isRunning = 0;
         } else {
             printf("Input tidak valid. Silakan coba lagi\n");
@@ -61,13 +73,15 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
     displayPageInbox(user,*inbox,page);
 
     while(isRunning){
-        inputLongCommand(">> ", &input);
+        inputLongCommand(BOLD MAG">> [~] > [IB] > [View] "RESET, &input);
         parseCommand(&input, command, parameter, &email_id);
 
-        if (strcompFILE("KELUAR", input.TabWord)){
+        lowerCase(input.TabWord);
+
+        if (strcompFILE("keluar", input.TabWord)){
             isRunning = 0;
             break;
-        } else if (strcompFILE("LANJUT", input.TabWord)){
+        } else if (strcompFILE("lanjut", input.TabWord)){
             page++;
             if (page > totalpage){
                 page--;
@@ -80,7 +94,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                 displayPageInbox(user,*inbox,page);
                 displayPageInbox(user,*inbox,page);
             }
-        } else if (strcompFILE("SEBELUM", input.TabWord)) {
+        } else if (strcompFILE("sebelum", input.TabWord)) {
             page--;
             if (page == 0){
                 page++;
@@ -93,7 +107,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                 displayPageInbox(user,*inbox,page);
                 displayPageInbox(user,*inbox,page);
             }
-        } else if (strcompFILE("BACA_PESAN", command)){
+        } else if (strcompFILE("baca_pesan", command)){
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
                     bacaPesanDisplay(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
@@ -115,7 +129,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        }  else if (strcompFILE("STAR", command)){
+        }  else if (strcompFILE("star", command)){
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
                     if (isEmailStarred(*star,email_id) != -1){
@@ -131,7 +145,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        } else if (strcompFILE("UNSTAR", command)) {
+        } else if (strcompFILE("unstar", command)) {
             if (email_id != -1){
                 if (isEmailStarred(*star,email_id)!=-1){
                     unstar(star, star->buffer[isEmailStarred(*star,email_id)]);
@@ -142,10 +156,10 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        } else if (strcompFILE("DAFTAR_INBOX", input.TabWord)){
+        } else if (strcompFILE("daftar_inbox", input.TabWord)){
             page = 1;
             displayPageInbox(user,*inbox,page);
-        } else if(strcompFILE("KEMBALI", input.TabWord)){
+        } else if(strcompFILE("kembali", input.TabWord)){
             break;
         }
         else {
@@ -157,9 +171,9 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
 
 void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star){
     Word input;
-    // char command[NMax + 1];
-    // char parameter[NMax + 1];
-    // int email_id;
+    char command[NMax + 1];
+    char parameter[NMax + 1];
+    int email_id;
 
     int pagestar = 1;
     int totalpagestar = lengthPQ(*inbox)/5;
@@ -171,11 +185,13 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
     displayPageStarred(user,*inbox,*star,pagestar);
 
     while(isRunning){
-        inputLongCommand(">> ", &input);
-        if (strcompFILE("KELUAR", input.TabWord)){
+        inputLongCommand(BOLD MAG">> [~] > [IB]" RESET YEL " > [Star] "RESET, &input);
+        parseCommand(&input, command, parameter, &email_id);
+        lowerCase(input.TabWord);
+        if (strcompFILE("keluar", input.TabWord)){
             isRunning = 0;
             break;
-        } else if (strcompFILE("LANJUT", input.TabWord)){
+        } else if (strcompFILE("lanjut", input.TabWord)){
             pagestar++;
             if (pagestar > totalpagestar){
                 pagestar--;
@@ -188,7 +204,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 displayPageStarred(user,*inbox,*star,pagestar);
                 displayPageStarred(user,*inbox,*star,pagestar);
             }
-        } else if (strcompFILE("SEBELUM", input.TabWord)) {
+        } else if (strcompFILE("sebelum", input.TabWord)) {
             pagestar--;
             if (pagestar == 0){
                 pagestar++;
@@ -201,7 +217,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 displayPageStarred(user,*inbox,*star,pagestar);
                 displayPageStarred(user,*inbox,*star,pagestar);
             }
-        } else if (strcompFILE("BACA_PESAN", input.TabWord)) {
+        } else if (strcompFILE("baca_pesan", input.TabWord)) {
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
@@ -222,7 +238,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        } else if (strcompFILE("STAR", input.TabWord)) {
+        } else if (strcompFILE("star", input.TabWord)) {
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
@@ -240,7 +256,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        } else if (strcompFILE("UNSTAR", input.TabWord)) {
+        } else if (strcompFILE("unstar", input.TabWord)) {
             ADVWORD();
             int email_id = getEmailId(currentWord);
             if (email_id != -1){
@@ -253,10 +269,10 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
-        } else if (strcompFILE("DAFTAR_STARRED", input.TabWord)){
+        } else if (strcompFILE("daftar_starred", input.TabWord)){
             pagestar = 1;
             displayPageStarred(user,*inbox,*star,pagestar);
-        } else if (strcompFILE("KEMBALI", input.TabWord)){
+        } else if (strcompFILE("kembali", input.TabWord)){
             break;
         } else {
             printf("Input tidak sesuai. Silakan coba lagi\n");
