@@ -142,14 +142,17 @@ int main(){
     //HELPPPPPPPPPPPPPPPPPPPPP
     cpyStringToWord("help", &commands[13], false);
 
+    printf("Selamat datang di PurryMail!\n");
+    printf("Silahkan login atau register untuk memulai!\n");
+    printf("Ketik 'help;' untuk melihat menu bantuan\n");
     while (!end_of_program){
         PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
         CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
         int wordcount = 0;
-        showMainMenu();
-
-        printf(BOLD YEL">> [~] "RESET);
+        // showMainMenu();
+        
+        printf(BOLD GRN">> [~] "RESET);
         STARTWORD();
 
         while (!EndWord){
