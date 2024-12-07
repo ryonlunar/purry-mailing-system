@@ -59,24 +59,21 @@ void saveData(char* path){
 void saveUI(){
     Word input;
     char path[255];
-    printf("Masukkan nama folder penyimpanan: ");
-    STARTWORD();
+    boolean isValid = false;
 
-    cpyStringToWord("", &input, false);
-    while (!EndWord)
-    {
-        cpyStringToWord(currentWord.TabWord, &input, false);
-        ADVWORD();
+    while(!isValid){
+    inputCommand("Masukkan nama folder konfigurasi: ", &input);
+
+    if(checkConfigFolderSave(input,path)){
+        isValid = true;
+        printf("file path : %s\n", path);
+        }
     }
-
-    checkConfigFolderSave(input,path);
-    printf("file path : %s\n", path);
-
     saveData(path);
 }
 
 int checkConfigFolderSave(Word word, char * path){
-    char* base_path = "../../../config/"; // Base path
+    char* base_path = "config/"; // Base path
     char full_path[999]; // Full path
     struct stat path_stat;
 
@@ -87,6 +84,7 @@ int checkConfigFolderSave(Word word, char * path){
         snprintf(full_path, sizeof(full_path), "%s%s", base_path, word.TabWord);
         customStrcpy(path, full_path);
     }
+    // printf("Full path config    : %s\n", full_path);
 
     if(stat(full_path, &path_stat) == -1){
         printf("Belum terdapat folder bernama : %s. Akan dilakukan pembuatan folder bernama : %s terlebih dahulu\n\n", word.TabWord, word.TabWord);
@@ -115,11 +113,12 @@ int checkFolderName(Word word){
     int i = 0;
     while (i < word.Length)
     {
-        if (word.TabWord[i] == '<' || word.TabWord[i] == '>' || word.TabWord[i] == ':' || word.TabWord[i] == '"' || word.TabWord[i] == '/' || word.TabWord[i] == '\\' || word.TabWord[i] == '|' || word.TabWord[i] == '?' || word.TabWord[i] == '*' || i == 0 || word.TabWord[i] == ' ' || i >= 255)
+        // printf("char : %c", word.TabWord[i]);
+        if (word.TabWord[i] == '<' || word.TabWord[i] == '>' || word.TabWord[i] == ':' || word.TabWord[i] == '"' || word.TabWord[i] == '/' || word.TabWord[i] == '\\' || word.TabWord[i] == '|' || word.TabWord[i] == '?' || word.TabWord[i] == '*' || word.TabWord[i] == ' ' || i >= 255)
         {
             return 0;
         }
         i++;
     }
-    return 1;
+    return i;
 }
