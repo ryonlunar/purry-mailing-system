@@ -19,8 +19,6 @@ extern int n_pagination;
 extern int n_draft_email;
 extern ListDin draft_email_data; 
 
-extern isRunning;
-
 /* ======= FUNGSI DAN PROSEDUR ======= */
 
 void mainInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, ListDin *star);
@@ -39,7 +37,6 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page);
 /* Menampilkan halaman starred berdasarkan page */
 
 void addStar(ListDin *star, DraftEmail email);
-void addStar(ListDin *star, DraftEmail email);
 /* Menambahkan email ke daftar starred */
 
 void unstar(ListDin *star, DraftEmail email);
@@ -48,7 +45,6 @@ void unstar(ListDin *star, DraftEmail email);
 int isEmailInInbox(PrioQueue inbox, int email_id);
 /* Mengecek apakah email ada di daftar inbox */
 
-int isEmailStarred(ListDin star, int email_id);
 int isEmailStarred(ListDin star, int email_id);
 /* Mengecek apakah email ada di daftar starred.
 Jika ada akan mengembalikan indeks, jika tidak ada akan mengembalikan -1 */

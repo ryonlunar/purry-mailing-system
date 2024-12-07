@@ -33,9 +33,6 @@ void tambahKepentingan(StatusKepentingan *status_kepentingan, int id_pengirim, i
 void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data);
 /* Mengupdate status kepentingan berdasarkan data email yang dikirim dari user */
 
-void updateStatusKepentingan(StatusKepentingan *status_kepentingan, ListDin email_data);
-/* Mengupdate status kepentingan berdasarkan data email yang dikirim dari user */
-
 void displayStatusKepentingan(StatusKepentingan status_kepentingan, int n_user);
 /* Menampilkan status kepentingan sesuai dengan banyak user */
 /* Matriks status kepentingan yang ditampilkan berukuran n_user x n_user */

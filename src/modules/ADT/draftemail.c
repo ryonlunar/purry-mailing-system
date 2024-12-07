@@ -38,66 +38,6 @@ void printDraftEmail(DraftEmail draftEmail){
     printf("Star: %d\n", draftEmail.star);
 }
 
-void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path){
-    char email_path[255];
-    snprintf(email_path, sizeof(email_path), "%s/%s", path, "email.config");
-    // printf("%s\n", email_path);
-    STARTWORDFILE(email_path);
-    *n_draftEmail = wordToIntFILE(currentWordFILE);
-    ADVWORDFILE();
-    for(int i = 0; i < *n_draftEmail; i++){
-        DraftEmail new_draft_email;
-        createEmptyDraftEmail(&new_draft_email);
-        
-        new_draft_email.email_id = wordToIntFILE(currentWordFILE);
-        // printf("%d\n", new_draft_email.email_id);
-        ADVWORDFILE();
-
-        new_draft_email.sender_id = wordToIntFILE(currentWordFILE);
-        // printf("%d\n", new_draft_email.sender_id);
-        ADVWORDFILE();
-
-        new_draft_email.receiver_id = wordToIntFILE(currentWordFILE);
-        // printf("%d\n", new_draft_email.receiver_id);
-        ADVWORDFILE();
-
-        new_draft_email.cc_id = wordToIntFILE(currentWordFILE);
-        // printf("%d\n", new_draft_email.cc_id);
-        ADVWORDFILE();
-        // printWordFILE(currentWordFILE);
-
-        // printWordFILE(currentWordFILE);
-        new_draft_email.timestamp = wordToDateTimeFILE(currentWordFILE);
-        // printDateTime(new_draft_email.timestamp);printf("\n");
-        ADVWORDFILE();
-
-        copyWordwWordFILE(&new_draft_email.subject, &currentWordFILE);
-        // printWordFILE(new_draft_email.subject);
-        ADVWORDFILE();
-
-        copyWordwWordFILE(&new_draft_email.body, &currentWordFILE);
-        // printWordFILE(new_draft_email.body);
-        ADVWORDFILE();
-
-        new_draft_email.reply_to = wordToIntFILE(currentWordFILE);
-        // printf("%d\n", new_draft_email.reply_to);
-        ADVWORDFILE();
-
-        new_draft_email.status_penerima = wordToBooleanFILE(currentWordFILE);
-        ADVWORDFILE();
-
-        new_draft_email.status_cc = wordToBooleanFILE(currentWordFILE);
-        ADVWORDFILE();
-
-        new_draft_email.star = wordToBooleanFILE(currentWordFILE);
-        ADVWORDFILE();
-        // printf("i:%d\n", i);
-        // printDraftEmail(new_draft_email);printf("\n");
-        insertLastDin(draft_email_data, new_draft_email);
-    }
-
-}
-
 void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
     draftEmail->email_id = draftEmail2->email_id;
     draftEmail->sender_id = draftEmail2->sender_id;
@@ -109,7 +49,6 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
     draftEmail->reply_to = draftEmail2->reply_to;
     draftEmail->status_penerima = draftEmail2->status_penerima;
     draftEmail->status_cc = draftEmail2->status_cc;
-    draftEmail->star = draftEmail2->star;
 }
 
 

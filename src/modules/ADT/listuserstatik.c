@@ -286,7 +286,7 @@ void readUserCFG(ListStatik *user_data, int *n_user, char * path){
     // printf("%s\n", user_path);
     STARTWORDFILE(user_path);
     *n_user = wordToIntFILE(currentWordFILE);
-    // printWordFILE(currentWordFILE);printf("\n");
+    // printWordFILE(currentWordFILE);printf("\n");cls
     ADVWORDFILE();
     int length = *n_user;
     for(int i = 0; i < length; i++){
@@ -348,16 +348,8 @@ Word getEmailByID(ListStatik daftar_user, int n_user, int id){
 
 // int main(){
 //     int n_user;
-//     readUserCFG(&user_data, &n_user, "../../../config/admin");
-//     // printList(user_data);
-//     for(int i = 0; i < n_user; i++){
-//         // printf("%s\n", user_data.contents[i].id.TabWord);
-//         // printf("%s\n", user_data.contents[i].email.TabWord);
-//         // printf("%s\n", user_data.contents[i].password.TabWord);
-//         // printWordFILE(user_data.contents[i].id);printf("\n");
-//         // printWordFILE(user_data.contents[i].email);printf("\n");
-//         // printWordFILE(user_data.contents[i].password);printf("\n");
-//     }
+//     readUserCFG(&user_data, &n_user, "../../../config");
+//     printList(user_data);
 //     return 0;
 // }
 

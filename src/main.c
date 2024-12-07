@@ -12,7 +12,6 @@
 #include "modules/Menu/statuskepentingan.h"
 #include "modules/Menu/save.h"
 #include "modules/Menu/notifikasi.h"
-#include "modules/Menu/notifikasi.h"
 
 #define RED   "\x1B[31m"
 #define GRN   "\x1B[32m"
