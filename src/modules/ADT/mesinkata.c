@@ -94,6 +94,7 @@ void lowerCase (char *value){
         i++;
     }
     value[i] = '\0';
+    // printf("lower input :%s\n", value);
 };
 
 void intToChar(int n, char *buffer){

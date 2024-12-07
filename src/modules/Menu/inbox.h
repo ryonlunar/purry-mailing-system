@@ -15,6 +15,9 @@
 #define MAX_EMAILS 1000
 
 extern int isRunning;
+extern int n_pagination;
+extern int n_draft_email;
+extern ListDin draft_email_data; 
 
 extern isRunning;
 

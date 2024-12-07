@@ -101,7 +101,7 @@ int main(){
     loadUI();
     
     //clear stdin
-    while ((getchar()) != '\n');
+    // while ((getchar()) != '\n');
 
     // printListDin(draft_email_data);
     // printList(user_data);
@@ -150,7 +150,7 @@ int main(){
         CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
         int wordcount = 0;
-        // showMainMenu();
+        showMainMenu();
         
         printf(BOLD GRN">> [~] "RESET);
         STARTWORD();
@@ -237,7 +237,7 @@ int main(){
                     enqueueAscPQ(&daftar_inbox, draft_email_data.buffer[i]);
                 }
             }
-            mainInbox(current_user, user_data, n_user, &daftar_inbox, &starred_email);
+            mainInbox(current_user, user_data, n_user, &daftar_inbox, &draft_email_data);
             break;
         
         case 6:
@@ -262,6 +262,8 @@ int main(){
                 break;
             }
             loadUI();
+            end_of_program = false;
+            createEmptyUser(&current_user);
             break;
 
         //debugging commands

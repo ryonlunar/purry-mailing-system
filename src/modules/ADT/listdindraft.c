@@ -186,6 +186,18 @@ void printListDin(ListDin l){
     printf("]");
 }
 
+void setStar(ListDin *l, int idx, boolean val){
+    l->buffer[idx-1].star = val;
+}
+
+void setReadStatusPenerima(ListDin *l, int idx, boolean val){
+    l->buffer[idx-1].status_penerima = val;
+}
+
+void setReadStatusCC(ListDin *l, int idx, boolean val){
+    l->buffer[idx-1].status_cc = val;
+}
+
 // int main(){
 //     DraftEmail draft_email;
 //     ListDin draft_email_data;

@@ -32,6 +32,7 @@ void loadUI(){
         }
         // printf("file path : %s\n", path);
     }
+    ADV();
 }
 
 void loadData(char * path){
@@ -52,7 +53,6 @@ void loadData(char * path){
     printf("3...\n");
     printf("Pemuatan selesai!\n");
 
-    
     // For debugging
     // printf("Data Seluruh User:\n");
     // printList(user_data);

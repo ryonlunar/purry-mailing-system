@@ -192,4 +192,11 @@ void compressListDin(ListDin *l);
 
 void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path);
 
+
+void setStar(ListDin *l, int idx, boolean val);
+
+void setReadStatusPenerima(ListDin *l, int idx, boolean val);
+
+void setReadStatusCC(ListDin *l, int idx, boolean val);
+
 #endif

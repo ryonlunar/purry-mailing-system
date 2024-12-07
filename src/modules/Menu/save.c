@@ -12,6 +12,7 @@ void saveData(char* path){
     snprintf(umum_config_path, sizeof(umum_config_path), "%s/%s", path, "umum.config");
 
     FILE * email_config_file = fopen(email_config_path, "w");
+    n_draft_email = listLengthDin(draft_email_data);
     fprintf(email_config_file, "%d\n", n_draft_email);
 
     for(int i = 0; i < n_draft_email; i++){
@@ -34,6 +35,7 @@ void saveData(char* path){
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].reply_to);
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].status_penerima);
         fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].status_cc);
+        fprintf(email_config_file, "%d\n", draft_email_data.buffer[i].star);
     }
 
     fclose(email_config_file);

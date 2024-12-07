@@ -11,6 +11,7 @@
 #define BOLD  "\x1B[1m"
 #define RESET "\x1B[0m"
 
+
 void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox){
 
     Stack current_email_draft;
@@ -78,17 +79,13 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             //clear stdin
             // while ((getchar()) != '\n');
             newestDraft.sender_id = charToInt(user.id.TabWord);
-
             setToCurrentTime(&newestDraft.timestamp);
-
             Push(&current_email_draft, newestDraft);
-
             printf("\nDraft berhasil dibuat\n\n");
 
         }else if(strcomp("batal", currentWord.TabWord, currentWord.Length)){
 
             printf("Draft email berhasil dibatalkan!\n\n");
-
             break;
 
         }else if(strcomp("ubah_draft", currentWord.TabWord, currentWord.Length)){
@@ -166,6 +163,11 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *
             Push(&current_email_draft, temp);
 
             printf("Perubahan berhasil di-redo\n\n");
+        } else if(strcomp("selesai", currentWord.TabWord, currentWord.Length)){
+            break;
+        } else {
+            printf("Command tidak valid.\n");
+            printf("ketik tombol 'selesai' untuk keluar dari menu draft\n");
         }
     }
 
