@@ -269,6 +269,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                     inbox->buffer[isEmailInInbox(*inbox,email_id)].star = false;
                     setStar(star,email_id,false);
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n", email_id);
+                    break;
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n", email_id);
                 }
