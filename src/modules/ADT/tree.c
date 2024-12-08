@@ -12,6 +12,7 @@ TreeNode* createNode(int data, int n) {
     TreeNode* newNode = (TreeNode*)malloc(sizeof(TreeNode));
     newNode->data = data;
     newNode->child_count = 0;
+    newNode->parent = NULL;
     newNode->children = (TreeNode**)malloc(n * sizeof(TreeNode*));
     for (int i = 0; i < n; i++) {
         newNode->children[i] = NULL;
@@ -26,6 +27,7 @@ void addChild(TreeNode* parent, TreeNode* child) {
         return;
     }
     parent->children[parent->child_count++] = child;
+    child->parent = parent;
 }
 
 // Traverse the tree (Pre-order traversal)

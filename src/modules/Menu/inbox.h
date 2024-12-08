@@ -11,6 +11,8 @@
 #include "../ADT/datetime.h"
 #include "../ADT/mesinkata.h"
 #include "../ADT/user.h"
+#include "reply.h"
+#include "../ADT/tree.h"
 
 #define MAX_EMAILS 1000
 
@@ -52,7 +54,7 @@ Jika ada akan mengembalikan indeks, jika tidak ada akan mengembalikan -1 */
 int getEmailId(Word currentWord);
 /* Mengambil ID email dari kata "EMAILXXX"*/
 
-void bacaPesanDisplay(DraftEmail email);
+void bacaPesanDisplay(DraftEmail email, User current_user);
 /* Menampilkan pesan email */
 
 #endif

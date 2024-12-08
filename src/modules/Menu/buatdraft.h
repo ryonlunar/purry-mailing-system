@@ -8,7 +8,7 @@
 #include "../ADT/mesinkata.h"
 #include "../ADT/user.h"
 #include "../ADT/listdindraft.h"
-#include "enkripsi.h"
+// #include "enkripsi.h"
 
 extern int n_draft_email;
 

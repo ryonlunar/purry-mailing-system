@@ -1,6 +1,6 @@
+#include "matrix.h"
 #include <stdio.h>
 #include "boolean.h"
-#include "matrix.h"
 
 /* ********** PRIMITIF ********** */
 /* ********** Konstruktor Matriks ********** */

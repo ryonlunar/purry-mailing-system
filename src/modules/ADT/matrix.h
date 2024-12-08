@@ -1,8 +1,8 @@
 /* File: matrix.h */
 /* Definisi Matriks */
 
-#ifndef MATRIX_H
-#define MATRIX_H
+#ifndef __MATRIX_H_
+#define __MATRIX_H_
 
 #include "boolean.h"
 

@@ -9,6 +9,7 @@ typedef struct TreeNode {
     int data;                          // Data stored in the node
     int child_count;                   // Number of children
     struct TreeNode** children;        // Array of pointers to child nodes
+    struct  TreeNode* parent;
 } TreeNode;
 
 // Define the tree structure

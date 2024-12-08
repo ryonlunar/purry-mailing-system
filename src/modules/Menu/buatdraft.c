@@ -195,7 +195,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             createEmptyDraftEmail(&newestDraft);
             copyDraftEmail(&newestDraft, &InfoTop(current_email_draft));
 
-            enkripsi(&newestDraft.body);
+            // enkripsi(&newestDraft.body);
             Push(&current_email_draft, newestDraft);
 
             printf("Email berhasil di-enkripsi!\n\n");

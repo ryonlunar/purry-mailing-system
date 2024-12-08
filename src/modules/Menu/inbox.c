@@ -110,7 +110,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
         } else if (strcompFILE("baca_pesan", command)){
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
-                    bacaPesanDisplay(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    bacaPesanDisplay(inbox->buffer[isEmailInInbox(*inbox,email_id)], user);
                     int user_id = charToInt(user.id.TabWord);
 
                     if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){ //update status penerima
@@ -221,7 +221,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
         } else if (strcompFILE("baca_pesan", command)) {
             if (email_id != -1){
                 if (isEmailStarred(*star,email_id) != -1){
-                    printDraftEmail(inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    bacaPesanDisplay(inbox->buffer[isEmailInInbox(*inbox,email_id)], user);
                     int user_id = charToInt(user.id.TabWord);
                     if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){
                         inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;
@@ -399,7 +399,9 @@ void displayPageStarred(User user, PrioQueue inbox, ListDin star, int page){
     }
 }
 
-void bacaPesanDisplay(DraftEmail email){
+void bacaPesanDisplay(DraftEmail email, User current_user){
+    Tree reply_tree;
+    reply_tree = *createTree();
     printf("\n");
     printf("[-----------------------------------[ Baca Pesan ]--------------------------------------]\n");
     printf("[---------------------------------------------------------------------------------------]\n");
@@ -409,6 +411,9 @@ void bacaPesanDisplay(DraftEmail email){
     printf("| Penerima: %s\n", getUserByID(user_data, USER_CAPACITY, email.receiver_id).email.TabWord);
     printf("| CC: %s\n", getUserByID(user_data, USER_CAPACITY, email.cc_id).email.TabWord);
     printf("| Timestamp: %s\n", dateTimeToString(email.timestamp));
+    printf("[---------------------------------------------------------------------------------------]\n");
+    replyTo(current_user, &draft_email_data, user_data, &reply_tree, email.email_id);
+    printf("\n[ %s ]\n", email.subject.TabWord);
     printf("[---------------------------------------------------------------------------------------]\n");
     printf("| %s\n", email.body.TabWord);
     printf("[---------------------------------------------------------------------------------------]\n");

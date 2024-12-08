@@ -13,10 +13,12 @@
 #include "../ADT/mesinkarakterfile.h"
 #include "load.h"
 
-void replyTo(User current_user, ListDin *draft_email_data, ListStatik user_data);
+void printHierarchy(ListDin draft_email_data, TreeNode *node);
 
-void findReplyDraftEmail(ListDin draft_email_data, int id, Tree * reply_tree);
+void replyTo(User current_user, ListDin *draft_email_data, ListStatik user_data, Tree *reply_tree, int email_id);
 
-void printAllReply(ListDin draft_email_data, TreeNode * node);
+TreeNode* findNode(TreeNode* root, int target_data) ;
+
+void debugPrintTree(TreeNode *node, int depth) ;
 
 #endif
