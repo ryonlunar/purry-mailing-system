@@ -55,7 +55,7 @@ void enkripsi(Word *body){
 
     Word nama_file;
     printf("Masukkan nama file tempat penyimpanan kunci >> ");
-    ADVWORD();
+    STARTWORD();
     char* base_path = "../../../config/";
     char full_path[1000];
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
@@ -82,7 +82,7 @@ void dekripsi(Word *body){
 
     Word nama_file;
     printf("Masukkan nama file tempat penyimpanan kunci >> ");
-    ADVWORD();
+    STARTWORD();
     char* base_path = "../../../config/";
     char full_path[1000];
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
