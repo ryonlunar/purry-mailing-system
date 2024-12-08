@@ -1,12 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "notifikasi.h"
-#include "prioqueue.h"
-#include "datetime.h"
-#include "mesinkata.h"
-#include "mesinkatafile.h"
-#include "listdindraft.h"
-#include "draftemail.h"
+#include "../ADT/boolean.h"
+#include "../ADT/prioqueue.h"
+#include "../ADT/datetime.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/listdindraft.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/user.h"
 #include "statuskepentingan.h"
 
 void notifikasi(PrioQueue email_masuk, ListDin email_data){
@@ -18,34 +19,34 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
     initStatusKepentingan(&S);
     updateStatusKepentingan(&S, email_data);
 
-    if (isEmpty(email_masuk)){
+    if (isEmptyPQ(email_masuk)){
         printf("Tidak ada notifikasi.\n");
     }
     else {
         // Memfilter email masuk yang belum dibaca berdasarkan tingkat kepentingan
         DraftEmail email;
         printf("Notifikasi:\n");
-        while (!isEmpty(email_masuk)){
-            dequeue(&email_masuk, &email);
+        while (!isEmptyPQ(email_masuk)){
+            dequeuePQ(&email_masuk, &email);
             if (email.status_penerima == false || email.status_cc == false){
                 if (getStatusKepentingan(S, email.sender_id, email.receiver_id) > MAX_IMPORTANCE || getStatusKepentingan(S, email.sender_id, email.cc_id) > MAX_IMPORTANCE){
-                    enqueueAsc(&notif_penting, email);
+                    enqueueAscPQ(&notif_penting, email);
                 }
                 else {
-                    enqueueAsc(&notif_biasa, email);
+                    enqueueAscPQ(&notif_biasa, email);
                 }
             }
         }
         // Menampilkan notifikasi
-        while (!isEmpty(notif_penting)){
-            dequeue(&notif_penting, &email);
+        while (!isEmptyPQ(notif_penting)){
+            dequeuePQ(&notif_penting, &email);
             printDateTime(email.timestamp);
             printf(" [IMPORTANT] ");
             printWordFILE(email.subject);
             printf("\n");
         }
-        while (!isEmpty(notif_biasa)){
-            dequeue(&notif_biasa, &email);
+        while (!isEmptyPQ(notif_biasa)){
+            dequeuePQ(&notif_biasa, &email);
             printDateTime(email.timestamp);
             printf(" ");
             printWordFILE(email.subject);
@@ -53,3 +54,22 @@ void notifikasi(PrioQueue email_masuk, ListDin email_data){
         }
     }
 }
+
+PrioQueue filterEmailMasuk(PrioQueue email_masuk, ListDin email_data, User current_user){
+    PrioQueue email_not_read;
+    CreatePrioQueue(&email_not_read);
+
+    for (int i = 0; i < listLengthDin(email_data); i++){
+        if (((ELMTDin(email_data, i).status_penerima == false) && 
+            (ELMTDin(email_data, i).receiver_id == charToInt(current_user.id.TabWord))) || (
+            (ELMTDin(email_data, i).status_cc == false) && 
+            (ELMTDin(email_data, i).cc_id == charToInt(current_user.id.TabWord))))
+        {
+            enqueueAscPQ(&email_not_read, ELMTDin(email_data, i));
+        }
+    }
+    
+    return email_not_read;
+}
+
+

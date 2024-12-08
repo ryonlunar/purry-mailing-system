@@ -1,11 +1,18 @@
 #ifndef buatdraft_h
 #define buatdraft_h
 
-#include "draftemail.h"
-#include "prioqueue.h"
-#include "stack.h"
-#include "listuserstatik.h"
+#include "../ADT/draftemail.h"
+#include "../ADT/prioqueue.h"
+#include "../ADT/stack.h"
+#include "../ADT/listuserstatik.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/user.h"
+#include "../ADT/listdindraft.h"
 
-void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, PrioQueue *daftar_inbox);
+extern int n_draft_email;
+
+void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draft_email);
+
+boolean checkValidDraftEmail(int id_penerima, int id_cc, char * subject, char * body);
 
 #endif

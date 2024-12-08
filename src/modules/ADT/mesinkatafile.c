@@ -126,17 +126,16 @@ boolean wordToBooleanFILE(Word word){
 void copyWordwWordFILE(Word *Output , Word *Input){
     int i = 0;
     while (i < Input->Length){
-        // printf("%c", Input->TabWord[i]);
         Output->TabWord[i] = Input->TabWord[i];
         i++;
     }
-    Output->TabWord[Input->Length] = '\0';
     Output->Length = i;
+    Output->TabWord[i] = '\0';
 };
 
-DateTime wordToDateTime(Word word){
+// DateTime wordToDateTime(Word word){
     
-}
+// }
 
 boolean wordcompFILE(Word word1, Word word2){
     if (word1.Length != word2.Length){

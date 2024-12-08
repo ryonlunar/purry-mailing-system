@@ -1,28 +1,126 @@
-#include "mesinkarakter.h"
-#include "mesinkata.h"
-#include "userAuth.h"
-#include "user.h"
 #include "stdio.h"
-#include "listuserstatik.h"
-#include "listdindraft.h"
+#include "modules/ADT/mesinkarakter.h"
+#include "modules/ADT/mesinkata.h"
+#include "modules/ADT/user.h"
+#include "modules/ADT/listuserstatik.h"
+#include "modules/ADT/listdindraft.h"
+#include "modules/ADT/prioqueue.h"
+#include "modules/Menu/userAuth.h"
+#include "modules/Menu/load.h"
+#include "modules/Menu/buatdraft.h"
+#include "modules/Menu/inbox.h"
+#include "modules/Menu/statuskepentingan.h"
+#include "modules/Menu/save.h"
+#include "modules/Menu/notifikasi.h"
 
-extern int n_draft_email;
-extern int n_user;
+#define RED   "\x1B[31m"
+#define GRN   "\x1B[32m"
+#define YEL   "\x1B[33m"
+#define BLU   "\x1B[34m"
+#define MAG   "\x1B[35m"
+#define CYN   "\x1B[36m"
+#define WHT   "\x1B[37m"
+#define BOLD  "\x1B[1m"
+#define RESET "\x1B[0m"
+
+// Function to calculate string length manually
+int getStringLength(const char *str) {
+    int length = 0;
+    while (str[length] != '\0') {
+        length++;
+    }
+    return length;
+}
+
+void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) {
+    printf(GRN "%s", cornerLeft); // Left corner
+    for (int i = 0; i < width; i++) {
+        printf("%s", lineChar); // Line character
+    }
+    printf("%s\n" RESET, cornerRight); // Right corner
+}
+
+void showMainMenu() {
+    const char *menuItems[] = {
+        "quit                - Keluar dari aplikasi",
+        "register            - Mendaftar pengguna baru",
+        "login               - Masuk ke akun Anda",
+        "logout              - Keluar dari akun Anda",
+        "draft               - Membuka menu draf email",
+        "inbox               - Membuka kotak masuk",
+        "status_kepentingan  - Melihat status kepentingan email",
+        "notifikasi          - Melihat notifikasi email",
+        "save                - Menyimpan perubahan",
+        "load                - Memuat perubahan",
+        "displayls           - Menampilkan list user",
+        "displaydin          - Menampilkan list draft email",
+        "user                - Menampilkan user yang sedang login"
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLine("╔", "╗", "═", totalWidth);
+    printf(GRN "║ " RESET "%-*s" GRN "   ║\n" RESET, maxContentWidth, "PurryMail Main Menu");
+    printBorderLine("╠", "╣", "═", totalWidth);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(GRN "║ " RESET "%-*s" GRN "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLine("╚", "╝", "═", totalWidth);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'register;')\n");
+}
 
 int main(){
-
-    ListStatik user_data;
-    CreateListStatik(&user_data);
-    // User user_data[20];
-    int n_user;
-
-    //Placeholder list dinamis data type Email
-    //Email *email_data;
-
+    
+    //variable declarations
+    boolean end_of_program = false;
     User current_user;
     createEmptyUser(&current_user);
+    StatusKepentingan status_kepentingan;
+    ListDin starred_email;
 
-    int func_id; //func_id menyesuaikan index dari array commands
+    //load config file at start
+    loadUI();
+    
+    //clear stdin
+    // while ((getchar()) != '\n');
+
+    // printListDin(draft_email_data);
+    // printList(user_data);
+
+    // printf("currentChar: %c\n", currentChar);
+    // printf("currentWord: %s\n", currentWord.TabWord);
+
+    //fetch data status_kepentingan
+    initStatusKepentingan(&status_kepentingan);
+    updateStatusKepentingan(&status_kepentingan, draft_email_data);
+
+    //fetch starred email after loading
+    CreateListDin(&starred_email, listLengthDin(draft_email_data));
+    for (int i = 0; i < listLengthDin(draft_email_data); i++){
+        if (draft_email_data.buffer[i].star){
+            insertLastDin(&starred_email, draft_email_data.buffer[i]);
+        }
+    }
+
+    //initialize commands
     Word commands[100]; //ini nanti bakal ditambah lagi seiring bertambahnya command
     cpyStringToWord("quit", &commands[0], false);
     cpyStringToWord("register", &commands[1], false);
@@ -33,59 +131,169 @@ int main(){
     cpyStringToWord("status_kepentingan", &commands[6], false);
     cpyStringToWord("save", &commands[7], false);
     cpyStringToWord("load", &commands[8], false);
+    cpyStringToWord("notifikasi", &commands[9], false);
 
-    
-    readUserCFG(user_data.contents, &n_user);
+    //debugging commands
+    cpyStringToWord("displayls", &commands[10], false);
+    cpyStringToWord("displaydin", &commands[11], false);
+    cpyStringToWord("user", &commands[12], false);
 
-    int wordcount = 0;
+    //HELPPPPPPPPPPPPPPPPPPPPP
+    cpyStringToWord("help", &commands[13], false);
 
-    STARTWORD();
-
-    while (!EndWord){
+    printf("Selamat datang di PurryMail!\n");
+    printf("Silahkan login atau register untuk memulai!\n");
+    printf("Ketik 'help;' untuk melihat menu bantuan\n");
+    while (!end_of_program){
+        PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
+        CreatePrioQueue(&daftar_inbox);
+        int func_id = -1; //func_id menyesuaikan index dari array commands
+        int wordcount = 0;
+        showMainMenu();
         
-        lowerCase(currentWord.TabWord);
-        wordcount++;
-        ADVWORD();
+        printf(BOLD GRN">> [~] "RESET);
+        STARTWORD();
 
-    }
+        while (!EndWord){
+            
+            lowerCase(currentWord.TabWord);
+            wordcount++;
+            ADVWORD();
 
-    if (wordcount == 1 && currentWord.Length > 1){
-        for (int i = 0; i < 3; i++){
-            if(strcomp(commands[i].TabWord, currentWord.TabWord, currentWord.Length)){
-                func_id = i;
+        }
+
+        if (wordcount == 1 && currentWord.Length > 1){
+            for (int i = 0; i < 100; i++){
+                if(strcomp(commands[i].TabWord, currentWord.TabWord, currentWord.Length)){
+                    func_id = i;
+                    break;
+                }
             }
         }
-    }
 
-    else{
-        printf("Command tidak valid\n");
-    }
+        else{
+            printf("Command tidak valid\n");
+        }
 
-    switch (func_id)
-    {
-    case 0:
-        if (n_user == 20){
-            printf("Maaf, user sudah mencapai batas maksimal\n");
+        //clear stdin
+        while ((getchar()) != '\n');
+        // ADV();
+
+        switch (func_id)
+        {
+
+        case 0:
+            end_of_program = true;
+            break;
+        
+        case 1:
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
+            uRegister(user_data.contents, &n_user);
+            break;
+
+        case 2:
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                break;
+            }
+            uLogin(user_data.contents, &n_user, &current_user);
+
+        //case 2 akan selalu panggil case 9!
+        case 9:
+            PrioQueue notif;
+            CreatePrioQueue(&notif);
+            notif = filterEmailMasuk(daftar_inbox, draft_email_data, current_user);
+            notifikasi(notif, draft_email_data);  
+            break;
+        
+        case 3:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
+            uLogout(&current_user);
+            break;
+        
+        case 4:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
+            onOpenDraftEmail(current_user, user_data, n_user, &n_draft_email);
+            updateStatusKepentingan(&status_kepentingan, draft_email_data);
+            break;
+        
+        case 5:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
+
+            mainInbox(current_user, user_data, n_user, &draft_email_data);
+            break;
+        
+        case 6:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
+            displayStatusKepentingan(status_kepentingan, n_user);
+            break;
+        
+        case 7:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda belom login untuk sesi ini\n");
+                break;
+            }
+            saveUI();
+            break;
+        
+        case 8:
+            if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini, silahkan logout terlebih dahulu\n", current_user.email.TabWord);
+                break;
+            }
+            loadUI();
+            while ((getchar()) != '\n');
+            end_of_program = false;
+            createEmptyUser(&current_user);
+            break;
+
+        //debugging commands
+        case 10:
+            printList(user_data);
+            printf("\n");
+            break;
+        
+        case 11:
+            printListDin(draft_email_data);
+            printf("\n");
+            break;
+        
+        case 12:
+            printf("Current User ID: ");
+            printWord(current_user.id);
+            printf("\nCurrent User Email: ");
+            printWord(current_user.email);
+            printf("\nCurrent User Password: ");
+            printWord(current_user.password);
+            printf("\n");
+            break;
+
+        case 13:
+            showMainMenu();
+            break;
+
+        default:
+            printf("Command tidak ditemukan!\n");
             break;
         }
-        if (current_user.id.TabWord == "0"){
-            printf("Maaf, Anda telah login pada %s untuk sesi ini\n", current_user.email.TabWord);
-            break;
-        }
-        uRegister(user_data.contents, &n_user);
-        break;
-
-    case 1:
-        uLogin(user_data.contents, &n_user, &current_user);
-        break;  
-    
-    case 2:
-        uLogout(&current_user);
-        break;
-
-    default:
-        break;
     }
+
+    fclose(stdin);
 
     return 0;
 }

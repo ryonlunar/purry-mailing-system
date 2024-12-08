@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "jadwalkesibukan.h"
-#include "boolean.h"
-#include "matrix.h"
-#include "user.h"
+#include "../ADT/boolean.h"
+#include "../ADT/matrix.h"
+#include "../ADT/user.h"
 
 // Load jadwal kesibukan semua user
 void loadJadwalKesibukan(Matrix *J, int n_user);
@@ -30,7 +30,7 @@ void displayJadwalKesibukan(Matrix J, int id_user){
     for (int i = 0; i < JAM; i++){
         for (int j = 0; j < HARI; j++){
             printf(" %02d ", i);
-            int status_sibuk = getElmt(J, i, j);
+            int status_sibuk = getElmtM(J, i, j);
             if (status_sibuk == 0){
                 printf(". ");
             }

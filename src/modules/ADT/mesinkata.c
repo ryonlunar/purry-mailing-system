@@ -94,6 +94,7 @@ void lowerCase (char *value){
         i++;
     }
     value[i] = '\0';
+    // printf("lower input :%s\n", value);
 };
 
 void intToChar(int n, char *buffer){
@@ -101,7 +102,7 @@ void intToChar(int n, char *buffer){
 };
 
 int charToInt(char *buffer){
-    int n;
+    int n = 0;
     int i = 0;
     while (buffer[i] != '\0'){
         n = n * 10 + (buffer[i] - '0');
@@ -109,3 +110,107 @@ int charToInt(char *buffer){
     }
     return n;
 };
+
+
+void inputCommand(char *message, Word *input){
+    int i = 0;
+    printf("%s", message);
+    cpyStringToWord(" ", input, false);
+    STARTWORD();
+    while (!EndWord){
+        i++;
+        cpyStringToWord(currentWord.TabWord, input, false);
+        ADVWORD();
+    }
+    if(i>1){
+        cpyStringToWord(" ", input, false);
+    }
+    ADV();
+};
+
+void inputLongCommand(char * message, Word *input){
+    int i = 0;
+    printf("%s", message);
+    START();
+    IgnoreBlanks();
+    while (currentChar != MARK){
+        input->TabWord[i] = currentChar;
+        ADV();
+        if(i < NMax){
+            i++;
+        }
+    }
+    input->TabWord[i] = '\0';
+    input->Length = i;
+    ADV();
+};
+
+void truncate_string(const char *input, char *output, int max_length) {
+    int i = 0;
+    for (i = 0; i < max_length - 3 && input[i] != '\0'; i++) {
+        output[i] = input[i];
+        // printf("%c ", output[i]);
+    }
+
+    if (input[i] != '\0') {
+        output[i++] = '.';
+        output[i++] = '.';
+        output[i++] = '.';
+    }
+
+    output[i] = '\0';
+    // printf("output: %s\n", output);
+}
+
+// Function to parse the input manually
+void parseCommand(Word *input, char *command, char *parameter, int *email_id) {
+    int i = 0, j = 0;
+
+    // Extract the command (before the first space)
+    while (i < input->Length && input->TabWord[i] != ' ') {
+        command[j++] = input->TabWord[i++];
+    }
+    command[j] = '\0'; // Null-terminate the command
+
+    // Skip the space
+    while (i < input->Length && input->TabWord[i] == ' ') {
+        i++;
+    }
+
+    // Extract the parameter (after the space)
+    j = 0;
+    while (i < input->Length) {
+        parameter[j++] = input->TabWord[i++];
+    }
+    parameter[j] = '\0'; // Null-terminate the parameter
+
+    // Extract the email ID manually
+    *email_id = 0;
+    if (parameter[0] == 'E' && parameter[1] == 'M' && parameter[2] == 'A' && parameter[3] == 'I' && parameter[4] == 'L') {
+        for (j = 5; parameter[j] != '\0'; j++) {
+            if (parameter[j] >= '0' && parameter[j] <= '9') {
+                *email_id = (*email_id * 10) + (parameter[j] - '0');
+            } else {
+                *email_id = -1; // Invalid format
+                break;
+            }
+        }
+    } else {
+        *email_id = -1; // Invalid parameter format
+    }
+}
+
+boolean isStringEmpty(char *value){
+    if(value[0] == '\0' || value[0] == '\n'){
+        return true;
+    }
+
+    int i = 0;
+    while (value[i] != '\0'){
+        if (value[i] != ' ' || value[i] != '\n'){
+            return false;
+        }
+        i++;
+    }
+    return true;
+}

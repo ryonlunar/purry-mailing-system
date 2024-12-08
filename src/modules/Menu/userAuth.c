@@ -1,11 +1,19 @@
-#include "mesinkata.h"
-#include "userAuth.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "../ADT/mesinkata.h"
+#include "userAuth.h"
+
+#define GRN   "\x1B[32m"
+#define RESET "\x1B[0m"
 
 void uRegister(User *user_data, int *n_user){
     
     //register function
+
+    if (*n_user == 20){
+        printf("Maaf, user sudah mencapai batas maksimal!\n");
+        return;
+    }
 
     User new_user;
     Word word_input;
@@ -13,8 +21,8 @@ void uRegister(User *user_data, int *n_user){
     boolean valid_pass = false;
 
     while (!valid_email){
-        
-        printf("Masukkan email address:\n");
+
+        printf("Masukkan email address: ");
 
         STARTWORD();
 
@@ -33,7 +41,6 @@ void uRegister(User *user_data, int *n_user){
         }
 
         if (wordcount == 1){
-            char *regex = "";
             if (EmailValidRegex(word_input)){
                 if (!isEmailTaken(word_input, user_data, *n_user)){
                     
@@ -46,10 +53,14 @@ void uRegister(User *user_data, int *n_user){
                 }
                 else{
                     printf("Maaf, email address %s sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
+                    //clear stdin
+                    while ((getchar()) != '\n');
                 }
             }
             else{
                 printf("Maaf input email ini tidak valid!\n");
+                //clear stdin
+                while ((getchar()) != '\n');
             };
         }
 
@@ -58,9 +69,13 @@ void uRegister(User *user_data, int *n_user){
 
     while (!valid_pass)
     {
+        
+        //clear stdin
+        while ((getchar()) != '\n');
+
         int wordcount = 0;
 
-        printf("Masukkan password:\n");
+        printf("Masukkan password: ");
 
         STARTWORD();
 
@@ -79,21 +94,33 @@ void uRegister(User *user_data, int *n_user){
                 valid_pass = true;
             }
             else{
-                printf("Password tidak valid, password harus kurang dari 20 karakter\n");
+                printf("Password tidak valid, password harus kurang dari 20 karakter!\n");
             }
         }
     }
+
+    //clear stdin
+    while ((getchar()) != '\n');
+    printf("Registrasi berhasil!\n\n");
+
+    printf("new email: %s\n", new_user.email.TabWord);
+    // printf("new password: %s\n", new_user.password.TabWord);
     
+    intToChar(*n_user, new_user.id.TabWord);
+    printf("new user id! %s\n\n", new_user.id.TabWord);
     //append new user to user_data
-    user_data[*n_user] = new_user;
-    *n_user++;
+    // copyWordwWordFILE(&user_data[*n_user-1].id,&new_user.id);
+    cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);
+    copyWordwWordFILE(&user_data[*n_user-1].email,&new_user.email);
+    copyWordwWordFILE(&user_data[*n_user-1].password,&new_user.password);
+    (*n_user)++;
 
 };
 
 void uLogin(User *user_data, int *n_user, User *current_user){
     
-    if (current_user->id.TabWord != "0"){
-        printf("Anda sudah login di %s pada sesi ini!\n", current_user->email.TabWord);
+    if (!strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
+        printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user->email.TabWord);
         return;
     }
 
@@ -101,13 +128,13 @@ void uLogin(User *user_data, int *n_user, User *current_user){
     boolean valid_pass = false;
     Word word_input_email, word_input_pass;
 
-    while (!valid_email && !valid_pass){
-        
-        printf("Masukkan email address:\n");
+    while (!valid_email || !valid_pass){
+
+        printf("Masukkan email address: ");
 
         STARTWORD();
         
-        cpyStringToWord("", &word_input_email, false);
+        cpyStringToWord(" ", &word_input_email, false);
         
         int wordcount_email = 0;
 
@@ -120,11 +147,14 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 ADVWORD();
         }
 
-        printf("Masukkan password:\n");
+        //clear stdin
+        while ((getchar()) != '\n');
+
+        printf("Masukkan password: ");
 
         STARTWORD();
         
-        cpyStringToWord("", &word_input_pass, false);
+        cpyStringToWord(" ", &word_input_pass, false);
         
         int wordcount_pass = 0;
 
@@ -136,8 +166,11 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 
                 ADVWORD();
         }
-        
-        if (wordcount_email == 1 && wordcount_pass == 1){
+
+        //clear stdin
+        while ((getchar()) != '\n');
+
+        if (wordcount_email == 1 && wordcount_pass == 1){;
             for (int i = 0; i < *n_user; i++){
                 if (strcomp(user_data[i].email.TabWord, word_input_email.TabWord, word_input_email.Length)){
                     valid_email = true;
@@ -154,6 +187,10 @@ void uLogin(User *user_data, int *n_user, User *current_user){
             }
             else{
                 printf("Email atau password salah!\n");
+                // printf("is email valid? %d\n", valid_email);
+                // printf("The invaid email is: %s\n", word_input_email.TabWord);
+                // printf("is password valid? %d\n", valid_pass);
+                // printf("The invaid password is: %s\n", word_input_pass.TabWord);
             }
         }
         else{
@@ -165,7 +202,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 };
 
 void uLogout(User *current_user){
-    if (current_user->id.TabWord == "0"){
+    if (strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
         printf("Anda belum login!\n");
         return;
     }
@@ -195,54 +232,60 @@ boolean EmailValidRegex(Word email){
     1 is for domain
     2 is for TLD */
 
+    boolean status_change = false;
+
     while (i != -1){
 
         char val = email.TabWord[i];
 
         if (val == '.' && status == 2){  
             status = 1;
+            status_change = true;
         }
 
         else if (val == '@' &&  status == 1){
             status = 0;
+            status_change = true;
         }
 
-        switch (status)
-        {
-        case 0:
-            
-            if (((val < 'A') || (val > 'Z')) &&
-            ((val < 'a') || (val > 'z')) &&
-            ((val < '0') || (val > '9')) && 
-            (val != '_') && 
-            (val != '+') && 
-            (val != '-') && 
-            (val != '.') && 
-            (val != '%')) {return false;}   
-            break;
-        
-        case 1:
-            
-            if (((val < 'A') || (val > 'Z')) &&
-            ((val < 'a') || (val > 'z')) &&
-            ((val < '0') || (val > '9')) && 
-            (val != '-') && 
-            (val != '.')) {return false;}  
-            break;
+        if (!status_change){
+            switch (status)
+            {
+                case 0:
+                    
+                    if (((val < 'A') || (val > 'Z')) &&
+                    ((val < 'a') || (val > 'z')) &&
+                    ((val < '0') || (val > '9')) && 
+                    (val != '_') && 
+                    (val != '+') && 
+                    (val != '-') && 
+                    (val != '.') && 
+                    (val != '%')) {return false;}   
+                    break;
+                
+                case 1:
+                    
+                    if (((val < 'A') || (val > 'Z')) &&
+                    ((val < 'a') || (val > 'z')) &&
+                    ((val < '0') || (val > '9')) && 
+                    (val != '-') && 
+                    (val != '.')) {return false;}  
+                    break;
 
-        case 2:
-            count_TDC++;
-            if ((val < 'a' || val > 'z') &&
-            (val < 'A' || val > 'Z')
-            ) {return false;}
-            break;
+                case 2:
+                    count_TDC++;
+                    if ((val < 'a' || val > 'z') &&
+                    (val < 'A' || val > 'Z')
+                    ) {return false;}
+                    break;
 
-        default:
-            break;
+                default:
+                    break;
+            }
         }
-
         i--;
     }
+        
 
     if (count_TDC < 2){
         return false;

@@ -8,8 +8,9 @@ void CreateListStatik(ListStatik *l)
 {
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        // copyUser(&ELMT(*l, i), MARK_USER);
-        ELMT(*l, i) = MARK_USER;
+        copyWordwWordFILE(&ELMT_LUS(*l, i).id, &MARK_USER.id);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).email, &MARK_USER.email);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).password, &MARK_USER.password);
     }
 }
 
@@ -21,11 +22,11 @@ int listLength(ListStatik l)
     int count = 0;
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK_USER))
+        if (!isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             count++;
         }
-        if (isUserEqual(ELMT(l, i), MARK_USER))
+        if (isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             break;
         }
@@ -37,11 +38,12 @@ IdxType getFirstIdx(ListStatik l)
 {
     for (int i = 0; i < USER_CAPACITY; i++)
     {
-        if (!isUserEqual(ELMT(l, i), MARK_USER))
+        if (!isUserEqual(ELMT_LUS(l, i), MARK_USER))
         {
             return i;
         }
     }
+    return 0;
 }
 
 IdxType getLastIdx(ListStatik l)
@@ -61,7 +63,7 @@ boolean isIdxValid(ListStatik l, IdxType i)
     }
 }
 
-boolean isIdxEff(ListStatik l, IdxType i)
+boolean isIdxEffLS(ListStatik l, IdxType i)
 {
     // while(1){
 
@@ -76,7 +78,7 @@ boolean isIdxEff(ListStatik l, IdxType i)
     }
 }
 
-boolean isEmpty(ListStatik l)
+boolean isEmptyLus(ListStatik l)
 {
     
     if (listLength(l) == 0)
@@ -89,7 +91,7 @@ boolean isEmpty(ListStatik l)
     }
 }
 
-boolean isFull(ListStatik l)
+boolean isFullLus(ListStatik l)
 {
     
     if (listLength(l) == USER_CAPACITY)
@@ -134,7 +136,7 @@ boolean isFull(ListStatik l)
 //             }
 //             wordcount++;
 //         }
-//         ELMT(*l, i) = user;
+//         ELMT_LUS(*l, i) = user;
 //     }
 // }
 
@@ -146,10 +148,10 @@ void printList(ListStatik l)
     {
         if (i == listLength(l) - 1)
         {
-            printf("    [%s\n    %s\n    %s]\n", ELMT(l, i).id.TabWord, ELMT(l, i).email.TabWord, ELMT(l, i).password.TabWord);
+            printf("    [%s,    %s,    %s]\n", ELMT_LUS(l, i).id.TabWord, ELMT_LUS(l, i).email.TabWord, ELMT_LUS(l, i).password.TabWord);
             break;
         }
-        printf("    [%s\n    %s\n    %s]\n,", ELMT(l, i).id.TabWord, ELMT(l, i).email.TabWord, ELMT(l, i).password.TabWord);
+        printf("    [%s,    %s,    %s]\n,", ELMT_LUS(l, i).id.TabWord, ELMT_LUS(l, i).email.TabWord, ELMT_LUS(l, i).password.TabWord);
     }
 
     printf("]");
@@ -166,7 +168,7 @@ boolean isListEqual(ListStatik l1, ListStatik l2)
 
     for (int i = 0; i < listLength(l1); i++)
     {
-        if (!isUserEqual(ELMT(l1, i), ELMT(l2, i)))
+        if (!isUserEqual(ELMT_LUS(l1, i), ELMT_LUS(l2, i)))
         {
             return false;
         }
@@ -176,11 +178,11 @@ boolean isListEqual(ListStatik l1, ListStatik l2)
 
 }
 
-int indexOf(ListStatik l, User val)
+int indexOfLS(ListStatik l, User val)
 {
     for (int i = 0; i < listLength(l); i++)
     {
-        if (isUserEqual(ELMT(l, i), val))
+        if (isUserEqual(ELMT_LUS(l, i), val))
         {
             return i;
         }
@@ -189,70 +191,93 @@ int indexOf(ListStatik l, User val)
     return IDX_UNDEF_USER;
 }
 
-void insertFirst(ListStatik *l, User val)
+void insertFirstLS(ListStatik *l, User val)
 {
 
-    if (isEmpty(*l))
+    if (isEmptyLus(*l))
     {
-        ELMT(*l, 0) = val;
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).id, &val.id);
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).email, &val.email);
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).password, &val.password);
     }
     else
     {
         for (int i = listLength(*l); i >= 0; i--)
         {
-            ELMT(*l, i + 1) = ELMT(*l, i);
+            copyWordwWordFILE(&ELMT_LUS(*l, i).id, &ELMT_LUS(*l, i-1).id);
+            copyWordwWordFILE(&ELMT_LUS(*l, i).email, &ELMT_LUS(*l, i-1).email);
+            copyWordwWordFILE(&ELMT_LUS(*l, i).password, &ELMT_LUS(*l, i-1).password);
         }
-        ELMT(*l, 0) = val;
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).id, &val.id);
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).email, &val.email);
+        copyWordwWordFILE(&ELMT_LUS(*l, 0).password, &val.password);
     }
 }
 
-void insertAt(ListStatik *l, User val, IdxType idx)
+void insertAtLS(ListStatik *l, User val, IdxType idx)
 {   
-
-    int i;
-
     for (int i = listLength(*l); i > idx; i--)
     {
-        ELMT(*l, i) = ELMT(*l, i-1);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).id, &ELMT_LUS(*l, i-1).id);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).email, &ELMT_LUS(*l, i-1).email);
+        copyWordwWordFILE(&ELMT_LUS(*l, i).password, &ELMT_LUS(*l, i-1).password);
     }
 
-    ELMT(*l, idx)  = val;
+    copyWordwWordFILE(&ELMT_LUS(*l, idx).id, &val.id);
+    copyWordwWordFILE(&ELMT_LUS(*l, idx).email, &val.email);
+    copyWordwWordFILE(&ELMT_LUS(*l, idx).password, &val.password);
+    
 }
 
-void insertLast(ListStatik *l, User val)
+void insertLastLS(ListStatik *l, User val)
 {
-    printf("listLength: %d\n", listLength(*l));
-    ELMT(*l, listLength(*l)) = val;
+    // printf("listLength: %d\n", listLength(*l));
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l)).id, &val.id);
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l)).email, &val.email);
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l)).password, &val.password);
 }
 
-void deleteFirst(ListStatik *l, User *val)
+void deleteFirstLS(ListStatik *l, User *val)
 {
-
-    *val = ELMT(*l,0);
+    copyWordwWordFILE(&val->id, &ELMT_LUS(*l, 0).id);
+    copyWordwWordFILE(&val->email, &ELMT_LUS(*l, 0).email);
+    copyWordwWordFILE(&val->password, &ELMT_LUS(*l, 0).password);
 
     for(int i = 0; i < listLength(*l); i++)
-    {
-        ELMT(*l, i) = ELMT(*l, i + 1);
+    {   
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).id, &ELMT_LUS(*l, i+1).id);
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).email, &ELMT_LUS(*l, i+1).email);
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).password, &ELMT_LUS(*l, i+1).password);
     }
 }
 
-void deleteAt(ListStatik *l, User *val, IdxType idx)
+void deleteAtLS(ListStatik *l, User *val, IdxType idx)
 {
 
-    *val = ELMT(*l,idx);
+    copyWordwWordFILE(&val->id, &ELMT_LUS(*l, idx).id);
+    copyWordwWordFILE(&val->email, &ELMT_LUS(*l, idx).email);
+    copyWordwWordFILE(&val->password, &ELMT_LUS(*l, idx).password);
 
     for(int i = idx; i < listLength(*l); i++)
     {
-        ELMT(*l, i) = ELMT(*l, i + 1);
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).id, &ELMT_LUS(*l, i+1).id);
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).email, &ELMT_LUS(*l, i+1).email);
+        copyWordwWordFILE(&ELMT_LUS(*l, i+1).password, &ELMT_LUS(*l, i+1).password);
     }
 }
 
-void deleteLast(ListStatik *l, User *val)
+void deleteLastLS(ListStatik *l, User *val)
 {   
 
-    *val = ELMT(*l, listLength(*l) - 1);
+    copyWordwWordFILE(&val->id, &ELMT_LUS(*l, listLength(*l) - 1).id);
+    copyWordwWordFILE(&val->email, &ELMT_LUS(*l, listLength(*l) - 1).email);
+    copyWordwWordFILE(&val->password, &ELMT_LUS(*l, listLength(*l) - 1).password);
 
-    ELMT(*l, listLength(*l) - 1) = MARK_USER;
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l) - 1).id, &MARK_USER.id);
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l) - 1).email, &MARK_USER.email);
+    copyWordwWordFILE(&ELMT_LUS(*l, listLength(*l) - 1).password, &MARK_USER.password);
+
+    // ELMT_LUS(*l, listLength(*l) - 1) = MARK_USER;
 }
 
 void readUserCFG(ListStatik *user_data, int *n_user, char * path){
@@ -261,33 +286,37 @@ void readUserCFG(ListStatik *user_data, int *n_user, char * path){
     // printf("%s\n", user_path);
     STARTWORDFILE(user_path);
     *n_user = wordToIntFILE(currentWordFILE);
-    // printWordFILE(currentWordFILE);printf("\n");
+    // printWordFILE(currentWordFILE);printf("\n");cls
     ADVWORDFILE();
-    for(int i = 0; i < *n_user; i++){
+    int length = *n_user;
+    for(int i = 0; i < length; i++){
         User new_user;
+        Word temp_id;
+        Word temp_email;
+        Word temp_pass;
+        
         createEmptyUser(&new_user);
         
         // printWordFILE(currentWordFILE);printf("\n");
-        copyWordwWordFILE(&new_user.id, &currentWordFILE);
-        // printf("id: %s\n", new_user.id.TabWord);
-        // printf("%d\n", new_user.id);
+        copyWordwWordFILE(&temp_id, &currentWordFILE);
         // printWordFILE(new_user.id);printf("\n");
+        cpyStringToWord(temp_id.TabWord, &new_user.id, false);
         ADVWORDFILE();
-
-        // printWordFILE(currentWordFILE);printf("\n");
-        copyWordwWordFILE(&new_user.email, &currentWordFILE);
-        // printf("email: %s\n", new_user.email.TabWord);
-        // printWordFILE(new_user.email);printf("\n");
-        ADVWORDFILE();
-
-        // printWordFILE(currentWordFILE);printf("\n");
-        copyWordwWordFILE(&new_user.password, &currentWordFILE);
-        // printf("password: %s\n", new_user.password.TabWord);
-        // printWordFILE(new_user.password);printf("\n");
-        ADVWORDFILE();
-
         
-        insertAt(user_data, new_user, i);
+        // printWordFILE(currentWordFILE);printf("\n");
+        copyWordwWordFILE(&temp_email, &currentWordFILE);
+        // printWordFILE(new_user.email);printf("\n");
+        cpyStringToWord(temp_email.TabWord, &new_user.email, false);
+        ADVWORDFILE();
+
+        // printWordFILE(currentWordFILE);printf("\n");
+        copyWordwWordFILE(&temp_pass, &currentWordFILE);
+        // printWordFILE(new_user.password);printf("\n");
+        cpyStringToWord(temp_pass.TabWord, &new_user.password, false);
+        ADVWORDFILE();
+        
+        insertAtLS(user_data, new_user, i);
+        // printf("%s\n",currentWordFILE.TabWord);
     }
 }
 
@@ -319,15 +348,21 @@ Word getEmailByID(ListStatik daftar_user, int n_user, int id){
 
 // int main(){
 //     int n_user;
-//     readUserCFG(&user_data, &n_user, "../../../config/admin");
-//     // printList(user_data);
-//     for(int i = 0; i < n_user; i++){
-//         // printf("%s\n", user_data.contents[i].id.TabWord);
-//         // printf("%s\n", user_data.contents[i].email.TabWord);
-//         // printf("%s\n", user_data.contents[i].password.TabWord);
-//         // printWordFILE(user_data.contents[i].id);printf("\n");
-//         // printWordFILE(user_data.contents[i].email);printf("\n");
-//         // printWordFILE(user_data.contents[i].password);printf("\n");
-//     }
+//     readUserCFG(&user_data, &n_user, "../../../config");
+//     printList(user_data);
 //     return 0;
 // }
+
+User getUserByID(ListStatik user_data, int n_user, int id){
+    int i = 0;
+    while(i<n_user){
+        if(charToInt(user_data.contents[i].id.TabWord) == id){
+            return user_data.contents[i];
+        }
+        i+=1;
+    }
+    User a;
+    createEmptyUser(&a);
+    return a;
+
+};

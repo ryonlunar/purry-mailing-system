@@ -7,7 +7,7 @@
 #include "stdlib.h"
 #include "stdio.h"
 #include "datetime.h"
-#include "listdindraft.h"
+// #include "listdindraft.h"
 
 typedef struct DraftEmail
 {
@@ -23,8 +23,6 @@ typedef struct DraftEmail
     boolean status_cc;
     boolean star;
 } DraftEmail;
-
-extern ListDin draft_email_data;
 /*  Kamus Umum */
 #define IDX_MIN 0
 /* Indeks minimum list */
@@ -45,12 +43,12 @@ extern ListDin draft_email_data;
 
 void createEmptyDraftEmail(DraftEmail *draftEmail);
 
-void printBody(DraftEmail draftEmail);
+void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2);
 
 void printDraftEmail(DraftEmail draftEmail);
 
-void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path);
+// void printBody(DraftEmail draftEmail);
 
-void removeNewLine(char *str);
+// void removeNewLine(char *str);s
 
 #endif

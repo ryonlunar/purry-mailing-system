@@ -1,9 +1,9 @@
 #include "load.h"
-
+// #include "string.h"
 int n_draft_email;
 int n_user;
-int n_min_important;
 int n_pagination;
+int n_min_important;
 
 // how to run this file: gcc -I./ADT load.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c 
 
@@ -30,20 +30,21 @@ void loadUI(){
         else {
             ADV();
         }
+        // printf("file path : %s\n", path);
     }
     ADV();
 }
 
 void loadData(char * path){
 
-    printf("Loading...\n");
     CreateListDin(&draft_email_data, 100);
+    CreateListStatik(&user_data);
 
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
     readUmumCFG(path, &n_pagination, &n_min_important);
-
-    printf("Anda akan melakukan pemuatan dari:\n");
+    
+    printf("Anda akan melakukan pemuatan dari: ");
     printf("%s\n", path);
     
     printf("Mohon tunggu...\n");
@@ -52,7 +53,6 @@ void loadData(char * path){
     printf("3...\n");
     printf("Pemuatan selesai!\n");
 
-    
     // For debugging
     // printf("Data Seluruh User:\n");
     // printList(user_data);
@@ -61,13 +61,13 @@ void loadData(char * path){
     // for(int i = 0; i < n_draft_email; i++){
     //     printDraftEmail(draft_email_data.buffer[i]);printf("\n");
     // }
-    // printf("pagination : %d\n", n_pagination);
-    // printf("min important : %d\n", n_min_important);
+    // printf("pagination : %d", n_pagination);
+    // printf("min important : %d", n_min_important);
 }
 
 int checkConfigFolder(Word word, char *path){
-    char* base_path = "../../../config/"; // Base path
-    char full_path[1000]; // Full path
+    char* base_path = "config/"; // Base path
+    char full_path[999]; // Full path
     struct stat path_stat;
     if(strcomp(word.TabWord, " ", 1)){
         customStrcpy(full_path, base_path);
@@ -92,7 +92,7 @@ int checkConfigFolder(Word word, char *path){
 }
 
 void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
-    char umum_path[255];
+    char umum_path[999];
     snprintf(umum_path, sizeof(umum_path), "%s/%s", path, "umum.config");
     // printf("%s\n", umum_path);
     STARTWORDFILE(umum_path);

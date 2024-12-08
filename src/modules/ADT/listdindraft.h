@@ -7,10 +7,10 @@
 #ifndef LISTDIN_H
 #define LISTDIN_H
 
-#include "boolean.h"
-#include "draftemail.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "boolean.h"
+#include "draftemail.h"
 #include "mesinkatafile.h"
 
 /*  Kamus Umum */
@@ -27,6 +27,8 @@ typedef struct
     int nEff;       /* >=0, banyaknya elemen efektif */
     int capacity;   /* ukuran elemen */
 } ListDin;
+
+extern ListDin draft_email_data;
 /* Indeks yang digunakan [0..capacity-1] */
 /* Jika l adalah : ListDin, cara deklarasi dan akses: */
 /* Deklarasi : l : ListDin */
@@ -187,5 +189,14 @@ void compressListDin(ListDin *l);
 /* Proses : Mengubah capacity sehingga nEff = capacity */
 /* I.S. List tidak kosong */
 /* F.S. Ukuran nEff = capacity */
+
+void readDraftEmailCFG(int *n_draftEmail, ListDin *draft_email_data, char * path);
+
+
+void setStar(ListDin *l, int idx, boolean val);
+
+void setReadStatusPenerima(ListDin *l, int idx, boolean val);
+
+void setReadStatusCC(ListDin *l, int idx, boolean val);
 
 #endif

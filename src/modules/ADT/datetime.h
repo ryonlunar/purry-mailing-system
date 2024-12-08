@@ -2,6 +2,7 @@
 #define datetime_h
 
 #include "boolean.h"
+#include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
 
@@ -21,5 +22,7 @@ void setToCurrentTime(DateTime *dt);
 boolean isEarlierThan(DateTime dt1, DateTime dt2);
 
 void printDateTime(DateTime dt);
+
+char *dateTimeToString(DateTime dt);
 
 #endif

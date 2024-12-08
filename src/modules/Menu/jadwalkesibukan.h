@@ -3,9 +3,9 @@
 #ifndef JADWALKESIBUKAN_H
 #define JADWALKESIBUKAN_H
 
-#include "boolean.h"
-#include "matrix.h"
-#include "user.h"
+#include "../ADT/boolean.h"
+#include "../ADT/matrix.h"
+#include "../ADT/user.h"
 
 #define MAX_USER 20
 #define JAM 24
