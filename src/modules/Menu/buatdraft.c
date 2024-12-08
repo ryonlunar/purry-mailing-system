@@ -162,7 +162,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
             printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
             printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
-            printf("Body: \n%s\n", InfoTop(current_email_draft).body.TabWord);
+            printf("Body: \n%s\n\n", InfoTop(current_email_draft).body.TabWord);
 
         }else if(strcomp("undo", currentWord.TabWord, currentWord.Length)){
             if(IsEmpty(current_email_draft)){
@@ -184,6 +184,27 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             Push(&current_email_draft, temp);
 
             printf("Perubahan berhasil di-redo\n\n");
+        } else if(strcomp("enkripsi", currentWord.TabWord, currentWord.Length)){
+
+            if(IsEmpty(current_email_draft)){
+                printf("Tidak ada draft yang bisa di-enkripsi\n\n");
+                continue;
+            }
+
+            DraftEmail newestDraft;
+            createEmptyDraftEmail(&newestDraft);
+            copyDraftEmail(&newestDraft, &InfoTop(current_email_draft));
+
+            enkripsi(&newestDraft.body);
+            Push(&current_email_draft, newestDraft);
+
+            printf("Email berhasil di-enkripsi!\n\n");
+
+            printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
+            printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
+            printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
+            printf("Body: \n%s\n\n", InfoTop(current_email_draft).body.TabWord);
+        
         } else if(strcomp("selesai", currentWord.TabWord, currentWord.Length)){
             printf("Anda akan keluar dari menu draft\n");
             break;

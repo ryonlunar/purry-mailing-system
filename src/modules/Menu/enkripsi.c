@@ -39,6 +39,7 @@ void enkripsi(Word *body){
     memset(hurufTerpilih, 0, sizeof(hurufTerpilih));
     while (i<26){
         key[i] = generate_enkripsi_kapital('A'+i, p, &hurufTerpilih);
+        printf("%c -> %c\n", 'A'+i, key[i]);
         i+=1;
         p+=1;
     }

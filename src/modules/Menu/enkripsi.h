@@ -1,8 +1,8 @@
 #ifndef enkripsi_h
 #define enkripsi_h
 
-#include "mesinkata.h"
-#include "boolean.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/boolean.h"
 
 void enkripsi(Word *body);
 
