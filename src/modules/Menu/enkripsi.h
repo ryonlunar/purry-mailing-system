@@ -8,4 +8,4 @@ void enkripsi(Word *body);
 
 void dekripsi(Word *body);
 
-#endif enkripsi_h
+#endif
