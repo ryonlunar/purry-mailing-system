@@ -33,6 +33,8 @@ void enkripsi(Word *body){
     char temp;
     boolean hurufTerpilih[26]; // A = 0
 
+    printf("\nEmail berhasil ter-enkripsi dengan kunci sebagai berikut:\n\n");
+
     // KAPITAL
     unsigned long p = (unsigned long)time(NULL) % 1000;
     int i = 0;
@@ -50,6 +52,7 @@ void enkripsi(Word *body){
     memset(hurufTerpilih, 0, sizeof(hurufTerpilih));
     while (i<26){
         key[i+26] = generate_enkripsi_kapital('a'+i, p, &hurufTerpilih);
+        printf("%c -> %c\n", 'a'+i, key[i+26]);
         i+=1;
         p+=1;
     }
@@ -74,6 +77,8 @@ void enkripsi(Word *body){
         }
         i+=1;
     }
+
+    printf("Kunci berhasil disimpan.\n\n")
 
 }
 
@@ -110,5 +115,7 @@ void dekripsi(Word *body){
         }
         i+=1;
     }
+
+    printf("\nEmail berhasil ter-dekripsi!\n\n");
 
 }

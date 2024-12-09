@@ -114,7 +114,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                     int user_id = charToInt(user.id.TabWord);
 
                     if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].receiver_id){ //update status penerima
-                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;;
+                        inbox->buffer[isEmailInInbox(*inbox,email_id)].status_penerima = true;
                         setReadStatusPenerima(star, email_id, true);
 
                     } else if (user_id == inbox->buffer[isEmailInInbox(*inbox,email_id)].cc_id){ //update status cc
@@ -156,6 +156,17 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
                     printf("EMAIL%03d berhasil dihapus dari daftar STARRED.\n", email_id);
                 } else {
                     printf("EMAIL%03d tidak berada di daftar STARRED.\n", email_id);
+                }
+            } else {
+                printf("Input tidak sesuai. Silakan coba lagi\n");
+            }
+        } else if (strcompFILE("dekripsi", command)){
+            if (email_id != -1){
+                if (isEmailInInbox(*inbox,email_id) != -1){
+                    dekripsi(&inbox->buffer[isEmailInInbox(*inbox,email_id)].body);
+                    bacaPesanDisplay(inbox->buffer[isEmailInInbox(*inbox,email_id)], user);
+                } else {
+                    printf("Email%03d tidak ada di Daftar Inbox.\n", email_id);
                 }
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");

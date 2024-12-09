@@ -13,6 +13,7 @@
 #include "../ADT/user.h"
 #include "reply.h"
 #include "../ADT/tree.h"
+#include "enkripsi.h"
 
 #define MAX_EMAILS 1000
 
