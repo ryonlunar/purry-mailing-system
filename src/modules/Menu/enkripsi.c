@@ -18,7 +18,7 @@ char generate_enkripsi_kapital(char c, unsigned long seed, boolean *huruf[26]){
     c += key;
     if(c > 90) c-=26;
 
-    while(!*huruf[c-65]){
+    while(*huruf[c-65]){
         c+=1;
         if(c > 90) c-=26;
     }
@@ -33,7 +33,7 @@ char generate_enkripsi_nonkapital(char c, unsigned long seed, boolean *huruf[26]
     c += key;
     if(c > 122) c-=26;
 
-    while(!*huruf[c-97]){
+    while(*huruf[c-97]){
         c+=1;
         if(c > 122) c-=26;
     }
