@@ -83,6 +83,8 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             Push(&current_email_draft, newestDraft);
             printf("\nDraft berhasil dibuat\n\n");
 
+            CreateEmpty(&undoRedo);
+
         }else if(strcomp("batal", currentWord.TabWord, currentWord.Length)){
 
             printf("Draft email berhasil dibatalkan!\n\n");
@@ -135,7 +137,9 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
 
             Push(&current_email_draft, newestDraft);
 
-            printf("\nDraft berhasil diubah\n\n");     
+            printf("\nDraft berhasil diubah\n\n");
+
+            CreateEmpty(&undoRedo);
 
         }else if(strcomp("kirim_draft", currentWord.TabWord, currentWord.Length)){
             if(IsEmpty(current_email_draft)){
