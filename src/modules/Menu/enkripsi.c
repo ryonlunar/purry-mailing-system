@@ -27,6 +27,21 @@ char generate_enkripsi_kapital(char c, unsigned long seed, boolean *huruf[26]){
     return c;
 }
 
+char generate_enkripsi_nonkapital(char c, unsigned long seed, boolean *huruf[26]){
+    unsigned long key = lcg(seed) % 26;
+
+    c += key;
+    if(c > 122) c-=26;
+
+    while(!*huruf[c-97]){
+        c+=1;
+        if(c > 122) c-=26;
+    }
+
+    *huruf[c-97] = true;
+    return c;
+}
+
 void enkripsi(Word *body){
 
     char key[53];
@@ -51,7 +66,7 @@ void enkripsi(Word *body){
     i = 0;
     memset(hurufTerpilih, 0, sizeof(hurufTerpilih));
     while (i<26){
-        key[i+26] = generate_enkripsi_kapital('a'+i, p, &hurufTerpilih);
+        key[i+26] = generate_enkripsi_nonkapital('a'+i, p, &hurufTerpilih);
         printf("%c -> %c\n", 'a'+i, key[i+26]);
         i+=1;
         p+=1;
