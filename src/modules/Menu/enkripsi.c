@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "enkripsi.h"
+#include "load.h"
 
 unsigned long lcg(unsigned long seed) {
     unsigned long a = 1664525;
@@ -73,12 +74,11 @@ void enkripsi(Word *body){
     }
 
     Word nama_file;
-    printf("Masukkan nama file tempat penyimpanan kunci >> ");
-    STARTWORD();
+    inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
     char* base_path = "../../../config/";
     char full_path[1000];
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, currentWord.TabWord);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 
     FILE *sebuah_file = fopen(full_path, "w");
     fprintf(sebuah_file, key);
@@ -93,7 +93,7 @@ void enkripsi(Word *body){
         i+=1;
     }
 
-    printf("Kunci berhasil disimpan.\n\n")
+    printf("Kunci berhasil disimpan.\n\n");
 
 }
 
@@ -102,12 +102,11 @@ void dekripsi(Word *body){
     char key[53];
 
     Word nama_file;
-    printf("Masukkan nama file tempat penyimpanan kunci >> ");
-    STARTWORD();
+    inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
     char* base_path = "../../../config/";
     char full_path[1000];
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_path_config);
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, currentWord.TabWord);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
+    snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 
     FILE *sebuah_file = fopen(full_path, "r");
 
