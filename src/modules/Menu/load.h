@@ -13,6 +13,7 @@ extern int n_draft_email;
 extern int n_user;
 extern int n_pagination;
 extern int n_min_important;
+extern char *specific_config_path;
 
 void loadData(char * path);
 

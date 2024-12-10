@@ -4,6 +4,7 @@ int n_draft_email;
 int n_user;
 int n_pagination;
 int n_min_important;
+char *specific_config_path;
 
 // how to run this file: gcc -I./ADT load.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c 
 
@@ -25,6 +26,7 @@ void loadUI(){
 
         if(checkConfigFolder(input, path)) {
             valid = true;
+            customStrcpy(specific_config_path, path);
             loadData(path);
         } 
         else {
