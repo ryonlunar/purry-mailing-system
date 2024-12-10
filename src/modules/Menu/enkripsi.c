@@ -13,40 +13,39 @@ unsigned long lcg(unsigned long seed) {
     return seed;
 }
 
-char generate_enkripsi_kapital(char c, unsigned long seed, boolean **huruf){
+char generate_enkripsi_kapital(char c, unsigned long seed, boolean huruf[26]){
     unsigned long key = lcg(seed) % 26;
 
     c += key;
-    if(c > 90) c-=26;
+    if(c > 'Z') c-=26;
 
-    while(*huruf[c-65]){
+    while(huruf[c-'A']){
         c+=1;
-        if(c > 90) c-=26;
+        if(c > 'Z') c='A';
     }
 
-    *huruf[c-65] = true;
     return c;
 }
 
-char generate_enkripsi_nonkapital(char c, unsigned long seed, boolean **huruf){
+char generate_enkripsi_nonkapital(char c, unsigned long seed, boolean huruf[26]){
     unsigned long key = lcg(seed) % 26;
 
+    c-=26;
     c += key;
-    if(c > 122) c-=26;
+    if(c < 'a') c+=26;
 
-    while(*huruf[c-97]){
+    while(huruf[c-'a']){
         c+=1;
-        if(c > 122) c-=26;
+        if(c > 'z') c = 'a';
     }
 
-    *huruf[c-97] = true;
     return c;
 }
 
 void enkripsi(Word *body){
 
     char key[53];
-    boolean *hurufTerpilih = malloc(26 * sizeof(boolean)); // A = 0
+    boolean hurufTerpilih[26]; // A = 0
 
     printf("\nEmail berhasil ter-enkripsi dengan kunci sebagai berikut:\n\n");
 
@@ -59,7 +58,8 @@ void enkripsi(Word *body){
     }
     i = 0;
     while (i<26){
-        key[i] = generate_enkripsi_kapital('A'+i, p, &hurufTerpilih);
+        key[i] = generate_enkripsi_kapital('A'+i, p, hurufTerpilih);
+        hurufTerpilih[key[i] - 'A'] = true;
         printf("%c -> %c\n", 'A'+i, key[i]);
         i+=1;
         p+=1;
@@ -74,7 +74,8 @@ void enkripsi(Word *body){
     }
     i = 0;
     while (i<26){
-        key[i+26] = generate_enkripsi_nonkapital('a'+i, p, &hurufTerpilih);
+        key[i+26] = generate_enkripsi_nonkapital('a'+i, p, hurufTerpilih);
+        hurufTerpilih[key[i+26] - 'a'] = true;
         printf("%c -> %c\n", 'a'+i, key[i+26]);
         i+=1;
         p+=1;
@@ -83,21 +84,18 @@ void enkripsi(Word *body){
 
     Word nama_file;
     inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
-    char* base_path = "../../../config/";
-    char full_path[2000];
+    char* base_path = "config/";
+    char full_path[5000];
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 
-    char *temp = malloc(53 * sizeof(char));
-    i = 0;
-    while(i<53){
-        temp[i] = key[i];
-        i+=1;
+    FILE *sebuah_file = fopen(full_path, "w");
+    if (sebuah_file == NULL) {
+        printf("Error opening file: %s\n", full_path);
+        return;  // Keluar jika file gagal dibuka
     }
 
-    FILE *sebuah_file = fopen(full_path, "w");
-    fputs(temp, sebuah_file);
-    fclose(sebuah_file);
+    fprintf(sebuah_file, "%s", key);
 
     i = 0;
     while(i<(*body).Length){
@@ -111,6 +109,7 @@ void enkripsi(Word *body){
 
     printf("Kunci berhasil disimpan.\n\n");
 
+    fclose(sebuah_file);
 }
 
 void dekripsi(Word *body){
@@ -119,8 +118,8 @@ void dekripsi(Word *body){
 
     Word nama_file;
     inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
-    char* base_path = "../../../config/";
-    char full_path[2000];
+    char* base_path = "config/";
+    char full_path[5000];
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
     snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 

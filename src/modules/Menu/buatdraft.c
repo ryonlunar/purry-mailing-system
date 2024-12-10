@@ -202,8 +202,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             enkripsi(&newestDraft.body);
             Push(&current_email_draft, newestDraft);
 
-            printf("Email berhasil di-enkripsi!\n\n");
-
             printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
             printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
             printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
@@ -222,8 +220,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
 
             dekripsi(&newestDraft.body);
             Push(&current_email_draft, newestDraft);
-
-            printf("Email berhasil di-dekripsi!\n\n");
 
             printf("Email Penerima: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).receiver_id).TabWord);
             printf("Penerima CC: %s\n", getEmailByID(daftar_user, n_user, InfoTop(current_email_draft).cc_id).TabWord);
