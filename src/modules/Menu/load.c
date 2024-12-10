@@ -4,13 +4,13 @@ int n_draft_email;
 int n_user;
 int n_pagination;
 int n_min_important;
-char *specific_config_path;
+char specific_config_path[2000];
 
 // how to run this file: gcc -I./ADT load.c ../ADT/draftemail.c ../ADT/listdindraft.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c 
 
 void loadUI(){
     Word input;
-    char path[255];
+    char path[2000];
     boolean valid = false;
     printf("Loading...\n");
     printf("Selamat Datang di PurryMail!\n\n");
