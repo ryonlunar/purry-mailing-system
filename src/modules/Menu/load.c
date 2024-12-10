@@ -69,7 +69,7 @@ void loadData(char * path){
 
 int checkConfigFolder(Word word, char *path){
     char* base_path = "config/"; // Base path
-    char full_path[999]; // Full path
+    char full_path[2000]; // Full path
     struct stat path_stat;
     if(strcomp(word.TabWord, " ", 1)){
         customStrcpy(full_path, base_path);
@@ -94,7 +94,7 @@ int checkConfigFolder(Word word, char *path){
 }
 
 void readUmumCFG(char * path, int *n_min_important, int *n_pagination){
-    char umum_path[999];
+    char umum_path[2000];
     snprintf(umum_path, sizeof(umum_path), "%s/%s", path, "umum.config");
     // printf("%s\n", umum_path);
     STARTWORDFILE(umum_path);

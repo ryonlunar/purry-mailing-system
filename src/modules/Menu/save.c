@@ -76,7 +76,7 @@ void saveUI(){
 
 int checkConfigFolderSave(Word word, char * path){
     char* base_path = "config/"; // Base path
-    char full_path[999]; // Full path
+    char full_path[2000]; // Full path
     struct stat path_stat;
 
     if(!checkFolderName(word)){

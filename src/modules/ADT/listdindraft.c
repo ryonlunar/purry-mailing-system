@@ -14,9 +14,6 @@ void CreateListDin(ListDin *l, int capacity)
 void dealocateListDin(ListDin *l)
 {
     free(l);
-    BUFFERDin(*l)= NULL;
-    CAPACITYDin(*l) = 0;
-    NEFFDin(*l) = 0;
 }
 
 int listLengthDin(ListDin l)
