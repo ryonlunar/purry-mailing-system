@@ -14,6 +14,7 @@
 #include "reply.h"
 #include "../ADT/tree.h"
 #include "enkripsi.h"
+#include "../ADT/stack.h"
 
 #define MAX_EMAILS 1000
 
@@ -57,5 +58,9 @@ int getEmailId(Word currentWord);
 
 void bacaPesanDisplay(DraftEmail email, User current_user);
 /* Menampilkan pesan email */
+
+void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_email, DraftEmail email);
+
+boolean checkBalasPesan(int id_penerima, int id_cc, char * subject, char * body);
 
 #endif

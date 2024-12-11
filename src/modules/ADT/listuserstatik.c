@@ -338,7 +338,6 @@ Word getEmailByID(ListStatik daftar_user, int n_user, int id){
     while(i<n_user){
 
         if(charToInt(daftar_user.contents[i].id.TabWord) == id) return daftar_user.contents[i].email;
-
         i+=1;
     }
     Word a;

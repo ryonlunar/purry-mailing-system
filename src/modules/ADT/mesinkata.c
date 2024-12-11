@@ -214,3 +214,23 @@ boolean isStringEmpty(char *value){
     }
     return true;
 }
+
+Word concatWords(Word word1, Word word2) {
+    Word result;
+    result.Length = 0;
+
+    // Salin word1 ke result
+    for (int i = 0; i < word1.Length; i++) {
+        result.TabWord[result.Length++] = word1.TabWord[i];
+    }
+
+    // Salin word2 ke result
+    for (int i = 0; i < word2.Length; i++) {
+        result.TabWord[result.Length++] = word2.TabWord[i];
+    }
+
+    // Tambahkan null-terminator
+    result.TabWord[result.Length] = '\0';
+
+    return result;
+}

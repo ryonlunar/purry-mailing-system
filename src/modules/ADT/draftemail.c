@@ -49,6 +49,7 @@ void copyDraftEmail(DraftEmail *draftEmail, DraftEmail *draftEmail2){
     draftEmail->reply_to = draftEmail2->reply_to;
     draftEmail->status_penerima = draftEmail2->status_penerima;
     draftEmail->status_cc = draftEmail2->status_cc;
+    draftEmail->star = draftEmail2->star;
 }
 
 

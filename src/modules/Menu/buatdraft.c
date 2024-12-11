@@ -6,10 +6,7 @@
 #include "../ADT/mesinkata.h"
 #include "../ADT/user.h"
 #include "../ADT/listdindraft.h"
-
-#define CYN   "\x1B[36m"
-#define BOLD  "\x1B[1m"
-#define RESET "\x1B[0m"
+#include "style.h"
 
 
 void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draft_email){
@@ -54,19 +51,11 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             inputCommand("Masukkan Email Penerima: ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
-            //clear stdin
-            // while ((getchar()) != '\n');
-
             inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
-            //clear stdin
-            // while ((getchar()) != '\n');
             inputLongCommand("Masukkan Subjek: ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
-
-            //clear stdin
-            // while ((getchar()) != '\n');
 
             inputLongCommand("Masukkan Body: \n",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
@@ -76,8 +65,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
                 continue;
             }
 
-            //clear stdin
-            // while ((getchar()) != '\n');
             newestDraft.sender_id = charToInt(user.id.TabWord);
             setToCurrentTime(&newestDraft.timestamp);
             Push(&current_email_draft, newestDraft);
@@ -104,32 +91,19 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             inputCommand("Masukkan Email Penerima : ",&currentWord);
             newestDraft.receiver_id = getIDByEmail(daftar_user, n_user, currentWord);
 
-            //clear stdin
-            // while ((getchar()) != '\n');
-
             inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
-
-            //clear stdin
-            // while ((getchar()) != '\n');
 
             inputLongCommand("Masukkan Subjek: ",&currentWord);
             copyWordwWordFILE(&newestDraft.subject, &currentWord);
 
-            //clear stdin
-            // while ((getchar()) != '\n');
-
-            printf("Masukkan Body: \n");
-            inputLongCommand("",&currentWord);
+            inputLongCommand("Masukkan Body: \n",&currentWord);
             copyWordwWordFILE(&newestDraft.body, &currentWord);
 
             if(!checkValidDraftEmail(newestDraft.receiver_id, newestDraft.cc_id, newestDraft.subject.TabWord, newestDraft.body.TabWord)){
                 printf("Draft email gagal diubah\n\n");
                 continue;
             }
-
-            //clear stdin
-            // while ((getchar()) != '\n');
             
             newestDraft.sender_id = charToInt(user.id.TabWord);
 
@@ -244,7 +218,7 @@ boolean checkValidDraftEmail(int id_penerima, int id_cc, char * subject, char * 
         isValid = false;
     }
 
-    if(id_cc == id_penerima){
+    if(id_cc == id_penerima && id_penerima != -1){
         printf("Email penerima CC tidak boleh sama dengan email penerima\n");
         isValid = false;
     }

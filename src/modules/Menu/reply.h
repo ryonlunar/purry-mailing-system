@@ -21,4 +21,6 @@ TreeNode* findNode(TreeNode* root, int target_data) ;
 
 void debugPrintTree(TreeNode *node, int depth) ;
 
+int getReplyDepth(Tree *reply_tree, int email_id, ListDin *draft_email_data) ;
+
 #endif

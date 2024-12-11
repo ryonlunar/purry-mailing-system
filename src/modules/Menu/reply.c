@@ -17,21 +17,19 @@ void printHierarchy(ListDin draft_email_data, TreeNode *node) {
         return;
     }
 
+    printHierarchy(draft_email_data, node->parent);
     // Cetak parent terlebih dahulu jika ada
-    if (node->parent != NULL) {
-        printf("[ %s ]\n", draft_email_data.buffer[node->data].subject.TabWord);
-        printf("[---------------------------------------------------------------------------------------]\n");
-        printf("| Email ID: EMAIL%03d\n", node->data);
-        printf("| Subject: %s\n", draft_email_data.buffer[node->data].subject.TabWord);
-        printf("| Pengirim: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data].sender_id).email.TabWord);
-        printf("| Penerima: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data].receiver_id).email.TabWord);
-        printf("| CC: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data].cc_id).email.TabWord);
-        printf("| Timestamp: %s\n", dateTimeToString(draft_email_data.buffer[node->data].timestamp));
-        printf("[---------------------------------------------------------------------------------------]\n");
-        printf(" %s\n", draft_email_data.buffer[node->data].body.TabWord);
-        printf("[---------------------------------------------------------------------------------------]\n");
-        printHierarchy(draft_email_data, node->parent);
-    }
+    printf("\n[ %s ]\n", draft_email_data.buffer[node->data-1].subject.TabWord);
+    printf("[---------------------------------------------------------------------------------------]\n");
+    printf("| Email ID: EMAIL%03d\n", node->data);
+    printf("| Subject: %s\n", draft_email_data.buffer[node->data-1].subject.TabWord);
+    printf("| Pengirim: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data-1].sender_id).email.TabWord);
+    printf("| Penerima: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data-1].receiver_id).email.TabWord);
+    printf("| CC: %s\n", getUserByID(user_data, n_user, draft_email_data.buffer[node->data-1].cc_id).email.TabWord);
+    printf("| Timestamp: %s\n", dateTimeToString(draft_email_data.buffer[node->data-1].timestamp));
+    printf("[---------------------------------------------------------------------------------------]\n");
+    printf(" %s\n", draft_email_data.buffer[node->data-1].body.TabWord);
+    printf("[---------------------------------------------------------------------------------------]\n");
 }
 
 // Fungsi untuk membalas email
@@ -66,12 +64,15 @@ void replyTo(User current_user, ListDin *draft_email_data, ListStatik user_data,
 
     // Cari node dengan ID sesuai
     TreeNode *target_node = findNode(reply_tree->root, email_id);
+    // *depth = getReplyDepth(target_node);
     if (target_node != NULL) {
         // printf("Hierarki email:\n");
         printHierarchy(*draft_email_data, target_node->parent); // Cetak semua parent dan node
     } else {    
         printf("Email ID tidak ditemukan di hierarki draft.\n");
     }
+
+    freeTree(reply_tree->root);
 }
 
 // Fungsi untuk mencari node berdasarkan data
@@ -103,6 +104,35 @@ void debugPrintTree(TreeNode *node, int depth) {
     for (int i = 0; i < node->child_count; i++) {
         debugPrintTree(node->children[i], depth + 1);
     }
+}
+
+int getReplyDepth(Tree *reply_tree, int email_id, ListDin *draft_email_data) {
+    reply_tree = createTree();
+    reply_tree->root = createNode(-1, 100); // Misalnya root memiliki ID -1
+    for (int i = 0; i < n_draft_email; i++) {
+        int reply_to = draft_email_data->buffer[i].reply_to;
+        TreeNode *new_node = createNode(draft_email_data->buffer[i].email_id, 100);
+        
+        if (reply_to == -1) {
+            addChild(reply_tree->root, new_node);
+        } else {
+            TreeNode *parent = findNode(reply_tree->root, reply_to);
+            if (parent != NULL) {
+                addChild(parent, new_node);
+            }
+        }
+    }
+
+    // Cari node dengan ID sesuai
+    TreeNode *target_node = findNode(reply_tree->root, email_id);
+    int depth = 1;
+    while (target_node->parent->data != -1) {
+        depth++;
+        target_node = target_node->parent;
+    }
+
+    freeTree(reply_tree->root);
+        return depth;
 }
 
 // Fungsi utama

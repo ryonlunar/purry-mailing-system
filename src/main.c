@@ -12,16 +12,7 @@
 #include "modules/Menu/statuskepentingan.h"
 #include "modules/Menu/save.h"
 #include "modules/Menu/notifikasi.h"
-
-#define RED   "\x1B[31m"
-#define GRN   "\x1B[32m"
-#define YEL   "\x1B[33m"
-#define BLU   "\x1B[34m"
-#define MAG   "\x1B[35m"
-#define CYN   "\x1B[36m"
-#define WHT   "\x1B[37m"
-#define BOLD  "\x1B[1m"
-#define RESET "\x1B[0m"
+#include "modules/Menu/style.h"
 
 // Function to calculate string length manually
 int getStringLength(const char *str) {
@@ -149,7 +140,7 @@ int main(){
         CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
         int wordcount = 0;
-        // showMainMenu();  
+        showMainMenu();  
         
         printf(BOLD GRN">> [~] "RESET);
         STARTWORD();
@@ -184,6 +175,7 @@ int main(){
 
         case 0:
             end_of_program = true;
+            printf(GRN BLINK"Terima kasih telah menggunakan PurryMail!\n" RESET);
             break;
         
         case 1:

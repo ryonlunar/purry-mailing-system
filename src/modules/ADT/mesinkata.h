@@ -83,4 +83,6 @@ void parseCommand(Word *input, char *command, char *parameter, int *email_id) ;
 
 boolean isStringEmpty(char *str);
 
+Word concatWords(Word word1, Word word2);
+
 #endif
