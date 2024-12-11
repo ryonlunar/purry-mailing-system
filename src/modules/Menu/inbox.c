@@ -32,14 +32,14 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star){
         CreatePrioQueue(&starred_inbox);
         for(int i = 0; i < n_draft_email; i++){
             if(star->buffer[i].star && (star->buffer[i].receiver_id == charToInt(user.id.TabWord) || star->buffer[i].cc_id == charToInt(user.id.TabWord))){
-                enqueueAscPQ(&starred_inbox, star->buffer[i]);
+                enqueueDescPQ(&starred_inbox, star->buffer[i]);
             }
         }
         PrioQueue daftar_inbox;
         CreatePrioQueue(&daftar_inbox);
         for(int i = 0; i < n_draft_email; i++){
             if (draft_email_data.buffer[i].receiver_id == charToInt(user.id.TabWord) || draft_email_data.buffer[i].cc_id == charToInt(user.id.TabWord)){
-                enqueueAscPQ(&daftar_inbox, draft_email_data.buffer[i]);
+                enqueueDescPQ(&daftar_inbox, draft_email_data.buffer[i]);
             }
         }
 
