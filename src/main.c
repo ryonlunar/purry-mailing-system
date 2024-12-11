@@ -249,7 +249,7 @@ int main(){
                 break;
             }
             loadUI();
-            while ((getchar()) != '\n');
+            // while ((getchar()) != '\n');
             end_of_program = false;
             createEmptyUser(&current_user);
             break;
