@@ -107,7 +107,7 @@ void uRegister(User *user_data, int *n_user){
     // printf("new password: %s\n", new_user.password.TabWord);
     
     intToChar(*n_user, new_user.id.TabWord);
-    printf("new user id! %s\n\n", new_user.id.TabWord);
+    printf("new user id: %s\n\n", new_user.id.TabWord);
     //append new user to user_data
     // copyWordwWordFILE(&user_data[*n_user-1].id,&new_user.id);
     cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);

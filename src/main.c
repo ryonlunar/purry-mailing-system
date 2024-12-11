@@ -149,7 +149,7 @@ int main(){
         CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
         int wordcount = 0;
-        showMainMenu();
+        // showMainMenu();  
         
         printf(BOLD GRN">> [~] "RESET);
         STARTWORD();
