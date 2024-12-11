@@ -66,7 +66,7 @@ void enkripsi(Word *body){
     }
     
     //KECIL
-    p = (unsigned long)time(NULL) % 1000;
+    p = (unsigned long)time(NULL) % 1000 + 1;
     i = 0;
     while(i<26){
         hurufTerpilih[i] = false;
