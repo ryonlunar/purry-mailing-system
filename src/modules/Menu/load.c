@@ -13,7 +13,7 @@ void loadUI(){
     char path[2000];
     boolean valid = false;
     printf("Loading...\n");
-    printf("Selamat Datang di PurryMail!\n\n");
+    // printf("Selamat Datang di PurryMail!\n\n");
     while(!valid){
         cpyStringToWord(" ", &input, false);
         printf("Masukkan folder konfigurasi untuk dimuat: ");
