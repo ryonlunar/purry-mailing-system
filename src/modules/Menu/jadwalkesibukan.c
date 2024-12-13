@@ -19,7 +19,23 @@ void updateJadwalKesibukan(Matrix *J, int id_user){
     // Prekondisi: id_user valid (divalidasi dulu)
     Word input;
     int k=0;
+    int chr = 0;
+    int enter = 0;
     inputLongCommand("Masukkan jadwal kesibukan Anda >> \n", &input);
+
+    for (int m = 0; m < input.Length; m++){
+        if (input.TabWord[m] == '\n'){
+            enter++;
+        } else if(input.TabWord[m] == '.' || input.TabWord[m] == '*'){
+            chr++;
+        }
+    }
+
+    if(chr != 168 && enter != 24){
+        printf("Jadwal kesibukan tidak valid!\n");
+        return;
+    }
+
     for (int i = 0; i < JAM; i++){
         for (int j = 0; j < HARI; j++){
             while (input.TabWord[k] == ' ' || input.TabWord[k] == '\n'){
@@ -51,7 +67,7 @@ void displayJadwalKesibukan(Matrix J, int id_user){
 
     // kolom hari
     printf("   S S R K J S M\n");
-
+    
     // tabel jadwal kesibukan
     for (int i = 0; i < JAM; i++){
         for (int j = 0; j < HARI; j++){
