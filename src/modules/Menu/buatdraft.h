@@ -16,4 +16,6 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
 
 boolean checkValidDraftEmail(int id_penerima, int id_cc, char * subject, char * body);
 
+void showBuatDraftHelp() ;
+
 #endif

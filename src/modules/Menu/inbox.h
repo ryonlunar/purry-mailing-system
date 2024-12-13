@@ -63,4 +63,10 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
 
 boolean checkBalasPesan(int id_penerima, int id_cc, char * subject, char * body);
 
+void showInboxHelp();
+
+void showDraftInboxHelp();
+
+void showInboxStarredHelp();
+
 #endif

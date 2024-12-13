@@ -51,7 +51,7 @@ void printWord(Word word){
 
 boolean strcomp(char *str1, char *str2, int comparedLength){
     int i = 0;
-    while (str1[i] != '\0' && str2[i] != '\0'){
+    while (str1[i] != '\0' || str2[i] != '\0'){
         if (str1[i] != str2[i]){
             return false;
         }
@@ -275,4 +275,12 @@ void printBorderLine(const char * cornerLeft, const char * cornerRight, const ch
         printf("%s", lineChar); // Line character
     }
     printf("%s\n" RESET, cornerRight); // Right corner
+}
+
+void printBorderLineColor(const char *cornerLeft, const char *cornerRight, const char *lineChar, int width, const char *format) {
+    printf("%s%s", format, cornerLeft); // Apply the format and print the left corner
+    for (int i = 0; i < width; i++) {
+        printf("%s", lineChar); // Print the line characters
+    }
+    printf("%s\n" RESET, cornerRight); // Print the right corner and reset formatting
 }

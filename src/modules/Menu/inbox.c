@@ -45,9 +45,12 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star){
             openStarred(user,daftar_user,n_user, &starred_inbox,star);
         } else if (strcompFILE("keluar", input.TabWord)){
             isRunning = 0;
+        } else if (strcompFILE("help", input.TabWord)){
+            showInboxHelp();
         } else {
             printf("Input tidak valid. Silakan coba lagi\n");
-            printf("Atau tekan 'KELUAR' untuk keluar dari Daftar Inbox\n");
+            printf("Tekan 'KELUAR' untuk keluar dari Daftar Inbox\n");
+            printf("Tekan 'HELP' untuk melihat menu bantuan\n");
         }
     }
     printf("|----------------------       Anda keluar dari Daftar Inbox       ----------------------|\n");
@@ -175,6 +178,9 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             } else {
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
+        } 
+        else if (strcompFILE("help", input.TabWord)){
+            showDraftInboxHelp();
         } else if(strcompFILE("kembali", input.TabWord)){
             break;
         }
@@ -295,6 +301,9 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
                 printf("Input tidak sesuai. Silakan coba lagi\n");
             }
         }
+        else if (strcompFILE("help", input.TabWord)){
+            showInboxStarredHelp();
+        } 
         else if (strcompFILE("kembali", input.TabWord)){
             break;
         } else {
@@ -738,4 +747,127 @@ boolean checkBalasPesan(int id_penerima, int id_cc, char * subject, char * body)
     }
 
     return isValid;
+}
+
+void showInboxHelp() {
+    const char *menuItems[] = {
+        "daftar_inbox           - Menampilkan daftar email yang ada di inbox",
+        "daftar_starred         - Menampilkan daftar email yang ada di starred",
+        "keluar                 - Keluar dari menu inbox",
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLineColor("╔", "╗", "═", totalWidth, BOLD MAG);
+    printf(BOLD MAG "║ " RESET "%-*s" BOLD MAG "   ║\n" RESET, maxContentWidth, "Help Inbox Menu");
+    printBorderLineColor("╠", "╣", "═", totalWidth, BOLD MAG);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(BOLD MAG "║ " RESET "%-*s" BOLD MAG "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLineColor("╚", "╝", "═", totalWidth, BOLD MAG);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'daftar_inbox;')\n");
+}
+
+void showDraftInboxHelp() {
+    const char *menuItems[] = {
+        "draft_inbox            - Menampilkan daftar draft email yang ada di inbox",
+        "star <email>           - Menandai email dengan ID EMAILXXX sebagai starred",
+        "unstar <email>         - Menghapus tanda starred pada email dengan ID EMAILXXX",
+        "baca_pesan <email>     - Membaca email dengan ID EMAILXXX",
+        "balas_pesan <email>    - Membalas email dengan ID EMAILXXX",
+        "lanjut                 - Menuju ke page setelahya",
+        "sebelum                - Menuju ke page sebelumnya",
+        "kembali                - Kembali ke menu sebelumnya",
+        "keluar                 - Kembali ke main menu",
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLineColor("╔", "╗", "═", totalWidth, BOLD MAG);
+    printf(BOLD MAG "║ " RESET "%-*s" BOLD MAG "   ║\n" RESET, maxContentWidth, "Help Inbox Menu");
+    printBorderLineColor("╠", "╣", "═", totalWidth, BOLD MAG);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(BOLD MAG "║ " RESET "%-*s" BOLD MAG "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLineColor("╚", "╝", "═", totalWidth, BOLD MAG);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'daftar_inbox;')\n");
+}
+
+void showInboxStarredHelp() {
+    const char *menuItems[] = {
+        "draft_inbox            - Menampilkan daftar draft email yang ada di inbox",
+        "star EMAILXXX          - Menandai email dengan ID EMAILXXX sebagai starred",
+        "unstar EMAILXXX        - Menghapus tanda starred pada email dengan ID EMAILXXX",
+        "baca_pesan EMAILXXX    - Membaca email dengan ID EMAILXXX",
+        "balas_pesan EMAILXXX   - Membalas email dengan ID EMAILXXX",
+        "lanjut                 - Menuju ke page setelahya",
+        "sebelum                - Menuju ke page sebelumnya",
+        "kembali                - Kembali ke menu sebelumnya",
+        "keluar                 - Kembali ke main menu",
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLineColor("╔", "╗", "═", totalWidth, YEL);
+    printf(YEL "║ " RESET "%-*s" YEL "   ║\n" RESET, maxContentWidth, "Help Inbox Menu");
+    printBorderLineColor("╠", "╣", "═", totalWidth, YEL);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(YEL "║ " RESET "%-*s" YEL "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLineColor("╚", "╝", "═", totalWidth, YEL);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'daftar_inbox;')\n");
 }

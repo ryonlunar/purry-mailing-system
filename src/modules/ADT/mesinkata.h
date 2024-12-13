@@ -92,5 +92,7 @@ int getStringLength(const char *str);
 
 void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) ;
 
+void printBorderLineColor(const char *cornerLeft, const char *cornerRight, const char *lineChar, int width, const char *format);
+
 
 #endif
