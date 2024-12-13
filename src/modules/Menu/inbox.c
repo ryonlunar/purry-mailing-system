@@ -718,6 +718,8 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
             printf("Subjek: %s\n", InfoTop(current_email_draft).subject.TabWord);
             printf("Body: \n%s\n\n", InfoTop(current_email_draft).body.TabWord);
         
+        } else if(strcomp("help", currentWord.TabWord, currentWord.Length)){
+            showBalasPesanHelp();
         } else if(strcomp("selesai", currentWord.TabWord, currentWord.Length)){
             printf("Anda akan keluar dari menu draft\n");
             break;
@@ -872,4 +874,48 @@ void showInboxStarredHelp() {
 
     // Instruction text
     printf("\nMasukkan perintah sesuai nama (contoh: 'daftar_inbox;')\n");
+}
+
+void showBalasPesanHelp() {
+    const char *menuItems[] = {
+        "buat_draft          - Membuat draft email",
+        "ubah_draft          - Mengubah draft email",
+        "undo                - Mengembalikan perubahan terakhir",
+        "redo                - Mengulangi perubahan terakhir",
+        "enkripsi            - Mengenkripsi draft email",
+        "dekripsi            - Mendekripsi draft email",
+        "batal               - Membatalkan pembuatan draft email",
+        "kirim_draft         - Mengirim draft email",
+        "lihat_draft         - Melihat draft email",
+        "selesai             - Keluar dari menu draft"
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLineColor("╔", "╗", "═", totalWidth, BOLD CYN);
+    printf(BOLD CYN "║ " RESET "%-*s" BOLD CYN "   ║\n" RESET, maxContentWidth, "Help Buat Draft Menu");
+    printBorderLineColor("╠", "╣", "═", totalWidth, BOLD CYN);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(BOLD CYN "║ " RESET "%-*s" BOLD CYN "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLineColor("╚", "╝", "═", totalWidth, BOLD CYN);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'buat_draft;')\n");
 }

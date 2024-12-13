@@ -69,4 +69,6 @@ void showDraftInboxHelp();
 
 void showInboxStarredHelp();
 
+void showBalasPesanHelp();
+
 #endif

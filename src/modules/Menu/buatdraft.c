@@ -241,6 +241,7 @@ void showBuatDraftHelp() {
         "undo                - Mengembalikan perubahan terakhir",
         "redo                - Mengulangi perubahan terakhir",
         "enkripsi            - Mengenkripsi draft email",
+        "dekripsi            - Mendekripsi draft email",
         "batal               - Membatalkan pembuatan draft email",
         "kirim_draft         - Mengirim draft email",
         "lihat_draft         - Melihat draft email",

@@ -119,8 +119,6 @@ void uRegister(User *user_data, int *n_user){
     cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);
     copyWordwWordFILE(&user_data[*n_user-1].email,&new_user.email);
     copyWordwWordFILE(&user_data[*n_user-1].password,&new_user.password);
-    (*n_user)++;
-
 };
 
 void uLogin(User *user_data, int *n_user, User *current_user){
