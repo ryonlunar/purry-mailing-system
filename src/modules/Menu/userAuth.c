@@ -53,16 +53,20 @@ void uRegister(User *user_data, int *n_user){
                     valid_email = true;
                 }
                 else{
-                    printf("Maaf, email address "BG_RED BRIGHT_WHITE "%s" RESET" sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
+                    printf("Maaf, email address "BG_RED BRIGHT_WHITE "%s" RESET" sudah terdaftar :(. Harap pilih email address yang lain.\n\n", word_input.TabWord);
                     //clear stdin
                     while ((getchar()) != '\n');
                 }
             }
             else{
-                printf("Maaf input email ini "BG_RED BRIGHT_WHITE"tidak valid!\n"RESET);
+                printf(BG_RED BRIGHT_WHITE"Maaf input email ini tidak valid!\n\n"RESET);
                 //clear stdin
                 while ((getchar()) != '\n');
             };
+        }
+        else{
+            printf(BG_RED BRIGHT_WHITE"Maaf input email ini melebihi satu kata!\n\n"RESET);
+            while ((getchar()) != '\n');
         }
 
 
@@ -95,7 +99,7 @@ void uRegister(User *user_data, int *n_user){
                 valid_pass = true;
             }
             else{
-                printf(BG_RED BRIGHT_WHITE"Password tidak valid"RESET", password harus kurang dari 20 karakter!\n");
+                printf(BG_RED BRIGHT_WHITE"Password tidak valid, password harus kurang dari 20 karakter!\n\n"RESET);
             }
         }
     }
