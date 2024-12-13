@@ -185,7 +185,7 @@ int main(){
     //HELPPPPPPPPPPPPPPPPPPPPP
     cpyStringToWord("help", &commands[14], false);
 
-    // printWelcome();
+    printWelcome();
     printf("Silahkan login atau register untuk memulai!\n");
     // printf(BOLD BRIGHT_YELLOW"Ketik 'help;' untuk melihat menu bantuan\n"RESET);
 
