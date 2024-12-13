@@ -27,6 +27,15 @@ Fitur lain seperti jadwal memungkinkan pengguna untuk melihat dan mengelola jadw
 Setelah selesai, pengguna dapat menyimpan perubahan ke file konfigurasi dengan save; atau memuat ulang konfigurasi sebelumnya dengan load;. Untuk keluar dari akun aktif, pengguna dapat mengetik logout;, sedangkan untuk keluar dari aplikasi, pengguna dapat menggunakan quit;.
 
 ## Pembagian Tugas
+| Nama                            | NIM       | Fitur         |
+|---------------------------------|-----------|---------------|
+| Nathan Jovial Hartono           | 13523032  | Pengguna, Integrasi Main (pengguna, draft, status_kepentingan notifikasi, dll), Makefile, Debugging, Laporan   |
+| Adhimas Aryo Bimo               | 13523052  | Save & Load, Integrasi Main (inbox, jadwal kesibukan, dll),
+Balas Email   |
+| Angelina Efrina Prahastaputri   | 13523060  | Status Kepentingan, Notifikasi, Laporan, Jadwal Kesibukan   |
+| Anella Utari Gunadi             | 13523078  | Inbox Utama Email, Baca Email, Starred Email, Laporan   |
+| Muhammad Izzat Jundy            | 13523092  | Buat Draft Email, Enkripsi, Laporan   |
+
 
 
 ## Daftar Fitur
