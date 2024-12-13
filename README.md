@@ -30,8 +30,7 @@ Setelah selesai, pengguna dapat menyimpan perubahan ke file konfigurasi dengan s
 | Nama                            | NIM       | Fitur         |
 |---------------------------------|-----------|---------------|
 | Nathan Jovial Hartono           | 13523032  | Pengguna, Integrasi Main (pengguna, draft, status_kepentingan notifikasi, dll), Makefile, Debugging, Laporan   |
-| Adhimas Aryo Bimo               | 13523052  | Save & Load, Integrasi Main (inbox, jadwal kesibukan, dll),
-Balas Email   |
+| Adhimas Aryo Bimo               | 13523052  | Save & Load, Integrasi Main (inbox, jadwal kesibukan, dll), Balas Email   |
 | Angelina Efrina Prahastaputri   | 13523060  | Status Kepentingan, Notifikasi, Laporan, Jadwal Kesibukan   |
 | Anella Utari Gunadi             | 13523078  | Inbox Utama Email, Baca Email, Starred Email, Laporan   |
 | Muhammad Izzat Jundy            | 13523092  | Buat Draft Email, Enkripsi, Laporan   |
