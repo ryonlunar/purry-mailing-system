@@ -15,8 +15,6 @@
 #define ROW_CAP 100
 #define COL_CAP 100
 
-extern Matrix matrix_kesibukan[22];
-
 typedef int IdxType; /* Indeks baris, kolom */
 typedef int ElTypeMatrix;
 typedef struct
@@ -25,6 +23,8 @@ typedef struct
     int rowEff; /* banyaknya/ukuran baris yang terdefinisi */
     int colEff; /* banyaknya/ukuran baris yang terdefinisi */
 } Matrix;
+
+extern Matrix matrix_kesibukan[22];
 
 /* rowEff >= 1 dan colEff >= 1 */
 /* Indeks matriks yang digunakan: [0..ROW_CAP-1][0..COL_CAP-1] */

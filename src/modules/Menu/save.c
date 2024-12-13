@@ -11,7 +11,7 @@ void saveData(char* path){
     snprintf(email_config_path, sizeof(email_config_path), "%s/%s", path, "email.config");
     snprintf(pengguna_config_path, sizeof(pengguna_config_path), "%s/%s", path, "pengguna.config");
     snprintf(umum_config_path, sizeof(umum_config_path), "%s/%s", path, "umum.config");
-    snprintf(matrix_config_path, sizeof(matrix_config_path), "%s/%s", path, "matrix.config");
+    snprintf(matrix_config_path, sizeof(matrix_config_path), "%s/%s", path, "sibuk.config");
 
     FILE * email_config_file = fopen(email_config_path, "w");
     n_draft_email = listLengthDin(draft_email_data);
@@ -57,6 +57,8 @@ void saveData(char* path){
     fprintf(umum_config_file, "%d\n", n_pagination);
     fprintf(umum_config_file, "%d\n", n_min_important);
 
+    fclose(umum_config_file);
+
     FILE * matrix_config_file = fopen(matrix_config_path, "w");
     for(int i = 0; i < n_user; i++){
         fprintf(matrix_config_file, "%d\n", i+1);
@@ -67,8 +69,8 @@ void saveData(char* path){
             fprintf(matrix_config_file, "\n");
         }
     }
+    fclose(matrix_config_file);
 
-    fclose(umum_config_file);
 }
 
 void saveUI(){

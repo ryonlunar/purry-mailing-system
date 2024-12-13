@@ -15,7 +15,28 @@ void loadJadwalKesibukan(Matrix *J, int n_user);
 
 // Mengupdate jadwal kesibukan sesuai id user secara keseluruhan
 // Meminta input matriks 24 x 7 dan menyimpan jadwal kesibukan
-void updateJadwalKesibukan(Matrix *J, int id_user);
+void updateJadwalKesibukan(Matrix *J, int id_user){
+    // Prekondisi: id_user valid (divalidasi dulu)
+    Word input;
+    int k=0;
+    inputLongCommand("Masukkan jadwal kesibukan Anda >> \n", &input);
+    for (int i = 0; i < JAM; i++){
+        for (int j = 0; j < HARI; j++){
+            while (input.TabWord[k] == ' ' || input.TabWord[k] == '\n'){
+                k++;
+            }
+            if(input.TabWord[k] == '.'){
+                setElmtM(J, i, j, 0);
+            }
+            else if(input.TabWord[k] == '*'){
+                setElmtM(J, i, j, 1);
+            }
+            k++;
+        }
+    }
+
+    printf("Jadwal kesibukan berhasil diupdate\n");
+}
 
 // Menampilkan jadwal kesibukan sesuai id user
 void displayJadwalKesibukan(Matrix J, int id_user){
@@ -99,11 +120,16 @@ void jadwalKesibukanUI(User current_user){
     char email[NMax +1];
     int id_user = -1;
     int current_id = charToInt(current_user.id.TabWord);
+    printf("1. tampilkan_jadwal - Tampilkan jadwal kesibukan\n");
+    printf("2. ubah_jadwal - Update jadwal kesibukan\n");
+    printf("3. tampilkan_semua - Tampilkan semua jadwal kesibukan\n");
+    printf("4. kembali - Kembali ke menu utama\n");
 
-    inputLongCommand(">> ", &input);
-    parseCommandEmail(&input, command, email);
-    lowerCase(command);
     while(true){
+        inputLongCommand(">> ", &input);
+        parseCommandEmail(&input, command, email);
+        lowerCase(command);
+
         if(strcompFILE("tampilkan_jadwal", command)){
             Word email_word;
             cpyStringToWord(email, &email_word, false);
@@ -117,13 +143,26 @@ void jadwalKesibukanUI(User current_user){
             else {
                 printf("Email tidak ditemukan\n");
             }
-        } else if(strcompFILE("update_jadwal", command)){
+        } else if(strcompFILE("ubah_jadwal", command)){
             printf("Update jadwal kesibukan under progress..\n");
-        } else if(strcompFILE("kembali", command)){
+            updateJadwalKesibukan(&matrix_kesibukan[current_id-1], current_id);
+        } else if (strcompFILE("tampilkan_semua", command)){
+            printAllMatrixKesibukan();
+        }
+        else if(strcompFILE("kembali", command)){
+            printf("Anda kembali ke menu utama\n");
             break;
         } else {
             printf("Perintah tidak ditemukan\n");
         }
     }
 
+}
+
+void printAllMatrixKesibukan(){
+    for (int i = 0; i < n_user; i++){
+        printf("User Id: %d\n", i+1);
+        printf("User email: %s\n", user_data.contents[i].email.TabWord);
+        displayJadwalKesibukan(matrix_kesibukan[i], i+1);printf("\n");
+    }
 }

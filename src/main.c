@@ -13,6 +13,7 @@
 #include "modules/Menu/save.h"
 #include "modules/Menu/notifikasi.h"
 #include "modules/Menu/style.h"
+#include "modules/Menu/jadwalkesibukan.h"
 
 void printLogo() {
     char *logo = 
@@ -94,7 +95,8 @@ void showMainMenu() {
         "load                - Memuat perubahan",
         "displayls           - Menampilkan list user",
         "displaydin          - Menampilkan list draft email",
-        "user                - Menampilkan user yang sedang login"
+        "user                - Menampilkan user yang sedang login",
+        "jadwal              - Membuka jadwal kesibukan"
     };
     const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
 
@@ -178,11 +180,12 @@ int main(){
     cpyStringToWord("displayls", &commands[10], false);
     cpyStringToWord("displaydin", &commands[11], false);
     cpyStringToWord("user", &commands[12], false);
+    cpyStringToWord("jadwal", &commands[13], false);
 
     //HELPPPPPPPPPPPPPPPPPPPPP
-    cpyStringToWord("help", &commands[13], false);
+    cpyStringToWord("help", &commands[14], false);
 
-    printWelcome();
+    // printWelcome();
     printf("Silahkan login atau register untuk memulai!\n");
     // printf(BOLD BRIGHT_YELLOW"Ketik 'help;' untuk melihat menu bantuan\n"RESET);
     while (!end_of_program){
@@ -329,6 +332,15 @@ int main(){
             break;
 
         case 13:
+            if (strcomp("0", current_user.id.TabWord, current_user.id.Length)){
+                    printf("Maaf, Anda belom login untuk sesi ini\n");
+                    break;
+            }
+            printf("Jadwal Kesibukan\n");
+            jadwalKesibukanUI(current_user);
+            break;
+
+        case 14:
             showMainMenu();
             break;
 

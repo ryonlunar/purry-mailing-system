@@ -25,4 +25,8 @@ void displayJadwalKesibukan(Matrix J, int id_user);
 
 void displayJadwalKesibukanUser(Matrix J);
 
+void jadwalKesibukanUI(User current_user);
+
+void printAllMatrixKesibukan();
+
 #endif
