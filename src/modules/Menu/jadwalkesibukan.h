@@ -29,4 +29,8 @@ void jadwalKesibukanUI(User current_user);
 
 void printAllMatrixKesibukan();
 
+void printSchedule(char *email, int wordcount);
+
+void parseMultipleEmails(char *email, int* ids, int count);
+
 #endif

@@ -145,6 +145,28 @@ void inputLongCommand(char * message, Word *input){
     ADV();
 };
 
+void inputLongCommandCountWord(char * message, Word *input, int *wordcount){
+    *wordcount = 0;
+    int i = 0;
+    printf("%s", message);
+    START();
+    IgnoreBlanks();
+    while (currentChar != MARK){
+        if (currentChar == BLANK){
+            *wordcount += 1;
+        }
+        input->TabWord[i] = currentChar;
+        ADV();
+        if(i < NMax){
+            i++;
+        }
+    }
+    input->TabWord[i] = '\0';
+    input->Length = i;
+    *wordcount += 1;
+    ADV();
+};
+
 void truncate_string(const char *input, char *output, int max_length) {
     int i = 0;
     for (i = 0; i < max_length - 3 && input[i] != '\0'; i++) {

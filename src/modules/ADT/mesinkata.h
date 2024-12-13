@@ -94,5 +94,7 @@ void printBorderLine(const char * cornerLeft, const char * cornerRight, const ch
 
 void printBorderLineColor(const char *cornerLeft, const char *cornerRight, const char *lineChar, int width, const char *format);
 
+void inputLongCommandCountWord(char * message, Word *input, int *wordcount);
+
 
 #endif
