@@ -238,7 +238,7 @@ int main(){
         
         case 1:
             if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda telah login pada " BG_BRIGHT_GREEN BOLD BLU "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
             uRegister(user_data.contents, &n_user);
@@ -246,7 +246,7 @@ int main(){
 
         case 2:
             if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda telah login pada " BG_BRIGHT_GREEN BOLD BLU "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
             uLogin(user_data.contents, &n_user, &current_user);
