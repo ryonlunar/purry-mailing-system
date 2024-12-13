@@ -259,3 +259,20 @@ Word concatWords(Word word1, Word word2) {
 
     return result;
 }
+
+// Function to calculate string length manually
+int getStringLength(const char *str) {
+    int length = 0;
+    while (str[length] != '\0') {
+        length++;
+    }
+    return length;
+}
+
+void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) {
+    printf(GRN "%s", cornerLeft); // Left corner
+    for (int i = 0; i < width; i++) {
+        printf("%s", lineChar); // Line character
+    }
+    printf("%s\n" RESET, cornerRight); // Right corner
+}

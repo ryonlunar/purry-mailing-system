@@ -64,23 +64,6 @@ void printWelcome(){
     printf("%s\n", logo);
 }
 
-// Function to calculate string length manually
-int getStringLength(const char *str) {
-    int length = 0;
-    while (str[length] != '\0') {
-        length++;
-    }
-    return length;
-}
-
-void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) {
-    printf(GRN "%s", cornerLeft); // Left corner
-    for (int i = 0; i < width; i++) {
-        printf("%s", lineChar); // Line character
-    }
-    printf("%s\n" RESET, cornerRight); // Right corner
-}
-
 void showMainMenu() {
     const char *menuItems[] = {
         "quit                - Keluar dari aplikasi",

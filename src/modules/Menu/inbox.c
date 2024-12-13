@@ -15,7 +15,6 @@ int isRunning = 1;
 
 void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star){
     Word input;
-
     isRunning = 1;
     printf("\n|----------------------       Selamat datang di Daftar Inbox       ----------------------|\n");
     while (isRunning){
@@ -169,6 +168,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
                     balasPesan(user, daftar_user, n_user, &n_draft_email, inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    break;
                 } else {
                     printf("Email%03d tidak ada untuk di balas.\n", email_id);
                 }
@@ -287,6 +287,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
             if (email_id != -1){
                 if (isEmailInInbox(*inbox,email_id) != -1){
                     balasPesan(user, daftar_user, n_user, &n_draft_email, inbox->buffer[isEmailInInbox(*inbox,email_id)]);
+                    break;
                 } else {
                     printf("Email%03d tidak ada untuk di balas.\n", email_id);
                 }

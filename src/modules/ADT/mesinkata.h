@@ -8,6 +8,7 @@
 #include "mesinkarakter.h"
 #include <stdio.h>
 #include "datetime.h"
+#include "../Menu/style.h"
 
 #define NMax 999
 #define BLANK ' '
@@ -86,5 +87,10 @@ boolean isStringEmpty(char *str);
 Word concatWords(Word word1, Word word2);
 
 void parseCommandEmail(Word *input, char *command, char *email);
+
+int getStringLength(const char *str);
+
+void printBorderLine(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) ;
+
 
 #endif
