@@ -277,8 +277,13 @@ void printAllMatrixKesibukan(){
 void printSchedule(char *email, int wordcount){
     Matrix temp;
     createMatrix(24,7,&temp);
-    if(wordcount < 2){
+    if(wordcount-1 < 2){
         printf("Schedule minimal harus ada 2 pengguna\n");
+        return;
+    }
+    if(wordcount-1 > n_user){
+        printf("Jumlah pengguna melebihi jumlah user yang terdaftar\n");
+        return;
     }
     int ids[wordcount-1];
     parseMultipleEmails(email, ids, wordcount-1);
