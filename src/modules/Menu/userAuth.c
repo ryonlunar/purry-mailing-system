@@ -113,6 +113,7 @@ void uRegister(User *user_data, int *n_user){
     
     intToChar(*n_user, new_user.id.TabWord);
     printf("new user id: %s\n\n", new_user.id.TabWord);
+    printf(BG_BRIGHT_GREEN BOLD BLU"Silahkan lakukan login untuk memasuki program\n\n"RESET);
     //append new user to user_data
     // copyWordwWordFILE(&user_data[*n_user-1].id,&new_user.id);
     cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);
