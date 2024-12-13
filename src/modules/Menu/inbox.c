@@ -638,6 +638,7 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
             (*n_draft_email)++;
 
             printf("Draft Email berhasil dikirim!\n\n");
+            break;
 
         }else if(strcomp("lihat_draft", currentWord.TabWord, currentWord.Length)){
             if(IsEmpty(current_email_draft)){
