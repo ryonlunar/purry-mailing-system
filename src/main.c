@@ -76,9 +76,6 @@ void showMainMenu() {
         "notifikasi          - Melihat notifikasi email",
         "save                - Menyimpan perubahan",
         "load                - Memuat perubahan",
-        "displayls           - Menampilkan list user",
-        "displaydin          - Menampilkan list draft email",
-        "user                - Menampilkan user yang sedang login",
         "jadwal              - Membuka jadwal kesibukan"
     };
     const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
