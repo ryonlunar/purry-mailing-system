@@ -59,13 +59,13 @@ void uRegister(User *user_data, int *n_user){
                 }
             }
             else{
-                printf(BG_RED BRIGHT_WHITE"Maaf input email ini tidak valid!\n\n"RESET);
+                printf(BG_RED BRIGHT_WHITE"Maaf input email ini tidak valid!"RESET"\n\n");
                 //clear stdin
                 while ((getchar()) != '\n');
             };
         }
         else{
-            printf(BG_RED BRIGHT_WHITE"Maaf input email ini melebihi satu kata!\n\n"RESET);
+            printf(BG_RED BRIGHT_WHITE"Maaf input email ini melebihi satu kata!"RESET"\n\n"RESET);
             while ((getchar()) != '\n');
         }
 
@@ -99,21 +99,21 @@ void uRegister(User *user_data, int *n_user){
                 valid_pass = true;
             }
             else{
-                printf(BG_RED BRIGHT_WHITE"Password tidak valid, password harus kurang dari 20 karakter!\n\n"RESET);
+                printf(BG_RED BRIGHT_WHITE"Password tidak valid, password harus kurang dari 20 karakter!"RESET"\n\n");
             }
         }
     }
 
     //clear stdin
     while ((getchar()) != '\n');
-    printf(BRIGHT_YELLOW"Registrasi berhasil!\n\n"RESET);
+    printf(BRIGHT_YELLOW"Registrasi berhasil!"RESET"\n\n");
 
-    printf("new email: "BG_BRIGHT_GREEN BOLD BLU"%s\n\n"RESET, new_user.email.TabWord);
+    printf("new email: "BG_BRIGHT_GREEN BOLD BLU"%s"RESET"\n\n", new_user.email.TabWord);
     // printf("new password: %s\n", new_user.password.TabWord);
     
     intToChar(*n_user, new_user.id.TabWord);
     printf("new user id: %s\n\n", new_user.id.TabWord);
-    printf(BG_BRIGHT_GREEN BOLD BLU"Silahkan lakukan login untuk memasuki program\n\n"RESET);
+    printf(BG_BRIGHT_GREEN BOLD BLU"Silahkan lakukan login untuk memasuki program"RESET"\n\n");
     //append new user to user_data
     // copyWordwWordFILE(&user_data[*n_user-1].id,&new_user.id);
     cpyStringToWord(new_user.id.TabWord, &user_data[*n_user-1].id, false);

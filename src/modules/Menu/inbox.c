@@ -788,7 +788,7 @@ void showInboxHelp() {
 
 void showDraftInboxHelp() {
     const char *menuItems[] = {
-        "draft_inbox            - Menampilkan daftar draft email yang ada di inbox",
+        "daftar_inbox           - Menampilkan daftar draft email yang ada di inbox",
         "star <email>           - Menandai email dengan ID EMAILXXX sebagai starred",
         "unstar <email>         - Menghapus tanda starred pada email dengan ID EMAILXXX",
         "baca_pesan <email>     - Membaca email dengan ID EMAILXXX",
@@ -796,6 +796,7 @@ void showDraftInboxHelp() {
         "lanjut                 - Menuju ke page setelahya",
         "sebelum                - Menuju ke page sebelumnya",
         "kembali                - Kembali ke menu sebelumnya",
+        "dekripsi <email>       - Dekripsi email dengan ID EMAILXXX",
         "keluar                 - Kembali ke main menu",
     };
     const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
@@ -831,7 +832,7 @@ void showDraftInboxHelp() {
 
 void showInboxStarredHelp() {
     const char *menuItems[] = {
-        "draft_inbox            - Menampilkan daftar draft email yang ada di inbox",
+        "daftar_inbox           - Menampilkan daftar draft email yang ada di inbox",
         "star <email>           - Menandai email dengan ID EMAILXXX sebagai starred",
         "unstar <email>         - Menghapus tanda starred pada email dengan ID EMAILXXX",
         "baca_pesan <email>     - Membaca email dengan ID EMAILXXX",
@@ -839,7 +840,8 @@ void showInboxStarredHelp() {
         "lanjut                 - Menuju ke page setelahya",
         "sebelum                - Menuju ke page sebelumnya",
         "kembali                - Kembali ke menu sebelumnya",
-        "keluar                 - Kembali ke main menu",
+        "dekripsi <email>       - Dekripsi email dengan ID EMAILXXX",
+        "keluar                 - Kembali ke main menu"
     };
     const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
 
