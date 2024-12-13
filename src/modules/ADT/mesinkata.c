@@ -259,4 +259,3 @@ Word concatWords(Word word1, Word word2) {
 
     return result;
 }
-

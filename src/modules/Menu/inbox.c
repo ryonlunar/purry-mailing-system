@@ -518,6 +518,8 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
 
     Stack current_email_draft;
     CreateEmpty(&current_email_draft);
+    char subject_ancestor[999];
+    Word subject_ancestor_word;
 
     Stack undoRedo;
     CreateEmpty(&undoRedo);
@@ -526,9 +528,11 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
 
     Tree reply_tree;
     Word word_reply;
-    int depth = getReplyDepth(&reply_tree, email.email_id, &draft_email_data);
+    int depth = getReplyDepth(&reply_tree, email.email_id, &draft_email_data, subject_ancestor);
     char reply_prefix[10];
+
     sprintf(reply_prefix, "Re[%d]: ", depth);
+    cpyStringToWord(subject_ancestor , &subject_ancestor_word, false);
     cpyStringToWord(reply_prefix, &word_reply, false);
 
     createEmptyDraftEmail(&temp);
@@ -552,8 +556,9 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
             inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
-            inputLongCommand("Masukkan Subjek: ",&currentWord);
-            Word subject_word = concatWords(word_reply, currentWord);
+            // inputLongCommand("Masukkan Subjek: ",&currentWord);
+            Word subject_word = concatWords(word_reply, subject_ancestor_word);
+            printf("Subjek : %s\n",subject_word.TabWord);
             copyWordwWordFILE(&newestDraft.subject,&subject_word);
 
             inputLongCommand("Masukkan Body: \n",&currentWord);
@@ -595,8 +600,8 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
             inputCommand("Masukkan Penerima CC: ",&currentWord);
             newestDraft.cc_id = getIDByEmail(daftar_user, n_user, currentWord);
 
-            inputLongCommand("Masukkan Subjek: ",&currentWord);
-            Word subject_word = concatWords(word_reply, currentWord);
+            Word subject_word = concatWords(word_reply, subject_ancestor_word);
+            printf("Subjek : %s\n",subject_word.TabWord);
             copyWordwWordFILE(&newestDraft.subject,&subject_word);
 
             inputLongCommand("Masukkan Body: \n",&currentWord);

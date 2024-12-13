@@ -106,7 +106,7 @@ void debugPrintTree(TreeNode *node, int depth) {
     }
 }
 
-int getReplyDepth(Tree *reply_tree, int email_id, ListDin *draft_email_data) {
+int getReplyDepth(Tree *reply_tree, int email_id, ListDin *draft_email_data, char * subject_ancestor) {
     reply_tree = createTree();
     reply_tree->root = createNode(-1, 100); // Misalnya root memiliki ID -1
     for (int i = 0; i < n_draft_email; i++) {
@@ -130,7 +130,7 @@ int getReplyDepth(Tree *reply_tree, int email_id, ListDin *draft_email_data) {
         depth++;
         target_node = target_node->parent;
     }
-
+    customStrcpy(subject_ancestor, draft_email_data->buffer[target_node->data -1].subject.TabWord);
     freeTree(reply_tree->root);
         return depth;
 }
