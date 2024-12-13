@@ -86,8 +86,8 @@ void enkripsi(Word *body){
     inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
     char* base_path = "config/";
     char full_path[5000];
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
+    snprintf(full_path, sizeof(full_path), "%s%s%s", base_path, specific_config_path, nama_file.TabWord);
+    // snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 
     FILE *sebuah_file = fopen(full_path, "w");
     if (sebuah_file == NULL) {
@@ -120,8 +120,8 @@ void dekripsi(Word *body){
     inputCommand("Masukkan nama file tempat penyimpanan kunci >> ", &nama_file);
     char* base_path = "config/";
     char full_path[5000];
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, specific_config_path);
-    snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
+    snprintf(full_path, sizeof(full_path), "%s%s%s", base_path, specific_config_path, nama_file.TabWord);
+    // snprintf(full_path, sizeof(full_path), "%s%s", base_path, nama_file.TabWord);
 
     FILE *sebuah_file = fopen(full_path, "r");
 
