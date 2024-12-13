@@ -189,10 +189,10 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 }
             }
             if (valid_email && valid_pass){
-                printf(BG_BRIGHT_GREEN BOLD BLU"Login berhasil!\n"RESET);
+                printf(BG_BRIGHT_GREEN BOLD BLU"Login berhasil!"RESET"\n");
             }
             else{
-                printf(BG_BRIGHT_YELLOW BOLD BLU"Email atau password salah!\n"RESET);
+                printf(BG_BRIGHT_YELLOW BOLD BLU"Email atau password salah!"RESET"\n");
                 // printf("is email valid? %d\n", valid_email);
                 // printf("The invaid email is: %s\n", word_input_email.TabWord);
                 // printf("is password valid? %d\n", valid_pass);
@@ -200,7 +200,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
             }
         }
         else{
-            printf(BG_RED BRIGHT_WHITE"Input email atau password tidak valid!\n"RESET);
+            printf(BG_RED BRIGHT_WHITE"Input email atau password tidak valid!"RESET"\n");
         }
         printf("\n");
 
@@ -210,7 +210,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 
 void uLogout(User *current_user){
     if (strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
-        printf(BG_BRIGHT_YELLOW BOLD BLU"Anda belum login!\n\n"RESET);
+        printf(BG_BRIGHT_YELLOW BOLD BLU"Anda belum login!"RESET"\n\n");
         return;
     }
     cpyStringToWord("0", &current_user->id, false);
