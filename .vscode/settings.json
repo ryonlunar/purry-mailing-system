@@ -4,7 +4,8 @@
     "string": "c",
     "string_view": "c",
     "random": "c",
-    "boolean.h": "c"
+    "boolean.h": "c",
+    "mesinkatafile.h": "c"
   },
   "C_Cpp_Runner.msvcBatchPath": "",
   "C_Cpp_Runner.cCompilerPath": "gcc",

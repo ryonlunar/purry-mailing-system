@@ -166,23 +166,21 @@ void truncate_string(const char *input, char *output, int max_length) {
 void parseCommand(Word *input, char *command, char *parameter, int *email_id) {
     int i = 0, j = 0;
 
-    // Extract the command (before the first space)
     while (i < input->Length && input->TabWord[i] != ' ') {
         command[j++] = input->TabWord[i++];
     }
-    command[j] = '\0'; // Null-terminate the command
+    command[j] = '\0'; 
 
     // Skip the space
     while (i < input->Length && input->TabWord[i] == ' ') {
         i++;
     }
 
-    // Extract the parameter (after the space)
     j = 0;
     while (i < input->Length) {
         parameter[j++] = input->TabWord[i++];
     }
-    parameter[j] = '\0'; // Null-terminate the parameter
+    parameter[j] = '\0'; 
 
     // Extract the email ID manually
     *email_id = 0;
@@ -197,6 +195,33 @@ void parseCommand(Word *input, char *command, char *parameter, int *email_id) {
         }
     } else {
         *email_id = -1; // Invalid parameter format
+    }
+}
+
+void parseCommandEmail(Word *input, char *command, char *email) {
+    int i = 0, j = 0;
+
+    // Extract the command (before the first space)
+    while (i < input->Length && input->TabWord[i] != ' ') {
+        command[j++] = input->TabWord[i++];
+    }
+    command[j] = '\0'; // Null-terminate the command
+
+    // Skip spaces
+    while (i < input->Length && input->TabWord[i] == ' ') {
+        i++;
+    }
+
+    // Extract the email (parameter after the space)
+    j = 0;
+    while (i < input->Length) {
+        email[j++] = input->TabWord[i++];
+    }
+    email[j] = '\0'; // Null-terminate the email
+
+    // Remove trailing semicolon if present
+    if (email[j - 1] == ';') {
+        email[j - 1] = '\0';
     }
 }
 
@@ -234,3 +259,4 @@ Word concatWords(Word word1, Word word2) {
 
     return result;
 }
+

@@ -45,6 +45,8 @@ void loadData(char * path){
     readDraftEmailCFG(&n_draft_email, &draft_email_data, path);
     readUserCFG(&user_data, &n_user, path);
     readUmumCFG(path, &n_pagination, &n_min_important);
+    readMatrixCFG(n_user, matrix_kesibukan, path);
+
     
     printf("Anda akan melakukan pemuatan dari: ");
     printf("%s\n", path);

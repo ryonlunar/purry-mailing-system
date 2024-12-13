@@ -5,10 +5,17 @@
 #define __MATRIX_H_
 
 #include "boolean.h"
+#include "mesinkatafile.h"
+#include "mesinkata.h"
+#include "mesinkarakter.h"
+#include "mesinkarakterfile.h"
+#include "datetime.h"
 
 /* Ukuran maksimum baris dan kolom */
-#define ROW_CAP 20
-#define COL_CAP 20
+#define ROW_CAP 100
+#define COL_CAP 100
+
+extern Matrix matrix_kesibukan[22];
 
 typedef int IdxType; /* Indeks baris, kolom */
 typedef int ElTypeMatrix;
@@ -18,6 +25,7 @@ typedef struct
     int rowEff; /* banyaknya/ukuran baris yang terdefinisi */
     int colEff; /* banyaknya/ukuran baris yang terdefinisi */
 } Matrix;
+
 /* rowEff >= 1 dan colEff >= 1 */
 /* Indeks matriks yang digunakan: [0..ROW_CAP-1][0..COL_CAP-1] */
 /* Memori matriks yang dipakai selalu di "ujung kiri atas" */
@@ -71,5 +79,7 @@ void readMatrix(Matrix *m, int nRows, int nCols);
 /* F.S. Matrix m terdefinisi nilai elemen efektifnya, berukuran nRows x nCols */
 /* Proses: Melakukan CreateMatrix(m, nRows, nCols) dan mengisi nilai efetifnya */
 /* Membaca nilai elemen per baris dan kolom */
+
+void readMatrixCFG(int n_user, Matrix *matrix_kesibukan, char *path);
 
 #endif

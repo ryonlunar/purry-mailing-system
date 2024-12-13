@@ -8,6 +8,7 @@
 #include "../ADT/mesinkatafile.h"
 #include "../ADT/mesinkarakterfile.h"
 #include "../ADT/boolean.h"
+#include "../ADT/matrix.h"
 #include "load.h"
 #include <sys/stat.h>
 #include <stdio.h>

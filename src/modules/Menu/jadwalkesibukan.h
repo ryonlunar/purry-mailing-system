@@ -6,6 +6,8 @@
 #include "../ADT/boolean.h"
 #include "../ADT/matrix.h"
 #include "../ADT/user.h"
+#include "../ADT/mesinkata.h"
+#include "../ADT/listuserstatik.h"
 
 #define MAX_USER 20
 #define JAM 24
@@ -20,5 +22,7 @@ void updateJadwalKesibukan(Matrix *J, int id_user);
 
 // Menampilkan jadwal kesibukan sesuai user
 void displayJadwalKesibukan(Matrix J, int id_user);
+
+void displayJadwalKesibukanUser(Matrix J);
 
 #endif
