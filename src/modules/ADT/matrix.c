@@ -88,7 +88,7 @@ void readMatrixCFG(int n_user, Matrix *matrix_kesibukan, char *path){
     }
 
     STARTWORDFILE(kesibukan_path);
-    int id = wordToIntFILE(currentWordFILE);
+    // int id = wordToIntFILE(currentWordFILE);
     for(int i = 0; i < n_user; i++){
         ADVWORDFILE();
             for(int k = 0; k < 24; k++){
