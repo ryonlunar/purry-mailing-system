@@ -185,6 +185,11 @@ int main(){
     printWelcome();
     printf("Silahkan login atau register untuk memulai!\n");
     // printf(BOLD BRIGHT_YELLOW"Ketik 'help;' untuk melihat menu bantuan\n"RESET);
+
+    cpyStringToWord("0", &current_user.id, false);
+    cpyStringToWord("", &current_user.email, false);
+    cpyStringToWord("", &current_user.password, false);
+
     while (!end_of_program){
         PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
         CreatePrioQueue(&daftar_inbox);
