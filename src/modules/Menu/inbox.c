@@ -34,6 +34,7 @@ void mainInbox(User user, ListStatik daftar_user, int n_user, ListDin *star){
         }
 
         if (isRunning){
+            printf(BOLD MAG"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
             inputLongCommand(BOLD MAG">> [~] > [IB] "RESET, &input);
         }
 
@@ -70,6 +71,7 @@ void openInbox(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox, 
     displayPageInbox(user,*inbox,page);
 
     while(isRunning){
+        printf(BOLD MAG"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
         inputLongCommand(BOLD MAG">> [~] > [IB] > [View] "RESET, &input);
         parseCommand(&input, command, parameter, &email_id);
         lowerCase(input.TabWord);
@@ -206,6 +208,7 @@ void openStarred(User user, ListStatik daftar_user, int n_user, PrioQueue *inbox
     displayPageStarred(user,*inbox,*star,pagestar);
 
     while(isRunning){
+        printf(BOLD MAG"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
         inputLongCommand(BOLD MAG">> [~] > [IB]" RESET YEL " > [Star] "RESET, &input);
         parseCommand(&input, command, parameter, &email_id);
         lowerCase(input.TabWord);
@@ -647,6 +650,7 @@ void balasPesan(User user, ListStatik daftar_user, int n_user, int *n_draft_emai
             (*n_draft_email)++;
 
             printf("Draft Email berhasil dikirim!\n\n");
+            printf(SOUND);
             break;
 
         }else if(strcomp("lihat_draft", currentWord.TabWord, currentWord.Length)){

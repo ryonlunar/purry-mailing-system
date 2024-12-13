@@ -21,7 +21,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
     createEmptyDraftEmail(&temp);
 
     while(1){
-
+        printf(BOLD CYN"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
         printf(BOLD CYN">> [~] > [DE] "RESET);
         STARTWORD();
 
@@ -130,6 +130,7 @@ void onOpenDraftEmail(User user, ListStatik daftar_user, int n_user, int *n_draf
             (*n_draft_email)++;
 
             printf("Draft Email berhasil dikirim!\n\n");
+            printf(SOUND);
 
         }else if(strcomp("lihat_draft", currentWord.TabWord, currentWord.Length)){
             if(IsEmpty(current_email_draft)){
