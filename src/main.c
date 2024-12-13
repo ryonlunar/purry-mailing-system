@@ -14,6 +14,55 @@
 #include "modules/Menu/notifikasi.h"
 #include "modules/Menu/style.h"
 
+void printLogo() {
+    char *logo = 
+        "\n\n\n\n\n\n\n\n\n\n" 
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                         .,,,,,                                                                                                                                                                     \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                                         \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                                        \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                       (((((( ((/   ((    \n"
+        "              ,,,,,,,                        ,,,,,,,,,                                                                                                                               ((   ((((*(((     \n"
+        "                ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,              (((((((((((((                                                    ((((((       /((((((                ((((   ((((     ((   (( (( ((   \n"
+        "                 #####,,,,,,,,,,,,,,,,,,,,,,,#####              (((((    (((((  ((((    ((((   (((( (((  (((( ((( (((((    ((((( (((((((     ((((((((     (((((/            ((((                   \n"
+        "                 ///(#######,,,,,,,,,,#########///              (((((    (((((  ((((    ((((   ((((((((  ((((((((  ((((    ((((  (((( (((   (((((((((  ((((( (((((   ((((   ((((                   \n"
+        "                 ///////###################///////              (((((((((((((   ((((    ((((   ((((      ((((       ((((  ((((   ((((  ((( (((( (((((      (((((((   ((((   ((((                   \n"
+        "          #######///////////###########///////////              (((((           ((((    ((((   ((((      ((((        ((((((((    ((((   ((((((  (((((  ((((.  ((((   ((((   ((((                   \n"
+        "         #(((((((///////////(##########///////////              (((((           ((((((((((((   ((((      ((((         ((((((     ((((    ((((   (((((  ((((  (((((   ((((   ((((                   \n"
+        "           ######/////////###############/////////              (((((              (((  ((((   ((((      ((((          ((((      ((((           (((((    ((((  (((   ((((   ((((                   \n"
+        "            (((((//////#####################//////                                                                  ((((((                                                                                     \n"
+        "              ###///(##########################///                                                                                                                                                            \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "\n\n\n\n\n\n\n\n\n\n" ;
+    printf("%s\n", logo);
+}
+
+void printWelcome(){
+    char *logo =
+"\n\n\n\n\n\n\n\n\n\n" 
+"    ,@@@@@@    @@@@@@@@   @@           @@@    /@@    @@@     @@,    @@@@@@@@@@            @@@@@@@       @@@    @@@@@@@@@@     @@/     @@    @@    @@@@@@@             @@@@@@@     @@@@@@@               \n"
+"    @          @@         @@          @@ @&   /@ @  @#@@    @/ @        @@                @@    .@*    @@ @@       @@        @( @     @.@   @@   @*                   @@    &@      @@                  \n"
+"     @@@@@     @@@@@@@&   @@         @@   @   /@  @@@ @@   @@  @@       @@                @@     @@   @@   @       @@       @@  @@    @. @* @@  @@                    @@     @@     @@                  \n"
+"          @@   @@         @@         @@@@@@@  /@      @@  @@@@@@@@      @@                @@     @@   @@@@@@@      @@      @@@@@@@@   @.  @/@@  @@     @@             @@     @@     @@                  \n"
+"    @     @@   @@         @@        @@     @@ /@      @@ .@      @#     @@                @@   %@@   @@     @@     @@      @      @%  @.   @@@   @@    @@             @@   @@@      @@                  \n"
+"    @@@@@@@    @@@@@@@@   @@@@@@@@  @@       @@@       @@ @@       @@    @@                @@@@@@    @@      @@    @@      @       @   @    @@   @@@@@@@              @@@@@@      @@@@@@@              \n"
+"                                                                                                                                                                                                       \n"
+"                                                                                                                                                                                                       \n"
+"                                                                @@@@@     .@     @@  @@@@@      @@@@&     @@      @@ @@@    @@@     @@      @@@@@@@    @@                                               \n"
+"                                         (@#@@@@@@@@@@@@@@&&&   @@    @@  .@     @@  @@    @@   @@    @@    @    @@  @@@@  &@@@    @@@@        @@      @@                                               \n"
+"                                         (@@@@#@@/,@@@@&#@@@&   @@    @@  .@     @@  @@    @@   @@    @@     @@.@    @@ @( @ @@   @@  @%       @@      @@                                               \n"
+"                                         (@@@@#@@/***,@@#@@@&   @@@@@@    .@     @@  @@@@@@@    @@@@@@@       @@     @@  @@  @@  %@    @       @@      @@                                               \n"
+"                                         (@@#@@@@/////@@@@%@&   @@         @     @@  @@    .@,  @@    @@      @@     @@      @@  @*    @@      @@      @@                                               \n"
+"                                         (#@@@@@@@@@@@@@@@@@%   @@          @@@@@,   @@      @@ @@      @%    @@     @@      @@ @@      @@  @@@@@@@    @@@@@@@@    \n"
+"\n\n\n\n\n\n\n\n\n\n" ;
+    // printf(CLEAR_SCREEN);
+    printf("%s\n", logo);
+}
+
 // Function to calculate string length manually
 int getStringLength(const char *str) {
     int length = 0;
@@ -80,6 +129,7 @@ void showMainMenu() {
 
 int main(){
     
+    printf(CLEAR_SCREEN); // Clear the screen
     //variable declarations
     boolean end_of_program = false;
     User current_user;
@@ -132,16 +182,16 @@ int main(){
     //HELPPPPPPPPPPPPPPPPPPPPP
     cpyStringToWord("help", &commands[13], false);
 
-    printf("Selamat datang di PurryMail!\n");
+    printWelcome();
     printf("Silahkan login atau register untuk memulai!\n");
-    printf("Ketik 'help;' untuk melihat menu bantuan\n");
+    // printf(BOLD BRIGHT_YELLOW"Ketik 'help;' untuk melihat menu bantuan\n"RESET);
     while (!end_of_program){
         PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
         CreatePrioQueue(&daftar_inbox);
         int func_id = -1; //func_id menyesuaikan index dari array commands
         int wordcount = 0;
-        showMainMenu();  
-        
+        // showMainMenu();  
+        printf(BOLD BRIGHT_YELLOW"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
         printf(BOLD GRN">> [~] "RESET);
         STARTWORD();
 
@@ -160,6 +210,8 @@ int main(){
                     break;
                 }
             }
+            printf(CLEAR_SCREEN);
+            printLogo();
         }
 
         else{
@@ -175,6 +227,7 @@ int main(){
 
         case 0:
             end_of_program = true;
+            printf(CLEAR_SCREEN);
             printf(GRN BLINK"Terima kasih telah menggunakan PurryMail!\n" RESET);
             break;
         

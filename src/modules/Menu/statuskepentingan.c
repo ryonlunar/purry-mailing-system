@@ -35,6 +35,19 @@ void displayStatusKepentingan(StatusKepentingan S, int n_user){
     int i, j;
     N_USER(S) = n_user;
 
+    // Calculate the total width of the table
+    int table_width = 6 + n_user * 5; // 6 for "| ID |" and each user column takes 5 chars (" xx |")
+
+    // Print the title centered within the table width
+    int title_length = 18; // Length of "status kepentingan"
+    int left_padding = (table_width - title_length) / 2;
+    int right_padding = table_width - title_length - left_padding;
+
+    for (i = 0; i < left_padding; i++) printf(" ");
+    printf("status kepentingan");
+    for (i = 0; i < right_padding; i++) printf(" ");
+    printf("\n");
+
     // batas
     printf("|----");
     for (i = 0; i < N_USER(S); i++){

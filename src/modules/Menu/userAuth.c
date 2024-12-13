@@ -196,6 +196,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
         else{
             printf("Input email atau password tidak valid!\n");
         }
+        printf("\n");
 
     }
 
@@ -203,13 +204,13 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 
 void uLogout(User *current_user){
     if (strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
-        printf("Anda belum login!\n");
+        printf("Anda belum login!\n\n");
         return;
     }
     cpyStringToWord("0", &current_user->id, false);
     cpyStringToWord("", &current_user->email, false);
     cpyStringToWord("", &current_user->password, false);
-    printf("Logout berhasil!\n");
+    printf("Logout berhasil!\n\n");
 };
 
 boolean EmailValidRegex(Word email){
