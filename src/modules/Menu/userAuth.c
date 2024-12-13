@@ -2,9 +2,10 @@
 #include <stdlib.h>
 #include "../ADT/mesinkata.h"
 #include "userAuth.h"
+#include "style.h"
 
-#define GRN   "\x1B[32m"
-#define RESET "\x1B[0m"
+// #define GRN   "\x1B[32m"
+// #define RESET "\x1B[0m"
 
 void uRegister(User *user_data, int *n_user){
     
@@ -22,7 +23,7 @@ void uRegister(User *user_data, int *n_user){
 
     while (!valid_email){
 
-        printf("Masukkan email address: ");
+        printf("Masukkan "BRIGHT_GREEN "email address"RESET": ");
 
         STARTWORD();
 
@@ -52,13 +53,13 @@ void uRegister(User *user_data, int *n_user){
                     valid_email = true;
                 }
                 else{
-                    printf("Maaf, email address %s sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
+                    printf("Maaf, email address "BG_RED BRIGHT_WHITE "%s" RESET" sudah terdaftar :(. Harap pilih email address yang lain.\n", word_input.TabWord);
                     //clear stdin
                     while ((getchar()) != '\n');
                 }
             }
             else{
-                printf("Maaf input email ini tidak valid!\n");
+                printf("Maaf input email ini "BG_RED BRIGHT_WHITE"tidak valid!\n"RESET);
                 //clear stdin
                 while ((getchar()) != '\n');
             };
@@ -75,7 +76,7 @@ void uRegister(User *user_data, int *n_user){
 
         int wordcount = 0;
 
-        printf("Masukkan password: ");
+        printf("Masukkan "BRIGHT_YELLOW"password"RESET": ");
 
         STARTWORD();
 
@@ -94,16 +95,16 @@ void uRegister(User *user_data, int *n_user){
                 valid_pass = true;
             }
             else{
-                printf("Password tidak valid, password harus kurang dari 20 karakter!\n");
+                printf(BG_RED BRIGHT_WHITE"Password tidak valid"RESET", password harus kurang dari 20 karakter!\n");
             }
         }
     }
 
     //clear stdin
     while ((getchar()) != '\n');
-    printf("Registrasi berhasil!\n\n");
+    printf(BRIGHT_YELLOW"Registrasi berhasil!\n\n"RESET);
 
-    printf("new email: %s\n", new_user.email.TabWord);
+    printf("new email: "BG_BRIGHT_GREEN BOLD BLU"%s\n\n"RESET, new_user.email.TabWord);
     // printf("new password: %s\n", new_user.password.TabWord);
     
     intToChar(*n_user, new_user.id.TabWord);
@@ -120,7 +121,7 @@ void uRegister(User *user_data, int *n_user){
 void uLogin(User *user_data, int *n_user, User *current_user){
     
     if (!strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
-        printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user->email.TabWord);
+        printf("Maaf, Anda telah login pada " BG_BRIGHT_GREEN BOLD BLU "%s" RESET " untuk sesi ini\n", current_user->email.TabWord);
         return;
     }
 
@@ -130,7 +131,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 
     while (!valid_email || !valid_pass){
 
-        printf("Masukkan email address: ");
+        printf("Masukkan "BRIGHT_GREEN "email address"RESET": ");
 
         STARTWORD();
         
@@ -150,7 +151,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
         //clear stdin
         while ((getchar()) != '\n');
 
-        printf("Masukkan password: ");
+        printf("Masukkan "BRIGHT_YELLOW"password"RESET": ");
 
         STARTWORD();
         
@@ -183,10 +184,10 @@ void uLogin(User *user_data, int *n_user, User *current_user){
                 }
             }
             if (valid_email && valid_pass){
-                printf("Login berhasil!\n");
+                printf(BG_BRIGHT_GREEN BOLD BLU"Login berhasil!\n"RESET);
             }
             else{
-                printf("Email atau password salah!\n");
+                printf(BG_BRIGHT_YELLOW BOLD BLU"Email atau password salah!\n"RESET);
                 // printf("is email valid? %d\n", valid_email);
                 // printf("The invaid email is: %s\n", word_input_email.TabWord);
                 // printf("is password valid? %d\n", valid_pass);
@@ -194,7 +195,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
             }
         }
         else{
-            printf("Input email atau password tidak valid!\n");
+            printf(BG_RED BRIGHT_WHITE"Input email atau password tidak valid!\n"RESET);
         }
         printf("\n");
 
@@ -204,7 +205,7 @@ void uLogin(User *user_data, int *n_user, User *current_user){
 
 void uLogout(User *current_user){
     if (strcomp(current_user->id.TabWord, "0", current_user->id.Length)){
-        printf("Anda belum login!\n\n");
+        printf(BG_BRIGHT_YELLOW BOLD BLU"Anda belum login!\n\n"RESET);
         return;
     }
     cpyStringToWord("0", &current_user->id, false);

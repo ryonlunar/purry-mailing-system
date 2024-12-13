@@ -188,6 +188,11 @@ int main(){
     // printWelcome();
     printf("Silahkan login atau register untuk memulai!\n");
     // printf(BOLD BRIGHT_YELLOW"Ketik 'help;' untuk melihat menu bantuan\n"RESET);
+
+    cpyStringToWord("0", &current_user.id, false);
+    cpyStringToWord("", &current_user.email, false);
+    cpyStringToWord("", &current_user.password, false);
+
     while (!end_of_program){
         PrioQueue daftar_inbox;  // Queue harus di refresh setiap kembali ke menu agar tidak terjadi duplikasi anjay
         CreatePrioQueue(&daftar_inbox);
@@ -236,7 +241,7 @@ int main(){
         
         case 1:
             if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda telah login pada " BG_BRIGHT_GREEN BOLD BLU "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
             uRegister(user_data.contents, &n_user);
@@ -244,7 +249,7 @@ int main(){
 
         case 2:
             if (!strcomp("0", current_user.id.TabWord, current_user.id.Length)){
-                printf("Maaf, Anda telah login pada " GRN "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
+                printf("Maaf, Anda telah login pada " BG_BRIGHT_GREEN BOLD BLU "%s" RESET " untuk sesi ini\n", current_user.email.TabWord);
                 break;
             }
             uLogin(user_data.contents, &n_user, &current_user);
