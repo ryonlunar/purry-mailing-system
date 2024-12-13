@@ -81,7 +81,7 @@ void readMatrix(Matrix *m, int nRow, int nCol){
 void readMatrixCFG(int n_user, Matrix *matrix_kesibukan, char *path){
     char kesibukan_path[255];
     snprintf(kesibukan_path, sizeof(kesibukan_path), "%s/%s", path, "sibuk.config");
-    printf("path : %s\n", kesibukan_path);
+    // printf("path : %s\n", kesibukan_path);
 
     for (int m = 0; m < n_user; m++) {
         createMatrix(25, 8, &matrix_kesibukan[m]); // Initialize the matrix
