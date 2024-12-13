@@ -4,11 +4,47 @@
 #include "../ADT/boolean.h"
 #include "../ADT/matrix.h"
 #include "../ADT/user.h"
+#include "style.h"
 
 //how to run this file: gcc -I./ADT jadwalkesibukan.c ../ADT/matrix.c ../ADT/mesinkatafile.c ../ADT/mesinkarakterfile.c ../ADT/mesinkata.c ../ADT/mesinkarakter.c ../ADT/datetime.c ../ADT/user.c ../ADT/listuserstatik.c
 
 extern Matrix matrix_kesibukan[22];
 extern int n_user;
+
+void printLogoJS() {
+    char *logo = 
+        "\n\n\n\n\n\n\n\n\n\n" 
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                         .,,,,,                                                                                                                                                                     \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                                         \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                                        \n"
+        "                      ,,,,,,,,,,,,,,,,,,,,,,                                                                                                                                       (((((( ((/   ((    \n"
+        "              ,,,,,,,                        ,,,,,,,,,                                                                                                                               ((   ((((*(((     \n"
+        "                ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,              (((((((((((((                                                    ((((((       /((((((                ((((   ((((     ((   (( (( ((   \n"
+        "                 #####,,,,,,,,,,,,,,,,,,,,,,,#####              (((((    (((((  ((((    ((((   (((( (((  (((( ((( (((((    ((((( (((((((     ((((((((     (((((/            ((((                   \n"
+        "                 ///(#######,,,,,,,,,,#########///              (((((    (((((  ((((    ((((   ((((((((  ((((((((  ((((    ((((  (((( (((   (((((((((  ((((( (((((   ((((   ((((                   \n"
+        "                 ///////###################///////              (((((((((((((   ((((    ((((   ((((      ((((       ((((  ((((   ((((  ((( (((( (((((      (((((((   ((((   ((((                   \n"
+        "          #######///////////###########///////////              (((((           ((((    ((((   ((((      ((((        ((((((((    ((((   ((((((  (((((  ((((.  ((((   ((((   ((((                   \n"
+        "         #(((((((///////////(##########///////////              (((((           ((((((((((((   ((((      ((((         ((((((     ((((    ((((   (((((  ((((  (((((   ((((   ((((                   \n"
+        "           ######/////////###############/////////              (((((              (((  ((((   ((((      ((((          ((((      ((((           (((((    ((((  (((   ((((   ((((                   \n"
+        "            (((((//////#####################//////                                                                  ((((((                                                                                     \n"
+        "              ###///(##########################///                                                                                                                                                            \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "                                                                                                                                                                                                    \n"
+        "\n\n\n\n\n\n\n\n\n\n" ;
+    printf("%s\n", logo);
+}
+
+void printBorderLineJS(const char * cornerLeft, const char * cornerRight, const char * lineChar, int width) {
+    printf(BOLD BRIGHT_BLUE "%s", cornerLeft); // Left corner
+    for (int i = 0; i < width; i++) {
+        printf("%s", lineChar); // Line character
+    }
+    printf("%s\n" RESET, cornerRight); // Right corner
+}
 
 // Load jadwal kesibukan semua user
 void loadJadwalKesibukan(Matrix *J, int n_user);
@@ -60,8 +96,9 @@ void updateJadwalKesibukan(Matrix *J, int id_user){
 // Menampilkan jadwal kesibukan sesuai id user
 void displayJadwalKesibukan(Matrix J, int id_user){
     // Prekondisi: id_user valid (divalidasi dulu)
-
-    printf("Berikut jadwal kesibukan:\n");
+    Word currEmail = getEmailByID(user_data, n_user, id_user);
+    
+    printf("Berikut jadwal kesibukan " BG_BRIGHT_GREEN BOLD BLU"%s"RESET ":\n", currEmail.TabWord);
     // batas
     for (int i = 0; i < 17; i++) {
         printf("-");
@@ -95,10 +132,11 @@ void displayJadwalKesibukan(Matrix J, int id_user){
     printf("\n");
 }
 
-void displayJadwalKesibukanUser(Matrix J){
+void displayJadwalKesibukanUser(Matrix J, int current_id){
     // Prekondisi: id_user valid (divalidasi dulu)
-
-    printf("Berikut jadwal kesibukan:\n");
+    Word currEmail = getEmailByID(user_data, n_user, current_id);
+    
+    printf("Berikut jadwal kesibukan " BG_BRIGHT_GREEN BOLD BLU"%s"RESET ":\n", currEmail.TabWord);
     // batas
     for (int i = 0; i < 17; i++) {
         printf("-");
@@ -133,19 +171,57 @@ void displayJadwalKesibukanUser(Matrix J){
     printf("\n");
 }
 
+void showMainMenuJS() {
+    const char *menuItems[] = {
+        "tampilkan_jadwal <email> - Tampilkan jadwal kesibukan dari email",
+        "tampilkan_jadwal         - Tampilkan jadwal kesibukan current user",
+        "ubah_jadwal              - Update jadwal kesibukan",
+        "tampilkan_semua          - Tampilkan semua jadwal kesibukan",
+        "kembali                  - Kembali ke menu utama",
+    };
+    const int menuLength = sizeof(menuItems) / sizeof(menuItems[0]);
+
+    // Determine the maximum content width dynamically
+    int maxContentWidth = 0;
+    for (int i = 0; i < menuLength; i++) {
+        int length = getStringLength(menuItems[i]);
+        if (length > maxContentWidth) {
+            maxContentWidth = length;
+        }
+    }
+    // maxContentWidth++;
+
+    // Add padding for borders
+    int totalWidth = maxContentWidth + 4;
+
+    // Print the border and title
+    printBorderLineJS("╔", "╗", "═", totalWidth);
+    printf(BOLD BRIGHT_BLUE "║ " RESET "%-*s" BOLD BRIGHT_BLUE "   ║\n" RESET, maxContentWidth, "PurryMail Main Menu");
+    printBorderLineJS("╠", "╣", "═", totalWidth);
+
+    // Print the menu items
+    for (int i = 0; i < menuLength; i++) {
+        printf(BOLD BRIGHT_BLUE "║ " RESET "%-*s" BOLD BRIGHT_BLUE "   ║\n" RESET, maxContentWidth, menuItems[i]);
+    }
+    // Print the bottom border
+    printBorderLineJS("╚", "╝", "═", totalWidth);
+
+    // Instruction text
+    printf("\nMasukkan perintah sesuai nama (contoh: 'tampilkan_jadwal;')\n");
+}
+
 void jadwalKesibukanUI(User current_user){
     Word input;
     char command[NMax +1];
     char email[NMax +1];
     int id_user = -1;
     int current_id = charToInt(current_user.id.TabWord);
-    printf("1. tampilkan_jadwal - Tampilkan jadwal kesibukan\n");
-    printf("2. ubah_jadwal - Update jadwal kesibukan\n");
-    printf("3. tampilkan_semua - Tampilkan semua jadwal kesibukan\n");
-    printf("4. kembali - Kembali ke menu utama\n");
 
     while(true){
-        inputLongCommand(">> ", &input);
+        printf(BOLD BRIGHT_MAGENTA"\n\n\nKetik 'help;' untuk melihat menu bantuan\n"RESET);
+        inputLongCommand(BOLD BRIGHT_BLUE">> [JS] "RESET, &input);
+        printf(CLEAR_SCREEN);
+        printLogoJS();
         parseCommandEmail(&input, command, email);
         lowerCase(command);
 
@@ -154,7 +230,7 @@ void jadwalKesibukanUI(User current_user){
             cpyStringToWord(email, &email_word, false);
             id_user = getIDByEmail(user_data, n_user, email_word);
             if(isStringEmpty(email)){
-                displayJadwalKesibukanUser(matrix_kesibukan[current_id-1]);
+                displayJadwalKesibukanUser(matrix_kesibukan[current_id-1], current_id);
             }
             else if(id_user != -1){
                 displayJadwalKesibukan(matrix_kesibukan[id_user-1], id_user);
@@ -167,6 +243,9 @@ void jadwalKesibukanUI(User current_user){
             updateJadwalKesibukan(&matrix_kesibukan[current_id-1], current_id);
         } else if (strcompFILE("tampilkan_semua", command)){
             printAllMatrixKesibukan();
+        }
+        else if (strcompFILE("help", command)){
+            showMainMenuJS();
         }
         else if(strcompFILE("kembali", command)){
             printf("Anda kembali ke menu utama\n");

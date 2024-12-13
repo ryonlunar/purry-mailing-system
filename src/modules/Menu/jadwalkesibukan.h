@@ -23,7 +23,7 @@ void updateJadwalKesibukan(Matrix *J, int id_user);
 // Menampilkan jadwal kesibukan sesuai user
 void displayJadwalKesibukan(Matrix J, int id_user);
 
-void displayJadwalKesibukanUser(Matrix J);
+void displayJadwalKesibukanUser(Matrix J, int current_id);
 
 void jadwalKesibukanUI(User current_user);
 
