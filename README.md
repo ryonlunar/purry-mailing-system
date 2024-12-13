@@ -14,6 +14,14 @@
 PurryMail adalah aplikasi pengelola email yang dimulai dengan meminta pengguna memasukkan folder konfigurasi. Setelah berhasil memuat konfigurasi, pengguna dapat mengetik help; untuk melihat menu utama. Menu ini mencakup berbagai fitur, seperti keluar dari aplikasi (quit;), mendaftar akun baru (register;), login ke akun (login;), logout (logout;), mengelola draft email (draft;), mengakses inbox (inbox;), melihat status kepentingan email (status_kepentingan;), menerima notifikasi terkini (notifikasi;), menyimpan perubahan (save;), memuat konfigurasi sebelumnya (load;), melihat daftar pengguna (displayls;), melihat daftar draft email (displaydin;), menampilkan informasi akun yang sedang login (user;), serta mengelola jadwal (jadwal;).
 
 ## Cara Kompilasi Program
+```console
+make
+```
+
+## Cara Run & Kompilasi Program
+```console
+make run
+```
 
 ## Cara Menjalankan Program
 Untuk menggunakan aplikasi, pengguna harus terlebih dahulu mendaftar melalui register; dengan memasukkan email dan password, yang kemudian disimpan ke file konfigurasi. Setelah mendaftar, pengguna dapat login melalui login; dengan memasukkan email dan password valid. Setelah login berhasil, notifikasi terkait email aktif akan ditampilkan, dan pengguna dapat melihat informasi akun yang sedang login dengan mengetik user;.
@@ -29,7 +37,7 @@ Setelah selesai, pengguna dapat menyimpan perubahan ke file konfigurasi dengan s
 ## Pembagian Tugas
 | Nama                            | NIM       | Fitur         |
 |---------------------------------|-----------|---------------|
-| Nathan Jovial Hartono           | 13523032  | Pengguna, Integrasi Main (pengguna, draft, status_kepentingan notifikasi, dll), Makefile, Debugging, Laporan   |
+| Nathan Jovial Hartono           | 13523032  | Pengguna, Integrasi Main (pengguna, draft, status_kepentingan notifikasi, dll), Scheduling, Makefile, Debugging, Laporan   |
 | Adhimas Aryo Bimo               | 13523052  | Save & Load, Integrasi Main (inbox, jadwal kesibukan, dll), Balas Email   |
 | Angelina Efrina Prahastaputri   | 13523060  | Status Kepentingan, Notifikasi, Laporan, Jadwal Kesibukan   |
 | Anella Utari Gunadi             | 13523078  | Inbox Utama Email, Baca Email, Starred Email, Laporan   |
@@ -52,3 +60,4 @@ Setelah selesai, pengguna dapat menyimpan perubahan ke file konfigurasi dengan s
 | Starred Email       | Selesai              |
 | Enkripsi            | Selesai              |
 | Jadwal Kesibukan    | Selesai              |
+| Scheduling          | Selesai              |
